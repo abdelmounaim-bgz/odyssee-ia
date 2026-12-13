@@ -31,7 +31,7 @@ export function Match({ question, seed, accent, revealed, onAnswerChange }: Ques
       report(next);
       return;
     }
-    setActiveLeft((a) => (a === i ? null : i));
+    setActiveLeft(i);
   };
 
   const clickRight = (r: number) => {

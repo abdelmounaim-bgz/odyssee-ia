@@ -61,7 +61,7 @@ export function LessonComplete({ lesson, unit, result, score, nextLesson, learne
         <Nova mood="celebrating" size={128} />
       </motion.div>
       <div>
-        <h1 className="text-3xl font-extrabold sm:text-4xl">Leçon terminée{learnerName ? `, ${learnerName}` : ""} !</h1>
+        <h1 className="text-3xl font-extrabold sm:text-4xl">Leçon terminée{learnerName ? `, ${learnerName}` : ""}{"\u00A0"}!</h1>
         <p className="mt-1 text-ink-soft">« {lesson.title} » n&apos;a plus de secret pour toi.</p>
         {!result.firstTime && <p className="mt-1 text-sm text-muted-ink">Leçon déjà terminée : tu gagnes un bonus de révision.</p>}
       </div>

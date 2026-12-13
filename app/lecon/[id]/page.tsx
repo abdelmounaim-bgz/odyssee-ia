@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { LessonPlayer } from "@/components/lesson/LessonPlayer";
 import { getCourse, getLesson, getNextLesson, getReadyLessonIds, getUnitOfLesson } from "@/lib/content";
 
@@ -14,7 +15,15 @@ export async function generateMetadata({ params }: PageProps<"/lecon/[id]">): Pr
   return { title: lesson.title, description: lesson.subtitle };
 }
 
-export default async function LessonPage({ params }: PageProps<"/lecon/[id]">) {
+export default function LessonPage({ params }: PageProps<"/lecon/[id]">) {
+  return (
+    <Suspense fallback={<div className="min-h-dvh" />}>
+      <Lesson params={params} />
+    </Suspense>
+  );
+}
+
+async function Lesson({ params }: { params: PageProps<"/lecon/[id]">["params"] }) {
   const { id } = await params;
   if (!getReadyLessonIds().includes(id)) notFound();
   const course = getCourse();

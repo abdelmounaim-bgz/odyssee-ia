@@ -3,7 +3,6 @@
 import { AnimatePresence, motion, type PanInfo } from "motion/react";
 import { useMemo, useRef, useState } from "react";
 import type { DragToBucket as DragToBucketData } from "@/content/schema";
-import { Feedback } from "@/components/ui/Feedback";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { seededShuffle } from "@/lib/shuffle";
 import type { PracticeProps } from "./types";
@@ -23,7 +22,7 @@ function bucketAt(clientX: number, clientY: number): string | null {
 export function DragToBucket({ practice, seed, accent, onSolved, onProgress }: PracticeProps<DragToBucketData>) {
   const order = useMemo(() => seededShuffle(practice.items, seed), [practice.items, seed]);
   const [placed, setPlaced] = useState<Record<string, string>>({});
-  const [selected, setSelected] = useState<string | null>(null);
+  const [skip, setSkip] = useState(0);
   const [hover, setHover] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ item: Item; correct: boolean; bucket: string } | null>(null);
   const [shake, setShake] = useState<{ id: string; n: number } | null>(null);
@@ -32,13 +31,15 @@ export function DragToBucket({ practice, seed, accent, onSolved, onProgress }: P
   const total = practice.items.length;
   const placedCount = total - remaining.length;
   const done = remaining.length === 0;
+  // One item at a time: the current item is always "armed", so tapping a bucket places it.
+  const current = done ? null : remaining[skip % remaining.length];
+  const selected = current?.id ?? null;
 
   const drop = (itemId: string, bucketId: string) => {
     const item = practice.items.find((i) => i.id === itemId);
     if (!item || placed[itemId]) return;
     const correct = item.bucket === bucketId;
     setFeedback({ item, correct, bucket: bucketId });
-    setSelected(null);
     if (correct) {
       const next = { ...placed, [itemId]: bucketId };
       setPlaced(next);
@@ -70,38 +71,59 @@ export function DragToBucket({ practice, seed, accent, onSolved, onProgress }: P
     <div className="space-y-5">
       <ProgressBar value={placedCount / total} color={accent} height={10} label="Éléments rangés" />
 
-      {/* Tray */}
-      <div className="rounded-[var(--radius-xl2)] border-2 border-dashed border-line bg-paper-deep/60 p-3">
-        <p className="mb-2 px-1 text-xs font-bold uppercase tracking-wider text-muted-ink">
-          {done ? "Tout est rangé !" : `À ranger (${remaining.length})`}
-        </p>
-        <div className="flex flex-wrap gap-2">
-          <AnimatePresence initial={false}>
-            {remaining.map((item) => (
+      {/* Tray: the item to place */}
+      <div className="sticky top-[76px] z-20 rounded-[var(--radius-xl2)] border-2 border-dashed border-line bg-[#F4F0E8]/95 p-3 shadow-soft backdrop-blur-sm">
+        <div className="mb-2 flex items-center justify-between px-1">
+          <p className="text-xs font-bold uppercase tracking-wider text-muted-ink">
+            {done ? "Tout est rangé !" : `À ranger : ${remaining.length} restant${remaining.length > 1 ? "s" : ""}`}
+          </p>
+          {remaining.length > 1 && (
+            <button
+              type="button"
+              onClick={() => setSkip((k) => k + 1)}
+              className="rounded-lg px-2 py-1 text-xs font-bold text-muted-ink underline underline-offset-2 hover:text-ink"
+            >
+              Passer à un autre
+            </button>
+          )}
+        </div>
+        <div className="flex min-h-[64px] items-center justify-center">
+          <AnimatePresence mode="popLayout" initial={false}>
+            {current && (
               <TrayItem
-                key={item.id}
-                item={item}
+                key={current.id}
+                item={current}
                 accent={accent}
-                selected={selected === item.id}
-                shakeKey={shake?.id === item.id ? shake.n : 0}
-                onSelect={() => setSelected((s) => (s === item.id ? null : item.id))}
+                selected
+                shakeKey={shake?.id === current.id ? shake.n : 0}
                 onHover={setHover}
                 onDrop={drop}
               />
-            ))}
+            )}
           </AnimatePresence>
         </div>
-        {selected && (
-          <p className="mt-2 px-1 text-sm font-semibold" style={{ color: accent }} aria-live="polite">
-            Touche maintenant la bonne case.
-          </p>
-        )}
+        <div className="mt-2 min-h-[44px] px-1 text-[14px] leading-snug" aria-live="polite">
+          {feedback ? (
+            <p className={feedback.correct ? "text-success-dark" : "text-error-dark"}>
+              <span className="font-bold">
+                {feedback.correct ? `✓ Bien vu : ${bucketLabel(feedback.bucket)}. ` : "✗ Pas dans cette case. "}
+              </span>
+              {feedback.correct ? feedback.item.feedback : "Relis bien l'élément et réessaie."}
+            </p>
+          ) : (
+            !done && (
+              <p className="font-semibold" style={{ color: accent }}>
+                Glisse-le dans la bonne case, ou touche simplement la case.
+              </p>
+            )
+          )}
+        </div>
       </div>
 
       {/* Buckets */}
       {practice.layout === "nested" ? (
         <div className="flex flex-wrap items-center justify-center gap-4">
-          <div className="relative aspect-square w-full max-w-[330px]">
+          <div className="relative aspect-square w-full max-w-[310px]">
             {outer.map((b, i) => {
               const size = 100 - i * (72 / Math.max(outer.length - 1, 1));
               return (
@@ -141,17 +163,6 @@ export function DragToBucket({ practice, seed, accent, onSolved, onProgress }: P
         </div>
       )}
 
-      <AnimatePresence mode="wait">
-        {feedback && (
-          <Feedback
-            key={`${feedback.item.id}-${placedCount}-${shake?.n ?? 0}`}
-            correct={feedback.correct}
-            title={feedback.correct ? `Bien vu : ${bucketLabel(feedback.bucket)}` : "Pas dans cette case…"}
-          >
-            {feedback.correct ? feedback.item.feedback : "Relis bien l'élément et réessaie : il appartient à une autre case."}
-          </Feedback>
-        )}
-      </AnimatePresence>
 
     </div>
   );
@@ -162,7 +173,6 @@ function TrayItem({
   accent,
   selected,
   shakeKey,
-  onSelect,
   onHover,
   onDrop,
 }: {
@@ -170,11 +180,9 @@ function TrayItem({
   accent: string;
   selected: boolean;
   shakeKey: number;
-  onSelect: () => void;
   onHover: (id: string | null) => void;
   onDrop: (itemId: string, bucketId: string) => void;
 }) {
-  const dragged = useRef(false);
   const lastHover = useRef<string | null>(null);
 
   const onDrag = (_: unknown, info: PanInfo) => {
@@ -190,35 +198,28 @@ function TrayItem({
     lastHover.current = null;
     onHover(null);
     if (id) onDrop(item.id, id);
-    window.setTimeout(() => (dragged.current = false), 50);
   };
 
   return (
-    <motion.button
-      type="button"
-      layout
+    <motion.div
       drag
       dragSnapToOrigin
       dragElastic={1}
       dragMomentum={false}
-      onDragStart={() => (dragged.current = true)}
       onDrag={onDrag}
       onDragEnd={onDragEnd}
-      onClick={() => {
-        if (!dragged.current) onSelect();
-      }}
       whileDrag={{ scale: 1.06, zIndex: 50, boxShadow: "0 16px 40px rgb(29 27 51 / 0.2)" }}
       initial={shakeKey ? false : { opacity: 0, scale: 0.8 }}
       animate={shakeKey ? { opacity: 1, scale: 1, x: [0, -8, 8, -6, 6, 0] } : { opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.6 }}
       transition={{ x: { duration: 0.4 } }}
       key={shakeKey}
-      aria-pressed={selected}
       className="relative z-10 max-w-full cursor-grab touch-none rounded-2xl border-2 bg-card px-3.5 py-2.5 text-left text-[14.5px] font-medium leading-snug shadow-[0_3px_0_var(--color-line)] active:cursor-grabbing"
       style={{ borderColor: selected ? accent : "var(--color-line)", outline: selected ? `3px solid color-mix(in srgb, ${accent} 30%, transparent)` : undefined }}
     >
+      <span className="sr-only">Élément à ranger : </span>
       {item.text}
-    </motion.button>
+    </motion.div>
   );
 }
 
