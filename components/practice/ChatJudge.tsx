@@ -1,5 +1,6 @@
 "use client";
 
+import { InlineMarkdown } from "@/components/ui/Markdown";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { ChatJudge as ChatJudgeData } from "@/content/schema";
@@ -99,7 +100,7 @@ export function ChatJudge({ practice, accent, onSolved, onProgress }: PracticePr
                   style={line.speaker === "juge" ? { background: accent } : undefined}
                 >
                   <span className="sr-only">{line.speaker === "juge" ? "Le juge : " : "L'inconnu : "}</span>
-                  {line.text}
+                  <InlineMarkdown text={line.text} />
                 </div>
               </motion.div>
             ))}
@@ -156,7 +157,7 @@ export function ChatJudge({ practice, accent, onSolved, onProgress }: PracticePr
               </Button>
             }
           >
-            {conv.reveal}
+            <InlineMarkdown text={conv.reveal} />
           </Feedback>
         )}
       </AnimatePresence>

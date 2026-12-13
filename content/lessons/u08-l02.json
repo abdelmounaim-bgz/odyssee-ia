@@ -1,0 +1,300 @@
+{
+  "id": "u08-l02",
+  "unitId": "u08",
+  "kind": "lesson",
+  "title": "Pipelines et cloud",
+  "subtitle": "La tuyauterie invisible des données",
+  "durationMin": 12,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Faire circuler les données",
+      "body": "Les données naissent à un endroit (ventes, capteurs, applis) et sont utilisées ailleurs (tableaux de bord, modèles). Entre les deux : des **pipelines**, comme une plomberie qui achemine, filtre et distribue.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Sans plomberie, pas d'eau au robinet. Sans pipeline, pas de données dans ton tableau de bord !"
+      },
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "🏪",
+            "label": "Sources"
+          },
+          {
+            "emoji": "🔧",
+            "label": "Pipeline"
+          },
+          {
+            "emoji": "🗄️",
+            "label": "Stockage"
+          },
+          {
+            "emoji": "📊",
+            "label": "Usages"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t2",
+      "title": "ETL : extraire, transformer, charger",
+      "body": "Le pipeline classique s'appelle **ETL** : on **extrait** les données des systèmes sources, on les **transforme** (nettoyage, calculs, mise au même format), puis on les **charge** dans un espace de stockage dédié à l'analyse.",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "📤",
+            "label": "Extract"
+          },
+          {
+            "emoji": "🔄",
+            "label": "Transform"
+          },
+          {
+            "emoji": "📥",
+            "label": "Load"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Entrepôt ou lac ?",
+      "body": "L'**entrepôt de données** stocke des données propres et structurées, prêtes pour les rapports. Le **lac de données** (*data lake*, terme apparu vers 2010) stocke tout, brut, dans tous les formats, pour des usages futurs.",
+      "visual": {
+        "kind": "comparison",
+        "left": {
+          "title": "Entrepôt de données",
+          "points": [
+            "Données propres et structurées",
+            "Rapports et tableaux de bord"
+          ]
+        },
+        "right": {
+          "title": "Lac de données",
+          "points": [
+            "Données brutes, tous formats",
+            "Exploration et IA"
+          ]
+        }
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Le cloud (2006)",
+      "body": "En 2006, Amazon lance AWS et propose de **louer** du stockage et de la puissance de calcul à la demande. Microsoft et Google suivent.\n\nPlus besoin d'acheter des serveurs : on paie ce qu'on consomme, et on peut monter en puissance en quelques minutes.",
+      "visual": {
+        "kind": "keyfact",
+        "value": "2006",
+        "label": "Lancement d'Amazon Web Services"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Le revers de la médaille",
+      "body": "Le cloud est flexible… et peut coûter très cher s'il est mal piloté : serveurs oubliés, données stockées en double, calculs inutiles. Le pilotage des coûts du cloud est devenu une discipline à part entière.",
+      "mascot": {
+        "mood": "thinking",
+        "line": "Le compteur tourne même quand personne ne regarde !"
+      }
+    }
+  ],
+  "practice": {
+    "type": "scenario",
+    "title": "L'architecte des données",
+    "context": "Tu pilotes la stratégie data d'une entreprise de distribution. Plusieurs demandes arrivent sur ton bureau.",
+    "intro": "À chaque besoin, la bonne solution technique. À toi de choisir.",
+    "instructions": "Choisis la meilleure option pour chaque situation.",
+    "steps": [
+      {
+        "id": "s1",
+        "situation": "La direction veut un tableau de bord mensuel fiable des ventes, à partir de l'ERP.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Des exports Excel manuels envoyés par mail chaque mois",
+            "quality": "bad",
+            "consequence": "Fragile, chronophage et source d'erreurs. Chaque mois, quelqu'un passera des heures à tout refaire."
+          },
+          {
+            "id": "b",
+            "text": "Un pipeline ETL quotidien vers un entrepôt de données",
+            "quality": "best",
+            "consequence": "Parfait : des données propres, à jour et automatisées pour les rapports."
+          },
+          {
+            "id": "c",
+            "text": "Tout déverser brut dans un lac de données",
+            "quality": "ok",
+            "consequence": "Possible, mais pour un rapport de direction, il faudra de toute façon nettoyer et structurer les données."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "situation": "Les usines produisent des années de journaux de capteurs bruts, sans usage précis pour l'instant.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Les stocker dans un lac de données dans le cloud",
+            "quality": "best",
+            "consequence": "Bon choix : stockage peu coûteux, formats bruts conservés, prêts pour de futurs projets IA."
+          },
+          {
+            "id": "b",
+            "text": "Les structurer dans l'entrepôt de données",
+            "quality": "ok",
+            "consequence": "Coûteux et prématuré : on ne sait pas encore quelles transformations seront utiles."
+          },
+          {
+            "id": "c",
+            "text": "Les supprimer pour libérer de la place",
+            "quality": "bad",
+            "consequence": "Tu perds une matière première précieuse pour la maintenance prédictive."
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "situation": "Un data scientist a besoin d'une énorme puissance de calcul pendant trois jours pour entraîner un modèle.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Acheter un serveur de 200 000 €",
+            "quality": "bad",
+            "consequence": "Un investissement énorme pour trois jours d'usage, qui dormira ensuite au sous-sol."
+          },
+          {
+            "id": "b",
+            "text": "Louer la puissance nécessaire dans le cloud pour trois jours",
+            "quality": "best",
+            "consequence": "Exactement le cas d'usage idéal du cloud : payer seulement ce qu'on consomme."
+          },
+          {
+            "id": "c",
+            "text": "Attendre qu'une machine interne se libère",
+            "quality": "ok",
+            "consequence": "Économique, mais le projet risque d'être retardé de plusieurs semaines."
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "situation": "Trois mois plus tard, la facture cloud a triplé.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Ignorer : c'est le prix de l'innovation",
+            "quality": "bad",
+            "consequence": "La facture continuera de grimper, et la direction finira par couper les budgets data."
+          },
+          {
+            "id": "b",
+            "text": "Demander aux équipes de « faire attention »",
+            "quality": "ok",
+            "consequence": "Bonne intention, mais sans visibilité, personne ne sait où sont les gaspillages."
+          },
+          {
+            "id": "c",
+            "text": "Mettre en place un suivi des coûts par projet, des alertes et un nettoyage des ressources inutilisées",
+            "quality": "best",
+            "consequence": "La bonne pratique : rendre les coûts visibles, attribuer un responsable et agir."
+          }
+        ]
+      }
+    ],
+    "successMessage": "Bravo ! Tu as fait des choix d'architecture judicieux et économiques.",
+    "pmTakeaway": "Dans un projet data ou IA, le coût d'exploitation (cloud, stockage, calcul) compte autant que le coût de construction. Intègre-le dès le budget initial et suis-le dans tes comités."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "La grande migration de Netflix",
+      "sector": "Médias",
+      "emoji": "☁️",
+      "story": "En 2008, une panne majeure de base de données bloque les envois de DVD de Netflix pendant plusieurs jours. L'entreprise décide de migrer vers le cloud d'Amazon. La migration prend sept ans et se termine en 2016, permettant d'absorber la croissance mondiale du streaming.",
+      "pmAngle": "Une migration vers le cloud est un programme de transformation de plusieurs années, pas un simple projet technique. Découpe-la en étapes qui apportent chacune de la valeur."
+    },
+    {
+      "id": "e2",
+      "title": "Le pipeline cassé du lundi matin",
+      "sector": "Commerce",
+      "emoji": "🔧",
+      "story": "Un lundi, la direction commerciale découvre des ventes du week-end à zéro sur son tableau de bord. Panique… jusqu'à ce qu'on comprenne que le pipeline nocturne a échoué silencieusement après une mise à jour du logiciel de caisse.",
+      "pmAngle": "Un pipeline se surveille comme une machine de production : alertes en cas d'échec, contrôles de cohérence, responsable identifié. Prévois-le dans le périmètre du projet."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "order",
+        "id": "q1",
+        "prompt": "Remets les étapes d'un pipeline ETL dans l'ordre.",
+        "items": [
+          "Extraire",
+          "Transformer",
+          "Charger"
+        ],
+        "explanation": "Extract, Transform, Load."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Quelle est la différence principale entre un entrepôt et un lac de données ?",
+        "options": [
+          "Il n'y en a aucune",
+          "L'entrepôt stocke des données propres et structurées ; le lac stocke des données brutes de tous formats",
+          "Le lac est plus petit",
+          "L'entrepôt est réservé aux images"
+        ],
+        "answer": 1,
+        "explanation": "L'entrepôt sert aux rapports, le lac à l'exploration et à l'IA."
+      },
+      {
+        "type": "mcq",
+        "id": "q3",
+        "prompt": "Quel est le principal avantage du cloud ?",
+        "options": [
+          "Il est toujours gratuit",
+          "On loue la puissance à la demande et on paie ce qu'on consomme",
+          "Il ne tombe jamais en panne",
+          "Il remplace les données"
+        ],
+        "answer": 1,
+        "explanation": "Flexibilité et paiement à l'usage."
+      },
+      {
+        "type": "truefalse",
+        "id": "q4",
+        "prompt": "Le cloud coûte forcément moins cher que des serveurs internes.",
+        "answer": false,
+        "explanation": "Faux. Mal piloté, il peut coûter très cher. Tout dépend de l'usage et du suivi des coûts."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Ton tableau de bord affiche des chiffres aberrants un matin. Quelle est la première chose à vérifier ?",
+        "options": [
+          "Que la direction a bien dormi",
+          "Que le pipeline de données s'est bien exécuté",
+          "Que le modèle d'IA est récent",
+          "Que l'écran fonctionne"
+        ],
+        "answer": 1,
+        "explanation": "Un pipeline en échec est l'une des causes les plus fréquentes de chiffres faux."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Lac de données — Wikipédia",
+      "description": "Le concept de data lake et ses différences avec l'entrepôt.",
+      "url": "https://fr.wikipedia.org/wiki/Lac_de_donn%C3%A9es",
+      "lang": "fr"
+    }
+  ]
+}

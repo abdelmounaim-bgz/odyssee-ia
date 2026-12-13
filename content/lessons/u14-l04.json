@@ -1,0 +1,299 @@
+{
+  "id": "u14-l04",
+  "unitId": "u14",
+  "kind": "lesson",
+  "title": "L'éthique dans un projet",
+  "subtitle": "Concevoir une IA digne de confiance, dès le départ",
+  "durationMin": 13,
+  "xp": 30,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Au-delà de la loi",
+      "body": "Ce qui est légal n'est pas toujours acceptable. Une IA conforme peut quand même choquer les utilisateurs, abîmer la confiance ou dégrader les conditions de travail. L'éthique, c'est se demander : **devrait-on le faire, et comment ?**",
+      "mascot": {
+        "mood": "thinking",
+        "line": "La confiance se gagne lentement et se perd très vite."
+      },
+      "visual": {
+        "kind": "comparison",
+        "left": {
+          "title": "Légal",
+          "points": [
+            "Respecter les règles",
+            "Obligatoire"
+          ]
+        },
+        "right": {
+          "title": "Éthique",
+          "points": [
+            "Faire ce qui est juste",
+            "Construire la confiance"
+          ]
+        }
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Les grands principes",
+      "body": "**Transparence** (on sait quand et comment l'IA intervient), **équité** (pas de discrimination), **supervision humaine**, **responsabilité** (quelqu'un répond des décisions), **robustesse et sécurité**, **respect de la vie privée** et **sobriété** environnementale.",
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🔍",
+          "⚖️",
+          "🧑",
+          "✍️",
+          "🛡️",
+          "🔒",
+          "🌱"
+        ]
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Des outils concrets",
+      "body": "L'**analyse d'impact** avant le projet, les **fiches modèles** (*model cards*, proposées en 2019) qui documentent ce qu'un modèle fait, ses limites et ses performances par groupe, un **registre** des systèmes d'IA, des **tests par groupe** et un **comité** pour les cas sensibles.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "L'impact environnemental",
+      "body": "Entraîner et utiliser de grands modèles consomme de l'électricité et de l'eau pour refroidir les centres de données. Choisir un modèle **adapté** plutôt que le plus gros, limiter les usages inutiles : la sobriété est aussi une question de coût.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Le plus gros modèle n'est pas toujours le meilleur choix !"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Le rôle du chef de projet",
+      "body": "L'éthique n'est pas une étape finale, c'est une série de questions à poser **à chaque phase** : au cadrage, sur les données, au choix du modèle, à l'évaluation, au déploiement. On parle d'éthique **dès la conception**.",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "💼",
+            "label": "Cadrage : impact"
+          },
+          {
+            "emoji": "🗂️",
+            "label": "Données : biais"
+          },
+          {
+            "emoji": "🤖",
+            "label": "Modèle : explicabilité"
+          },
+          {
+            "emoji": "✅",
+            "label": "Évaluation : par groupe"
+          },
+          {
+            "emoji": "🚀",
+            "label": "Déploiement : recours"
+          }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "type": "scenario",
+    "title": "Un projet sensible",
+    "context": "Ton entreprise veut un outil d'IA pour aider à présélectionner les candidats aux postes ouverts en mobilité interne. Tu pilotes le projet.",
+    "intro": "Un projet à haut risque, au cœur de la vie des salariés. Chaque choix compte.",
+    "instructions": "Choisis la meilleure option à chaque étape.",
+    "steps": [
+      {
+        "id": "s1",
+        "situation": "Le projet démarre. Par où commencer ?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Lancer le développement, on traitera l'éthique plus tard",
+            "quality": "bad",
+            "consequence": "Les problèmes découverts tard coûtent cher, et peuvent bloquer le projet juste avant le lancement."
+          },
+          {
+            "id": "b",
+            "text": "Mener une analyse d'impact avec les RH, les juristes, le DPO et les représentants du personnel",
+            "quality": "best",
+            "consequence": "Excellent : les risques sont identifiés tôt et les parties prenantes embarquées dès le départ."
+          },
+          {
+            "id": "c",
+            "text": "Demander l'avis du service juridique à la fin",
+            "quality": "ok",
+            "consequence": "Mieux que rien, mais les choix structurants seront déjà faits."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "situation": "L'analyse des données montre que, par le passé, les femmes ont été moins souvent promues à compétences égales.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Utiliser les données telles quelles",
+            "quality": "bad",
+            "consequence": "Le modèle apprendra à reproduire cette inégalité, et l'aggravera peut-être."
+          },
+          {
+            "id": "b",
+            "text": "Retirer simplement la variable « genre »",
+            "quality": "ok",
+            "consequence": "Insuffisant : d'autres variables (temps partiel, interruptions de carrière) peuvent servir de substitut."
+          },
+          {
+            "id": "c",
+            "text": "Analyser le biais, revoir les données et les critères, et tester les résultats par groupe",
+            "quality": "best",
+            "consequence": "La bonne démarche : on agit sur les causes et on vérifie les effets."
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "situation": "Comment l'outil doit-il intervenir dans la décision ?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "L'outil décide automatiquement qui passe en entretien",
+            "quality": "bad",
+            "consequence": "Une décision importante pour les personnes, sans contrôle humain : contraire aux principes et aux exigences du haut risque."
+          },
+          {
+            "id": "b",
+            "text": "L'outil propose une présélection argumentée ; un humain décide et peut s'en écarter",
+            "quality": "best",
+            "consequence": "La supervision humaine est réelle : l'outil aide, l'humain décide en connaissance de cause."
+          },
+          {
+            "id": "c",
+            "text": "L'outil classe, un humain valide la liste en bloc",
+            "quality": "ok",
+            "consequence": "Un contrôle existe, mais une validation en bloc risque de devenir un simple tampon."
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "situation": "L'outil est prêt. Comment l'annoncer aux salariés ?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Ne pas en parler pour éviter les inquiétudes",
+            "quality": "bad",
+            "consequence": "Quand les salariés l'apprendront, la confiance sera rompue. Et l'information est une obligation."
+          },
+          {
+            "id": "b",
+            "text": "Mentionner l'outil dans une note interne",
+            "quality": "ok",
+            "consequence": "L'information existe, mais sans explication ni recours, les inquiétudes restent."
+          },
+          {
+            "id": "c",
+            "text": "Informer clairement, expliquer les critères et prévoir un moyen de contester une décision",
+            "quality": "best",
+            "consequence": "Transparence et recours : les conditions de la confiance."
+          }
+        ]
+      }
+    ],
+    "successMessage": "Bravo ! Tu as piloté un projet sensible de façon responsable.",
+    "pmTakeaway": "Ajoute à chaque jalon de tes projets IA une question éthique explicite : qui pourrait être lésé ? comment le saurons-nous ? qui peut contester ? Documenter les réponses protège les personnes… et le projet."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Les fiches modèles",
+      "sector": "Bonnes pratiques",
+      "emoji": "🗂️",
+      "story": "En 2019, des chercheurs proposent les *model cards* : une fiche standard qui accompagne chaque modèle, avec son usage prévu, ses limites, les données utilisées et ses performances pour différents groupes. De nombreuses organisations l'ont adoptée sous une forme ou une autre.",
+      "pmAngle": "Exige une fiche de ce type pour chaque modèle de ton projet, qu'il soit développé ou acheté. C'est une base précieuse pour la conformité et la maintenance."
+    },
+    {
+      "id": "e2",
+      "title": "Le modèle plus petit, et meilleur",
+      "sector": "Services",
+      "emoji": "🌱",
+      "story": "Une équipe utilise un très grand modèle généraliste pour classer des demandes clients en cinq catégories. En testant un modèle beaucoup plus petit, spécialisé sur la tâche, elle obtient des résultats équivalents pour une fraction du coût et de la consommation d'énergie.",
+      "pmAngle": "Teste toujours un modèle « juste suffisant ». C'est bon pour le budget, pour la planète, et souvent pour la rapidité de réponse."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "truefalse",
+        "id": "q1",
+        "prompt": "Un projet IA conforme à la loi est forcément éthique.",
+        "answer": false,
+        "explanation": "Faux. La loi est un minimum ; l'éthique pose aussi la question de ce qui est juste et acceptable."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Qu'est-ce qu'une « fiche modèle » (model card) ?",
+        "options": [
+          "Une carte de visite",
+          "Un document qui décrit l'usage prévu d'un modèle, ses limites et ses performances par groupe",
+          "Un contrat de licence",
+          "Un mot de passe"
+        ],
+        "answer": 1,
+        "explanation": "Un outil de transparence et de documentation."
+      },
+      {
+        "type": "mcq",
+        "id": "q3",
+        "prompt": "Que signifie l'éthique « dès la conception » ?",
+        "options": [
+          "Traiter l'éthique uniquement à la fin",
+          "Poser les questions éthiques à chaque phase du projet, dès le cadrage",
+          "Confier l'éthique à un prestataire",
+          "Écrire une charte et ne plus y penser"
+        ],
+        "answer": 1,
+        "explanation": "Les questions se posent à chaque étape, pas seulement au lancement."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Dans un outil d'aide à la décision RH, quelle organisation garantit une vraie supervision humaine ?",
+        "options": [
+          "L'outil décide seul",
+          "L'outil propose une recommandation argumentée, un humain décide et peut s'en écarter",
+          "Un humain valide la liste en bloc sans la regarder",
+          "On tire au sort"
+        ],
+        "answer": 1,
+        "explanation": "La supervision doit être réelle, pas un simple tampon."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Pourquoi choisir un modèle « juste suffisant » plutôt que le plus gros ?",
+        "options": [
+          "Par manque d'ambition",
+          "Pour réduire les coûts, la consommation d'énergie et souvent le temps de réponse",
+          "Parce que les gros modèles sont interdits",
+          "Ça n'a aucune importance"
+        ],
+        "answer": 1,
+        "explanation": "La sobriété est à la fois écologique et économique."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "cours",
+      "title": "Ethics of AI (Université d'Helsinki)",
+      "description": "Un cours en ligne gratuit sur l'éthique de l'IA, par les créateurs d'Elements of AI. En anglais.",
+      "url": "https://ethics-of-ai.mooc.fi/",
+      "lang": "en"
+    }
+  ]
+}

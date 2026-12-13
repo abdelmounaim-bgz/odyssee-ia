@@ -1,0 +1,280 @@
+{
+  "id": "u08-l03",
+  "unitId": "u08",
+  "kind": "lesson",
+  "title": "BI et métiers de la data",
+  "subtitle": "Qui fait quoi dans une équipe data ?",
+  "durationMin": 12,
+  "xp": 30,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "La BI : voir pour décider",
+      "body": "La **business intelligence** transforme les données en **tableaux de bord** et en **indicateurs** (KPI) pour aider à décider. Des outils comme Power BI ou Tableau l'ont rendue accessible à tous les métiers.",
+      "mascot": {
+        "mood": "happy"
+      },
+      "visual": {
+        "kind": "bars",
+        "bars": [
+          {
+            "label": "Janvier",
+            "value": 62
+          },
+          {
+            "label": "Février",
+            "value": 70
+          },
+          {
+            "label": "Mars",
+            "value": 55,
+            "highlight": true
+          },
+          {
+            "label": "Avril",
+            "value": 78
+          }
+        ],
+        "unit": "k€",
+        "caption": "Un tableau de bord fait parler les chiffres"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Le data scientist (2008)",
+      "body": "Vers 2008, **DJ Patil** et **Jeff Hammerbacher**, chez LinkedIn et Facebook, popularisent le titre de **data scientist**. En 2012, la *Harvard Business Review* le qualifie de métier le plus attractif du XXIe siècle.",
+      "visual": {
+        "kind": "keyfact",
+        "value": "2012",
+        "label": "« Le métier le plus sexy du XXIe siècle » selon la HBR"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Une équipe, plusieurs métiers",
+      "body": "Le **data engineer** construit les pipelines. Le **data analyst** produit analyses et tableaux de bord. Le **data scientist** conçoit les modèles. Le **ML engineer** les met en production. Le **data steward** veille à la qualité et aux règles d'usage.",
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🔧",
+          "📊",
+          "🧪",
+          "🚀",
+          "🛡️"
+        ],
+        "caption": "Engineer · Analyst · Scientist · ML engineer · Steward"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Le chef de projet, chef d'orchestre",
+      "body": "Au milieu, le chef de projet ou le product owner data fait le lien entre métier et technique : il traduit les besoins, priorise, arbitre et s'assure que les résultats sont utilisés.",
+      "mascot": {
+        "mood": "explaining",
+        "line": "C'est toi !"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Attention aux indicateurs",
+      "body": "L'économiste Charles Goodhart a laissé son nom à une loi : **quand une mesure devient un objectif, elle cesse d'être une bonne mesure**.\n\nSi on juge un service uniquement sur un chiffre, les équipes optimisent le chiffre… pas forcément la réalité.",
+      "mascot": {
+        "mood": "thinking"
+      }
+    }
+  ],
+  "practice": {
+    "type": "drag-to-bucket",
+    "title": "Qui fait quoi ?",
+    "intro": "Une entreprise monte son équipe data. Voici les tâches à répartir.",
+    "instructions": "Attribue chaque tâche au bon métier.",
+    "layout": "columns",
+    "buckets": [
+      {
+        "id": "engineer",
+        "label": "Data engineer",
+        "emoji": "🔧"
+      },
+      {
+        "id": "analyst",
+        "label": "Data analyst",
+        "emoji": "📊"
+      },
+      {
+        "id": "scientist",
+        "label": "Data scientist",
+        "emoji": "🧪"
+      },
+      {
+        "id": "mle",
+        "label": "ML engineer",
+        "emoji": "🚀"
+      },
+      {
+        "id": "steward",
+        "label": "Data steward",
+        "emoji": "🛡️"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "text": "Construire le pipeline qui récupère les ventes chaque nuit",
+        "bucket": "engineer",
+        "feedback": "La plomberie des données : data engineer."
+      },
+      {
+        "id": "i2",
+        "text": "Garantir que les données arrivent complètes et à l'heure",
+        "bucket": "engineer",
+        "feedback": "La fiabilité des flux : data engineer."
+      },
+      {
+        "id": "i3",
+        "text": "Créer le tableau de bord des ventes pour la direction",
+        "bucket": "analyst",
+        "feedback": "Mettre les données en forme pour décider : data analyst."
+      },
+      {
+        "id": "i4",
+        "text": "Expliquer pourquoi les ventes ont baissé en mars",
+        "bucket": "analyst",
+        "feedback": "Analyser et interpréter : data analyst."
+      },
+      {
+        "id": "i5",
+        "text": "Concevoir un modèle qui prédit le départ des clients",
+        "bucket": "scientist",
+        "feedback": "Modélisation prédictive : data scientist."
+      },
+      {
+        "id": "i6",
+        "text": "Tester plusieurs algorithmes et choisir le meilleur",
+        "bucket": "scientist",
+        "feedback": "Expérimentation : data scientist."
+      },
+      {
+        "id": "i7",
+        "text": "Mettre le modèle en production et surveiller ses performances",
+        "bucket": "mle",
+        "feedback": "Industrialiser les modèles : ML engineer."
+      },
+      {
+        "id": "i8",
+        "text": "Définir qui a le droit d'accéder aux données clients",
+        "bucket": "steward",
+        "feedback": "Gouvernance et règles d'usage : data steward."
+      },
+      {
+        "id": "i9",
+        "text": "Rédiger les définitions officielles des indicateurs",
+        "bucket": "steward",
+        "feedback": "Un même indicateur doit vouloir dire la même chose pour tous : data steward."
+      }
+    ],
+    "successMessage": "Parfait ! Tu connais les grands métiers de la data.",
+    "pmTakeaway": "Un data scientist seul ne fait pas un projet IA. Vérifie dès le cadrage que tous les rôles sont couverts, même partiellement : pipelines, analyse, modèle, mise en production, gouvernance."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "La loi de Goodhart au centre d'appels",
+      "sector": "Relation client",
+      "emoji": "☎️",
+      "story": "Un centre d'appels fixe comme objectif principal la durée moyenne des appels. Les conseillers raccourcissent les échanges, parfois en raccrochant avant d'avoir résolu le problème. L'indicateur s'améliore, la satisfaction client s'effondre et les rappels explosent.",
+      "pmAngle": "Équilibre toujours un indicateur par un autre qui le contrebalance : durée d'appel ET taux de résolution au premier contact. Et revois tes KPI quand les comportements dérivent."
+    },
+    {
+      "id": "e2",
+      "title": "L'équipe data qui livre",
+      "sector": "Distribution",
+      "emoji": "🤝",
+      "story": "Une enseigne crée une petite équipe mixte : un data engineer, un analyst, un data scientist, et un chef de projet issu du métier. Plutôt que de grands projets, l'équipe livre un cas d'usage tous les trois mois. En deux ans, la data passe de sujet technique à réflexe de toute l'entreprise.",
+      "pmAngle": "Une petite équipe pluridisciplinaire, proche du métier, avec des livraisons régulières : c'est souvent la meilleure façon de démarrer."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "match",
+        "id": "q1",
+        "prompt": "Associe chaque métier à sa mission principale.",
+        "pairs": [
+          {
+            "left": "Data engineer",
+            "right": "Construire les pipelines de données"
+          },
+          {
+            "left": "Data analyst",
+            "right": "Produire analyses et tableaux de bord"
+          },
+          {
+            "left": "Data scientist",
+            "right": "Concevoir des modèles prédictifs"
+          },
+          {
+            "left": "ML engineer",
+            "right": "Mettre les modèles en production"
+          }
+        ],
+        "explanation": "Chaque rôle est un maillon de la chaîne de valeur des données."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Que dit la loi de Goodhart ?",
+        "options": [
+          "Les données doublent tous les deux ans",
+          "Quand une mesure devient un objectif, elle cesse d'être une bonne mesure",
+          "Plus de données donne toujours de meilleurs résultats",
+          "Il faut toujours un tableau de bord"
+        ],
+        "answer": 1,
+        "explanation": "Les équipes finissent par optimiser le chiffre plutôt que la réalité qu'il mesure."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Un data scientist suffit pour mener un projet IA de bout en bout.",
+        "answer": false,
+        "explanation": "Faux. Il faut aussi des pipelines, une mise en production, une gouvernance et un lien fort avec le métier."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Qui veille aux règles d'accès et à la définition des indicateurs ?",
+        "options": [
+          "Le data steward",
+          "Le data scientist",
+          "Le directeur commercial",
+          "Le fournisseur cloud"
+        ],
+        "answer": 0,
+        "explanation": "La gouvernance des données est son cœur de métier."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Comment limiter les effets pervers d'un indicateur ?",
+        "options": [
+          "Le cacher aux équipes",
+          "L'équilibrer par un autre indicateur complémentaire",
+          "En ajouter vingt autres",
+          "Le changer chaque semaine"
+        ],
+        "answer": 1,
+        "explanation": "Par exemple : rapidité ET qualité, volume ET satisfaction."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "cours",
+      "title": "Kaggle Learn",
+      "description": "Des micro-cours gratuits et pratiques pour découvrir l'analyse de données et le machine learning. En anglais.",
+      "url": "https://www.kaggle.com/learn",
+      "lang": "en"
+    }
+  ]
+}

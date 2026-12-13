@@ -1,0 +1,202 @@
+{
+  "id": "u11-l04",
+  "unitId": "u11",
+  "kind": "checkpoint",
+  "title": "Checkpoint : le langage",
+  "subtitle": "Fais le point sur la révolution du langage",
+  "durationMin": 10,
+  "xp": 40,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "On fait le point !",
+      "body": "Des mots transformés en nombres à l'attention, tu as compris comment les machines ont appris à « lire ». Récapitulons avant d'attaquer l'IA générative.",
+      "mascot": {
+        "mood": "celebrating",
+        "line": "Te voilà linguiste numérique !"
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🔤",
+          "🧠",
+          "🏆"
+        ]
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Trois idées clés",
+      "body": "1️⃣ Les mots deviennent des **embeddings** : des coordonnées où les sens proches sont voisins.\n\n2️⃣ L'**attention** permet à chaque mot de tenir compte de tout son contexte.\n\n3️⃣ Le **pré-entraînement** sur d'immenses volumes de texte, puis l'affinage, rend les modèles polyvalents."
+    },
+    {
+      "id": "t3",
+      "title": "La suite : générer",
+      "body": "En combinant Transformer, pré-entraînement et une échelle toujours plus grande, on obtient des modèles capables non seulement de comprendre, mais de **créer** : c'est l'IA générative.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Direction GPT et ChatGPT !"
+      }
+    }
+  ],
+  "practice": {
+    "type": "timeline-order",
+    "title": "La chronologie du langage",
+    "intro": "Sept étapes de l'histoire des machines et du langage se sont mélangées.",
+    "instructions": "Classe-les de la plus ancienne à la plus récente.",
+    "events": [
+      {
+        "id": "ev1",
+        "year": 1954,
+        "title": "L'expérience Georgetown-IBM",
+        "description": "Un ordinateur traduit automatiquement une soixantaine de phrases du russe vers l'anglais."
+      },
+      {
+        "id": "ev2",
+        "year": 1966,
+        "title": "ELIZA",
+        "description": "Le chatbot de Weizenbaum donne l'illusion de converser."
+      },
+      {
+        "id": "ev3",
+        "year": 1997,
+        "title": "Les LSTM",
+        "description": "Des réseaux dotés d'une mémoire pour traiter les séquences de mots."
+      },
+      {
+        "id": "ev4",
+        "year": 2013,
+        "title": "word2vec",
+        "description": "Google apprend des coordonnées de mots qui capturent leur sens."
+      },
+      {
+        "id": "ev5",
+        "year": 2016,
+        "title": "La traduction neuronale",
+        "description": "Google Traduction passe aux réseaux de neurones."
+      },
+      {
+        "id": "ev6",
+        "year": 2017,
+        "title": "Le Transformer",
+        "description": "L'article « Attention Is All You Need » introduit l'architecture qui va tout changer."
+      },
+      {
+        "id": "ev7",
+        "year": 2018,
+        "title": "BERT",
+        "description": "Google présente un modèle pré-entraîné qui excelle à comprendre le texte."
+      }
+    ],
+    "successMessage": "Chronologie parfaite ! Tu connais 60 ans d'histoire du langage et des machines.",
+    "pmTakeaway": "Il a fallu plus de 60 ans entre les premières traductions automatiques et des systèmes vraiment fiables. Les progrès récents sont spectaculaires, mais ils reposent sur des décennies de recherche : méfie-toi des promesses de « révolution instantanée »."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "La promesse de 1954",
+      "sector": "Langues",
+      "emoji": "🗞️",
+      "story": "Après l'expérience Georgetown-IBM de 1954, des chercheurs annoncent que la traduction automatique sera un problème résolu d'ici trois à cinq ans. Il faudra en réalité plus de soixante ans pour atteindre une qualité réellement utilisable au quotidien.",
+      "pmAngle": "Une démonstration réussie sur 60 phrases soigneusement choisies ne prouve pas qu'un système marche sur des millions de textes réels. Exige toujours un test sur un échantillon représentatif."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "order",
+        "id": "q1",
+        "prompt": "Remets ces étapes dans l'ordre.",
+        "items": [
+          "ELIZA",
+          "word2vec",
+          "Transformer",
+          "BERT"
+        ],
+        "explanation": "1966, 2013, 2017, 2018."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Que permettent les embeddings ?",
+        "options": [
+          "De représenter le sens des mots par des nombres",
+          "De traduire automatiquement",
+          "De compresser des images",
+          "D'écrire plus vite"
+        ],
+        "answer": 0,
+        "explanation": "Des coordonnées où les sens proches sont voisins."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Le mécanisme d'attention permet à chaque mot de tenir compte de tous les autres mots de la phrase.",
+        "answer": true,
+        "explanation": "Vrai : c'est le cœur du Transformer."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Qu'est-ce que le pré-entraînement ?",
+        "options": [
+          "Un entraînement sur des données étiquetées à la main",
+          "Un entraînement sur d'immenses volumes de texte, en devinant des mots cachés ou suivants",
+          "Un test avant la mise en production",
+          "Une formation des utilisateurs"
+        ],
+        "answer": 1,
+        "explanation": "Le texte fournit ses propres exercices."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Résumer automatiquement un compte rendu, c'est une tâche de…",
+        "options": [
+          "Classification",
+          "Extraction",
+          "Résumé",
+          "Traduction"
+        ],
+        "answer": 2,
+        "explanation": "On condense l'essentiel."
+      },
+      {
+        "type": "match",
+        "id": "q6",
+        "prompt": "Associe chaque innovation à son apport.",
+        "pairs": [
+          {
+            "left": "word2vec",
+            "right": "Des coordonnées pour le sens des mots"
+          },
+          {
+            "left": "Transformer",
+            "right": "Le mécanisme d'attention"
+          },
+          {
+            "left": "BERT",
+            "right": "Un modèle pré-entraîné pour comprendre"
+          }
+        ],
+        "explanation": "Trois briques de la révolution du langage."
+      },
+      {
+        "type": "truefalse",
+        "id": "q7",
+        "prompt": "Les embeddings appris sur des textes humains peuvent reproduire des stéréotypes.",
+        "answer": true,
+        "explanation": "Vrai. Les modèles héritent des biais présents dans leurs données."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "livre",
+      "title": "Quand la machine apprend — Yann LeCun",
+      "description": "Pour approfondir l'histoire des réseaux de neurones jusqu'aux modèles de langage.",
+      "lang": "fr"
+    }
+  ]
+}

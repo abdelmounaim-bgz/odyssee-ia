@@ -79,8 +79,16 @@ function describe(v: unknown) {
 
 const KINDS = ["lesson", "checkpoint", "capstone"] as const;
 const MOODS = ["happy", "thinking", "explaining", "surprised", "celebrating"] as const;
-const DIAGRAMS = ["nested-circles", "neuron-bio", "neuron-formal", "turing-test"] as const;
-const PRACTICES = ["swipe-sort", "drag-to-bucket", "timeline-order", "neuron-playground", "chat-judge"] as const;
+const DIAGRAMS = ["nested-circles", "neuron-bio", "neuron-formal", "turing-test", "neural-network"] as const;
+const PRACTICES = [
+  "swipe-sort",
+  "drag-to-bucket",
+  "timeline-order",
+  "neuron-playground",
+  "chat-judge",
+  "scenario",
+  "slider-explorer",
+] as const;
 const RESOURCE_TYPES = ["livre", "film", "article", "outil", "cours", "vidéo"] as const;
 
 export function validateCourse(raw: unknown, file = "content/course.json"): Course {
@@ -223,6 +231,9 @@ function validateVisual(v: V, raw: unknown, p: string) {
     "comparison",
     "timeline",
     "diagram",
+    "flow",
+    "bars",
+    "table",
   ] as const);
   switch (kind) {
     case "emoji-scene":
@@ -256,6 +267,39 @@ function validateVisual(v: V, raw: unknown, p: string) {
       v.oneOf(vis.diagram, `${p}.diagram`, DIAGRAMS);
       v.str(vis.highlight, `${p}.highlight`, { optional: true });
       break;
+    case "flow":
+      v.arr(vis.steps, `${p}.steps`, { min: 2 }).forEach((st, i) => {
+        const sp = v.obj(st, `${p}.steps[${i}]`);
+        v.str(sp.emoji, `${p}.steps[${i}].emoji`);
+        v.str(sp.label, `${p}.steps[${i}].label`);
+      });
+      v.bool(vis.cycle, `${p}.cycle`, { optional: true });
+      break;
+    case "bars":
+      v.arr(vis.bars, `${p}.bars`, { min: 1 }).forEach((b, i) => {
+        const bp = v.obj(b, `${p}.bars[${i}]`);
+        v.str(bp.label, `${p}.bars[${i}].label`);
+        v.num(bp.value, `${p}.bars[${i}].value`, { min: 0 });
+        v.bool(bp.highlight, `${p}.bars[${i}].highlight`, { optional: true });
+      });
+      if (vis.unit !== undefined && typeof vis.unit !== "string") v.fail(`${p}.unit`, "expected a string");
+      v.str(vis.caption, `${p}.caption`, { optional: true });
+      break;
+    case "table": {
+      const cols = v.arr(vis.columns, `${p}.columns`, { min: 1 });
+      cols.forEach((c, i) => {
+        if (typeof c !== "string") v.fail(`${p}.columns[${i}]`, "expected a string");
+      });
+      v.arr(vis.rows, `${p}.rows`, { min: 1 }).forEach((r, i) => {
+        const row = v.arr(r, `${p}.rows[${i}]`);
+        if (row.length !== cols.length) v.fail(`${p}.rows[${i}]`, `expected ${cols.length} cells (one per column), got ${row.length}`);
+        row.forEach((cell, ci) => {
+          if (typeof cell !== "string") v.fail(`${p}.rows[${i}][${ci}]`, "expected a string");
+        });
+      });
+      v.str(vis.caption, `${p}.caption`, { optional: true });
+      break;
+    }
   }
 }
 
@@ -355,6 +399,55 @@ function validatePractice(v: V, raw: unknown, p: string) {
         const impossible = v.bool(ch.impossible, `${cp}.impossible`, { optional: true });
         if (impossible) v.str(ch.impossibleReveal, `${cp}.impossibleReveal`);
       });
+      break;
+    }
+    case "scenario": {
+      v.str(pr.context, `${p}.context`);
+      const steps = v.arr(pr.steps, `${p}.steps`, { min: 1 });
+      v.uniqueIds(steps, `${p}.steps`);
+      steps.forEach((st, i) => {
+        const sp = `${p}.steps[${i}]`;
+        const step = v.obj(st, sp);
+        v.str(step.id, `${sp}.id`);
+        v.str(step.situation, `${sp}.situation`);
+        const choices = v.arr(step.choices, `${sp}.choices`, { min: 2 });
+        v.uniqueIds(choices, `${sp}.choices`);
+        let hasBest = false;
+        choices.forEach((c, ci) => {
+          const cp = `${sp}.choices[${ci}]`;
+          const choice = v.obj(c, cp);
+          v.str(choice.id, `${cp}.id`);
+          v.str(choice.text, `${cp}.text`);
+          if (v.oneOf(choice.quality, `${cp}.quality`, ["best", "ok", "bad"] as const) === "best") hasBest = true;
+          v.str(choice.consequence, `${cp}.consequence`);
+        });
+        if (!hasBest) v.fail(`${sp}.choices`, "at least one choice must have quality \"best\"");
+      });
+      break;
+    }
+    case "slider-explorer": {
+      v.str(pr.sliderLabel, `${p}.sliderLabel`);
+      const states = v.arr(pr.states, `${p}.states`, { min: 2 });
+      states.forEach((st, i) => {
+        const sp = `${p}.states[${i}]`;
+        const state = v.obj(st, sp);
+        v.str(state.value, `${sp}.value`);
+        v.str(state.title, `${sp}.title`);
+        v.str(state.description, `${sp}.description`);
+        if (state.mood !== undefined) v.oneOf(state.mood, `${sp}.mood`, ["good", "warning", "bad"] as const);
+        v.arr(state.metrics, `${sp}.metrics`, { optional: true }).forEach((m, mi) => {
+          const mp = `${sp}.metrics[${mi}]`;
+          const metric = v.obj(m, mp);
+          v.str(metric.label, `${mp}.label`);
+          v.num(metric.value, `${mp}.value`, { min: 0 });
+          v.num(metric.max, `${mp}.max`, { min: 0.0001 });
+          if (metric.unit !== undefined && typeof metric.unit !== "string") v.fail(`${mp}.unit`, "expected a string");
+        });
+      });
+      const q = v.obj(pr.question, `${p}.question`);
+      v.str(q.prompt, `${p}.question.prompt`);
+      v.num(q.correctState, `${p}.question.correctState`, { int: true, min: 0, max: states.length - 1 });
+      v.str(q.feedback, `${p}.question.feedback`);
       break;
     }
     case "chat-judge": {

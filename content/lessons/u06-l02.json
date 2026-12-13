@@ -1,0 +1,257 @@
+{
+  "id": "u06-l02",
+  "unitId": "u06",
+  "kind": "lesson",
+  "title": "Le panier de la ménagère",
+  "subtitle": "Qu'est-ce qu'on achète ensemble ?",
+  "durationMin": 13,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Les règles d'association",
+      "body": "En 1993, des chercheurs d'IBM menés par **Rakesh Agrawal** proposent une méthode pour trouver automatiquement les produits souvent achetés ensemble dans des millions de tickets de caisse.\n\nRésultat : des **règles d'association**.",
+      "mascot": {
+        "mood": "happy"
+      },
+      "visual": {
+        "kind": "keyfact",
+        "value": "1993",
+        "label": "Les règles d'association à grande échelle"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "À quoi ressemble une règle ?",
+      "body": "Une règle d'association s'écrit : **{pâtes, sauce tomate} → {parmesan}**.\n\nAutrement dit : les clients qui achètent des pâtes et de la sauce tomate achètent souvent aussi du parmesan.",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "🍝",
+            "label": "Pâtes"
+          },
+          {
+            "emoji": "🍅",
+            "label": "Sauce tomate"
+          },
+          {
+            "emoji": "🧀",
+            "label": "→ Parmesan"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Support et confiance",
+      "body": "Deux mesures disent si une règle compte. Le **support** : la règle concerne-t-elle beaucoup de tickets ? La **confiance** : quand on a le début de la règle, a-t-on souvent la fin ?\n\nSur 1 000 tickets, 100 ont pâtes et sauce, dont 60 avec du parmesan : support de 6 %, confiance de 60 %.",
+      "visual": {
+        "kind": "table",
+        "columns": [
+          "Mesure",
+          "Calcul",
+          "Résultat"
+        ],
+        "rows": [
+          [
+            "Support",
+            "60 tickets sur 1 000",
+            "6 %"
+          ],
+          [
+            "Confiance",
+            "60 sur 100",
+            "60 %"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t4",
+      "title": "La légende des bières et des couches",
+      "body": "On raconte souvent qu'un supermarché aurait découvert que les jeunes pères achetaient des couches… et de la bière le vendredi soir. L'histoire est en grande partie une **légende embellie**, mais elle est devenue le symbole du data mining.",
+      "mascot": {
+        "mood": "surprised",
+        "line": "Belle histoire… mais méfie-toi des anecdotes trop parfaites !"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Corrélation n'est pas causalité",
+      "body": "Deux choses qui arrivent ensemble ne sont pas forcément liées par une cause. Les ventes de glaces et de crème solaire montent en même temps : ce n'est pas la glace qui fait acheter de la crème, c'est **l'été**.",
+      "mascot": {
+        "mood": "explaining"
+      },
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "☀️",
+            "label": "Été"
+          },
+          {
+            "emoji": "🍦",
+            "label": "Plus de glaces"
+          },
+          {
+            "emoji": "🧴",
+            "label": "Plus de crème solaire"
+          }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "type": "swipe-sort",
+    "title": "Pépite ou fausse piste ?",
+    "intro": "L'algorithme a trouvé des règles dans les tickets d'un supermarché. Toutes ne méritent pas d'être exploitées !",
+    "instructions": "Glisse à droite si la règle est exploitable, à gauche si c'est une fausse piste.",
+    "leftLabel": "Fausse piste",
+    "rightLabel": "Exploitable",
+    "cards": [
+      {
+        "id": "c1",
+        "emoji": "🔥",
+        "text": "{barbecue} → {charbon} : confiance 80 %, support 5 %",
+        "answer": "right",
+        "feedback": "Exploitable : forte confiance, support correct. On peut placer le charbon près des barbecues."
+      },
+      {
+        "id": "c2",
+        "emoji": "🛍️",
+        "text": "{n'importe quel produit} → {sac de caisse} : confiance 70 %",
+        "answer": "left",
+        "feedback": "Fausse piste : presque tout le monde prend un sac, quoi qu'il achète. La règle n'apprend rien."
+      },
+      {
+        "id": "c3",
+        "emoji": "🥂",
+        "text": "{caviar} → {champagne} : confiance 90 %, mais seulement 3 tickets sur un million",
+        "answer": "left",
+        "feedback": "Fausse piste : support bien trop faible pour en tirer une décision."
+      },
+      {
+        "id": "c4",
+        "emoji": "👶",
+        "text": "{couches} → {lingettes} : confiance 65 %, support 4 %",
+        "answer": "right",
+        "feedback": "Exploitable : un vrai lien d'usage, assez fréquent pour une promotion croisée."
+      },
+      {
+        "id": "c5",
+        "emoji": "🍦",
+        "text": "« Les glaces font acheter de la crème solaire, mettons-les côte à côte toute l'année »",
+        "answer": "left",
+        "feedback": "Fausse piste : c'est l'été qui explique les deux. Corrélation n'est pas causalité !"
+      },
+      {
+        "id": "c6",
+        "emoji": "🖨️",
+        "text": "{imprimante} → {cartouches d'encre} : confiance 75 %",
+        "answer": "right",
+        "feedback": "Exploitable : une vente complémentaire évidente à proposer au moment de l'achat."
+      },
+      {
+        "id": "c7",
+        "emoji": "🥖",
+        "text": "{lait} → {pain} : confiance 50 %, alors que la moitié de tous les clients achètent du pain",
+        "answer": "left",
+        "feedback": "Fausse piste : acheter du lait n'augmente pas la probabilité d'acheter du pain. La règle n'apporte rien."
+      }
+    ],
+    "successMessage": "Bien joué ! Tu sais repérer les règles qui ont vraiment de la valeur.",
+    "pmTakeaway": "Une règle trouvée par un algorithme est une hypothèse, pas une vérité. Avant d'agir, vérifie sa fréquence, son intérêt réel et sa logique métier, puis teste-la à petite échelle."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "« Les clients ayant acheté ceci… »",
+      "sector": "E-commerce",
+      "emoji": "🛒",
+      "story": "Au début des années 2000, Amazon généralise les recommandations du type « les clients ayant acheté cet article ont aussi acheté… ». C'est une version moderne et à très grande échelle des règles d'association, calculée sur des millions de commandes.",
+      "pmAngle": "Une fonctionnalité simple, compréhensible par l'utilisateur et directement liée au chiffre d'affaires : le profil idéal d'un premier cas d'usage data."
+    },
+    {
+      "id": "e2",
+      "title": "L'agencement des rayons",
+      "sector": "Grande distribution",
+      "emoji": "🏬",
+      "story": "Un distributeur utilise l'analyse des paniers pour réorganiser ses rayons et ses promotions. Mais il teste d'abord les changements dans quelques magasins pilotes, en comparant avec des magasins similaires restés inchangés, avant de généraliser.",
+      "pmAngle": "Teste avant de généraliser : un pilote avec un groupe de comparaison est la meilleure façon de prouver qu'une découverte crée vraiment de la valeur."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Que décrit la règle {pâtes} → {parmesan} ?",
+        "options": [
+          "Le parmesan est moins cher que les pâtes",
+          "Les acheteurs de pâtes achètent souvent aussi du parmesan",
+          "Il faut acheter des pâtes pour avoir du parmesan",
+          "Le parmesan est en rupture"
+        ],
+        "answer": 1,
+        "explanation": "Une règle d'association décrit ce qui est souvent acheté ensemble."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Sur 200 tickets contenant des pâtes, 50 contiennent aussi du parmesan. Quelle est la confiance de la règle {pâtes} → {parmesan} ?",
+        "options": [
+          "10 %",
+          "25 %",
+          "50 %",
+          "200 %"
+        ],
+        "answer": 1,
+        "explanation": "50 sur 200, soit 25 %."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Une règle avec une confiance de 90 % est toujours exploitable.",
+        "answer": false,
+        "explanation": "Faux. Si elle ne concerne qu'une poignée de tickets (support très faible), elle ne permet aucune décision fiable."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Les ventes de parapluies et de bottes augmentent en même temps. Que peut-on en conclure ?",
+        "options": [
+          "Les parapluies font acheter des bottes",
+          "Une cause commune (la pluie) explique probablement les deux",
+          "Il faut arrêter de vendre des bottes",
+          "Rien du tout, c'est un hasard"
+        ],
+        "answer": 1,
+        "explanation": "Corrélation n'est pas causalité : cherche la cause commune."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "L'algorithme suggère de déplacer un rayon entier. Quelle est la meilleure démarche ?",
+        "options": [
+          "Le faire immédiatement dans tous les magasins",
+          "Tester dans quelques magasins pilotes en comparant avec des magasins témoins",
+          "Ignorer la suggestion",
+          "Demander un autre algorithme"
+        ],
+        "answer": 1,
+        "explanation": "Un test à petite échelle avec comparaison permet de mesurer l'effet réel."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Exploration de données — Wikipédia",
+      "description": "La section sur les règles d'association approfondit support et confiance.",
+      "url": "https://fr.wikipedia.org/wiki/Exploration_de_donn%C3%A9es",
+      "lang": "fr"
+    }
+  ]
+}

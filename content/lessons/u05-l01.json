@@ -1,0 +1,280 @@
+{
+  "id": "u05-l01",
+  "unitId": "u05",
+  "kind": "lesson",
+  "title": "Qu'est-ce qu'une donnée ?",
+  "subtitle": "Le carburant de toute l'IA moderne",
+  "durationMin": 11,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Le carburant de l'IA",
+      "body": "Après l'échec des règles écrites à la main, l'IA va changer de stratégie : **apprendre à partir des données**. Mais au fait, qu'est-ce qu'une donnée ?\n\nC'est un fait enregistré : un nombre, un mot, une date, une image, un clic.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Bienvenue dans l'unité la plus importante pour un chef de projet !"
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🔢",
+          "📝",
+          "📷",
+          "🖱️"
+        ],
+        "caption": "Des nombres, des textes, des images, des clics"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Donnée, information, connaissance",
+      "body": "Une **donnée** brute ne dit pas grand-chose : « 38,5 ».\n\nAvec du contexte, elle devient une **information** : « le patient a 38,5 °C ».\n\nInterprétée, elle devient une **connaissance** : « il a de la fièvre, il faut le surveiller ».",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "🔢",
+            "label": "Donnée : 38,5"
+          },
+          {
+            "emoji": "ℹ️",
+            "label": "Information : 38,5 °C"
+          },
+          {
+            "emoji": "💡",
+            "label": "Connaissance : fièvre"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Structurées ou non ?",
+      "body": "Les données **structurées** sont rangées dans des tableaux : lignes et colonnes. Les **semi-structurées** ont quelques champs organisés (un mail : expéditeur, date, objet). Les **non structurées** sont libres : textes, images, sons, vidéos.\n\nEt ce sont de loin les plus nombreuses.",
+      "visual": {
+        "kind": "comparison",
+        "left": {
+          "title": "Structurées",
+          "points": [
+            "Tableaux, bases de données",
+            "Faciles à analyser"
+          ]
+        },
+        "right": {
+          "title": "Non structurées",
+          "points": [
+            "Textes, images, sons",
+            "Riches mais difficiles à exploiter"
+          ]
+        }
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Des nombres et des catégories",
+      "body": "Certaines données sont **quantitatives** : on peut les calculer (âge, prix, durée). D'autres sont **qualitatives** : ce sont des catégories (ville, couleur, type de contrat), parfois ordonnées (satisfaction : faible, moyenne, forte).",
+      "visual": {
+        "kind": "table",
+        "columns": [
+          "Donnée",
+          "Type"
+        ],
+        "rows": [
+          [
+            "Âge : 34 ans",
+            "Quantitative"
+          ],
+          [
+            "Ville : Lyon",
+            "Qualitative"
+          ],
+          [
+            "Satisfaction : forte",
+            "Qualitative ordonnée"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Où naissent les données ?",
+      "body": "Partout : ventes, formulaires, capteurs, applications, mails, appels… Chaque action numérique laisse une trace.\n\nTes projets en produisent aussi : tickets, temps passés, risques, jalons. Ce sont des données précieuses pour piloter.",
+      "mascot": {
+        "mood": "explaining",
+        "line": "Tu es assis·e sur une mine de données sans le savoir !"
+      }
+    }
+  ],
+  "practice": {
+    "type": "drag-to-bucket",
+    "title": "Range les données",
+    "intro": "Toutes les données ne se ressemblent pas. Savoir les reconnaître, c'est savoir quels outils il faudra pour les exploiter.",
+    "instructions": "Range chaque exemple selon son degré d'organisation.",
+    "layout": "columns",
+    "buckets": [
+      {
+        "id": "struct",
+        "label": "Structurée",
+        "emoji": "📊"
+      },
+      {
+        "id": "semi",
+        "label": "Semi-structurée",
+        "emoji": "📨"
+      },
+      {
+        "id": "non",
+        "label": "Non structurée",
+        "emoji": "🎞️"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "text": "Le tableau Excel des ventes mensuelles",
+        "bucket": "struct",
+        "feedback": "Lignes et colonnes : données structurées."
+      },
+      {
+        "id": "i2",
+        "text": "Le fichier clients d'un CRM",
+        "bucket": "struct",
+        "feedback": "Chaque client a les mêmes champs bien rangés : structuré."
+      },
+      {
+        "id": "i3",
+        "text": "Les relevés horodatés d'un capteur de température",
+        "bucket": "struct",
+        "feedback": "Une date, une valeur, encore et encore : très structuré."
+      },
+      {
+        "id": "i4",
+        "text": "Un mail : expéditeur, date, objet, puis un texte libre",
+        "bucket": "semi",
+        "feedback": "Quelques champs organisés et un contenu libre : semi-structuré."
+      },
+      {
+        "id": "i5",
+        "text": "Un fichier JSON renvoyé par une application",
+        "bucket": "semi",
+        "feedback": "Des champs nommés mais une structure souple : semi-structuré."
+      },
+      {
+        "id": "i6",
+        "text": "La photo d'une facture papier",
+        "bucket": "non",
+        "feedback": "Une image : il faudra de la vision par ordinateur pour en extraire les montants."
+      },
+      {
+        "id": "i7",
+        "text": "L'enregistrement d'un appel client",
+        "bucket": "non",
+        "feedback": "Du son brut : non structuré."
+      },
+      {
+        "id": "i8",
+        "text": "Un avis client rédigé en texte libre",
+        "bucket": "non",
+        "feedback": "Du texte libre : non structuré, mais très riche."
+      },
+      {
+        "id": "i9",
+        "text": "Une vidéo de contrôle qualité sur une chaîne de production",
+        "bucket": "non",
+        "feedback": "De la vidéo : le plus non structuré qui soit."
+      }
+    ],
+    "successMessage": "Bravo ! Tu sais reconnaître les grands types de données.",
+    "pmTakeaway": "Plus une donnée est non structurée, plus il faudra d'IA (et de budget) pour l'exploiter. Mais c'est souvent là que se cachent les informations les plus riches : avis, appels, documents."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Les avis clients, une mine d'or",
+      "sector": "Hôtellerie",
+      "emoji": "🏨",
+      "story": "Une chaîne d'hôtels reçoit des milliers d'avis en texte libre chaque mois. Pendant longtemps, seule la note sur 5 était analysée. En exploitant le texte, elle découvre que le petit-déjeuner et le bruit des climatiseurs reviennent sans cesse dans les avis négatifs, et cible ses investissements.",
+      "pmAngle": "Les données non structurées sont souvent sous-exploitées. Avec les outils d'IA actuels, les analyser est devenu beaucoup plus accessible : c'est un cas d'usage rapide et rentable."
+    },
+    {
+      "id": "e2",
+      "title": "Les données de tes propres projets",
+      "sector": "Gestion de projet",
+      "emoji": "📁",
+      "story": "Une direction de projets analyse trois ans de données : estimations initiales, temps réellement passés, changements de périmètre. Elle découvre que les projets avec plus de cinq parties prenantes dérapent en moyenne de 40 % et ajuste ses méthodes d'estimation.",
+      "pmAngle": "Tes outils de pilotage contiennent des données exploitables. Une saisie rigoureuse aujourd'hui, c'est un meilleur pilotage demain."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "order",
+        "id": "q1",
+        "prompt": "Remets dans l'ordre, du plus brut au plus riche.",
+        "items": [
+          "Donnée",
+          "Information",
+          "Connaissance"
+        ],
+        "explanation": "Le contexte transforme la donnée en information, l'interprétation en connaissance."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Laquelle de ces données est non structurée ?",
+        "options": [
+          "Un tableau de ventes",
+          "Une liste de prix",
+          "L'enregistrement audio d'une réunion",
+          "Un fichier clients avec des colonnes"
+        ],
+        "answer": 2,
+        "explanation": "Le son brut n'a pas de structure en lignes et colonnes."
+      },
+      {
+        "type": "mcq",
+        "id": "q3",
+        "prompt": "« Type de contrat : CDI » est une donnée…",
+        "options": [
+          "Quantitative",
+          "Qualitative",
+          "Non structurée",
+          "Inutile"
+        ],
+        "answer": 1,
+        "explanation": "C'est une catégorie, pas une valeur calculable."
+      },
+      {
+        "type": "truefalse",
+        "id": "q4",
+        "prompt": "Les données non structurées (textes, images, sons) sont minoritaires dans les entreprises.",
+        "answer": false,
+        "explanation": "Faux. Elles représentent la grande majorité des données produites."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Pourquoi les données non structurées sont-elles intéressantes pour un projet IA ?",
+        "options": [
+          "Elles sont toujours gratuites",
+          "Elles contiennent souvent des informations riches peu exploitées",
+          "Elles ne demandent aucun traitement",
+          "Elles sont plus petites"
+        ],
+        "answer": 1,
+        "explanation": "Avis, appels, documents : beaucoup de valeur qui dort, que l'IA permet aujourd'hui d'exploiter."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Donnée — Wikipédia",
+      "description": "Les différentes définitions et formes de la donnée.",
+      "url": "https://fr.wikipedia.org/wiki/Donn%C3%A9e",
+      "lang": "fr"
+    }
+  ]
+}

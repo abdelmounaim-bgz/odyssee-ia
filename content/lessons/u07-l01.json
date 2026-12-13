@@ -1,0 +1,274 @@
+{
+  "id": "u07-l01",
+  "unitId": "u07",
+  "kind": "lesson",
+  "title": "Supervisé ou non supervisé ?",
+  "subtitle": "Les grandes familles du machine learning",
+  "durationMin": 11,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Le grand retour de l'apprentissage",
+      "body": "Dans les années 1990-2000, les données abondent et les ordinateurs sont plus puissants. Le **machine learning** statistique s'impose : au lieu d'écrire des règles, on laisse les algorithmes les déduire des données.",
+      "mascot": {
+        "mood": "happy",
+        "line": "On entre dans le cœur de l'IA moderne !"
+      },
+      "visual": {
+        "kind": "comparison",
+        "left": {
+          "title": "Avant",
+          "points": [
+            "Un expert écrit les règles",
+            "Le système les applique"
+          ]
+        },
+        "right": {
+          "title": "Machine learning",
+          "points": [
+            "On fournit des exemples",
+            "Le système déduit les règles"
+          ]
+        }
+      }
+    },
+    {
+      "id": "t2",
+      "title": "L'apprentissage supervisé",
+      "body": "On donne des exemples **avec la bonne réponse** (les étiquettes). Deux grandes tâches : la **classification**, qui prédit une catégorie (spam ou pas spam), et la **régression**, qui prédit un nombre (le prix d'un appartement).",
+      "visual": {
+        "kind": "comparison",
+        "left": {
+          "title": "Classification",
+          "points": [
+            "Prédit une catégorie",
+            "Spam ? Fraude ? Résiliation ?"
+          ]
+        },
+        "right": {
+          "title": "Régression",
+          "points": [
+            "Prédit un nombre",
+            "Prix, délai, ventes"
+          ]
+        }
+      }
+    },
+    {
+      "id": "t3",
+      "title": "L'apprentissage non supervisé",
+      "body": "Pas d'étiquettes : l'algorithme cherche des **structures** dans les données. Tu le connais déjà : le **clustering** pour former des groupes, ou la détection d'**anomalies**.",
+      "mascot": {
+        "mood": "explaining",
+        "line": "Tu l'as déjà pratiqué dans l'unité sur le data mining !"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Et une troisième famille",
+      "body": "L'apprentissage **par renforcement** apprend par essais et erreurs, grâce à des récompenses. C'est lui qui a permis à une machine de battre le champion du monde de go. On l'explorera dans l'unité 10.",
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🎮",
+          "🏆",
+          "🔁"
+        ],
+        "caption": "Essayer, être récompensé, recommencer"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Le cycle de vie d'un modèle",
+      "body": "Dans l'apprentissage supervisé, on **entraîne** le modèle sur des données passées étiquetées, puis on l'utilise pour **prédire** sur des cas nouveaux.",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "🏷️",
+            "label": "Données étiquetées"
+          },
+          {
+            "emoji": "🏋️",
+            "label": "Entraînement"
+          },
+          {
+            "emoji": "🤖",
+            "label": "Modèle"
+          },
+          {
+            "emoji": "🔮",
+            "label": "Prédiction sur un cas nouveau"
+          }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "type": "swipe-sort",
+    "title": "Supervisé ou non ?",
+    "intro": "Pour chaque projet, demande-toi : a-t-on des exemples avec la bonne réponse ?",
+    "instructions": "Glisse à droite pour l'apprentissage supervisé, à gauche pour le non supervisé.",
+    "leftLabel": "Non supervisé",
+    "rightLabel": "Supervisé",
+    "cards": [
+      {
+        "id": "c1",
+        "emoji": "👋",
+        "text": "Prédire si un client va résilier, à partir de clients passés dont on sait s'ils ont résilié",
+        "answer": "right",
+        "feedback": "Supervisé : on a la bonne réponse (résilié ou non) pour les clients passés."
+      },
+      {
+        "id": "c2",
+        "emoji": "📰",
+        "text": "Regrouper des articles de blog par thème, sans catégories prédéfinies",
+        "answer": "left",
+        "feedback": "Non supervisé : l'algorithme découvre lui-même les thèmes."
+      },
+      {
+        "id": "c3",
+        "emoji": "🏠",
+        "text": "Estimer le prix d'une maison à partir des ventes passées",
+        "answer": "right",
+        "feedback": "Supervisé (régression) : chaque vente passée a son prix réel."
+      },
+      {
+        "id": "c4",
+        "emoji": "🔎",
+        "text": "Repérer des transactions inhabituelles sans aucun exemple de fraude",
+        "answer": "left",
+        "feedback": "Non supervisé : on cherche ce qui s'écarte de la normale."
+      },
+      {
+        "id": "c5",
+        "emoji": "📥",
+        "text": "Classer des mails en « urgent » ou « pas urgent » à partir de mails déjà triés",
+        "answer": "right",
+        "feedback": "Supervisé (classification) : les mails triés servent d'exemples étiquetés."
+      },
+      {
+        "id": "c6",
+        "emoji": "🧑‍🤝‍🧑",
+        "text": "Découvrir des profils types dans un fichier clients",
+        "answer": "left",
+        "feedback": "Non supervisé : c'est du clustering."
+      },
+      {
+        "id": "c7",
+        "emoji": "✍️",
+        "text": "Reconnaître des chiffres manuscrits à partir de milliers d'exemples annotés",
+        "answer": "right",
+        "feedback": "Supervisé : chaque image est associée au bon chiffre."
+      },
+      {
+        "id": "c8",
+        "emoji": "⚡",
+        "text": "Prévoir la consommation d'électricité de demain à partir de l'historique",
+        "answer": "right",
+        "feedback": "Supervisé : l'historique contient les vraies consommations passées, qui servent de réponses."
+      }
+    ],
+    "successMessage": "Parfait ! Tu sais identifier le type d'apprentissage d'un projet.",
+    "pmTakeaway": "Première question à poser pour tout projet de prédiction : « Avons-nous des exemples passés avec la bonne réponse ? » Si non, il faudra soit les créer (étiquetage, coût et délai), soit choisir une approche non supervisée."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Le score de crédit",
+      "sector": "Banque",
+      "emoji": "💳",
+      "story": "Pour décider d'un prêt, les banques utilisent des modèles entraînés sur des milliers de crédits passés dont on connaît l'issue : remboursé ou non. C'est l'un des plus anciens usages industriels de l'apprentissage supervisé.",
+      "pmAngle": "Les étiquettes du passé reflètent les décisions du passé. Si la banque refusait certains profils, le modèle n'a jamais appris à les évaluer : c'est un angle mort à surveiller."
+    },
+    {
+      "id": "e2",
+      "title": "Des pannes sans historique de pannes",
+      "sector": "Industrie",
+      "emoji": "🏭",
+      "story": "Une usine veut anticiper les pannes de ses machines, mais elles tombent rarement en panne : presque aucun exemple étiqueté. L'équipe choisit une approche non supervisée : apprendre le comportement normal des capteurs, puis alerter dès qu'un écart apparaît.",
+      "pmAngle": "Le manque d'étiquettes n'est pas une impasse. Il oriente vers d'autres approches : à toi de clarifier la situation des données dès le cadrage."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Qu'est-ce qui caractérise l'apprentissage supervisé ?",
+        "options": [
+          "Il n'utilise aucune donnée",
+          "Il apprend à partir d'exemples accompagnés de la bonne réponse",
+          "Il apprend par récompenses",
+          "Il ne fonctionne qu'avec des images"
+        ],
+        "answer": 1,
+        "explanation": "Les étiquettes guident l'apprentissage."
+      },
+      {
+        "type": "match",
+        "id": "q2",
+        "prompt": "Associe chaque tâche à son type.",
+        "pairs": [
+          {
+            "left": "Prédire le prix d'un appartement",
+            "right": "Régression"
+          },
+          {
+            "left": "Prédire si un mail est un spam",
+            "right": "Classification"
+          },
+          {
+            "left": "Former des groupes de clients",
+            "right": "Clustering"
+          }
+        ],
+        "explanation": "Régression et classification sont supervisées ; le clustering est non supervisé."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Le clustering est une technique d'apprentissage supervisé.",
+        "answer": false,
+        "explanation": "Faux. Il fonctionne sans étiquettes : c'est du non supervisé."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Comment s'appelle l'apprentissage par essais, erreurs et récompenses ?",
+        "options": [
+          "Supervisé",
+          "Non supervisé",
+          "Par renforcement",
+          "Par cœur"
+        ],
+        "answer": 2,
+        "explanation": "Rendez-vous dans l'unité 10 pour l'explorer."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Ton équipe veut prédire les réclamations clients, mais aucune donnée passée n'indique quelles commandes ont donné lieu à une réclamation. Que fais-tu ?",
+        "options": [
+          "On lance quand même un modèle supervisé",
+          "On prévoit un travail d'étiquetage ou on envisage une autre approche",
+          "On abandonne",
+          "On invente les étiquettes"
+        ],
+        "answer": 1,
+        "explanation": "Sans étiquettes, pas d'apprentissage supervisé : il faut les créer ou changer d'approche."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Apprentissage supervisé — Wikipédia",
+      "description": "Les principes et les principaux algorithmes.",
+      "url": "https://fr.wikipedia.org/wiki/Apprentissage_supervis%C3%A9",
+      "lang": "fr"
+    }
+  ]
+}

@@ -68,14 +68,21 @@ export type Visual =
   | { kind: "quote"; text: string; author: string }
   | { kind: "comparison"; left: { title: string; points: string[] }; right: { title: string; points: string[] } }
   | { kind: "timeline"; events: { year: string; label: string; highlight?: boolean }[] }
-  | { kind: "diagram"; diagram: DiagramId; highlight?: string };
+  | { kind: "diagram"; diagram: DiagramId; highlight?: string }
+  /** Animated sequence of steps with arrows. cycle = last step loops back to the first. */
+  | { kind: "flow"; steps: { emoji: string; label: string }[]; cycle?: boolean }
+  /** Simple animated horizontal bars (values in the same unit). */
+  | { kind: "bars"; bars: { label: string; value: number; highlight?: boolean }[]; unit?: string; caption?: string }
+  /** Small data table (max ~5 columns, ~5 rows). */
+  | { kind: "table"; columns: string[]; rows: string[][]; caption?: string };
 
 /** Each DiagramId is an animated SVG component in /components/diagrams. */
 export type DiagramId =
   | "nested-circles"   // IA ⊃ ML ⊃ DL ⊃ GenAI (+ Data on the side). highlight = "ia"|"ml"|"dl"|"genai"|"data"
   | "neuron-bio"       // biological neuron, signal flowing
   | "neuron-formal"    // inputs -> sum -> threshold -> output
-  | "turing-test";     // judge, wall, human + machine
+  | "turing-test"      // judge, wall, human + machine
+  | "neural-network";  // input layer, 2-3 hidden layers, output; signal flowing left to right
 
 // ---------- Practice (interactive, no code) ----------
 
@@ -84,7 +91,9 @@ export type Practice =
   | DragToBucket
   | TimelineOrder
   | NeuronPlayground
-  | ChatJudge;
+  | ChatJudge
+  | Scenario
+  | SliderExplorer;
 
 interface PracticeBase {
   title: string;
@@ -144,6 +153,38 @@ export interface ChatJudge extends PracticeBase {
     answer: "humain" | "machine";
     reveal: string;
   }[];
+}
+
+/**
+ * Branching decision game. One step at a time: read the situation, pick a choice, see the consequence.
+ * "bad" -> must retry the step. "ok" -> can continue or retry. "best" -> continue.
+ * End screen: stars = number of steps solved with "best" on first try.
+ */
+export interface Scenario extends PracticeBase {
+  type: "scenario";
+  context: string;
+  steps: {
+    id: string;
+    situation: string;
+    choices: { id: string; text: string; quality: "best" | "ok" | "bad"; consequence: string }[];
+  }[];
+}
+
+/**
+ * A slider with discrete stops; each stop is a state with a title, description and animated metric bars.
+ * The learner must visit every state, then answer `question` by placing the slider on the right state.
+ */
+export interface SliderExplorer extends PracticeBase {
+  type: "slider-explorer";
+  sliderLabel: string;
+  states: {
+    value: string; // label under the stop, e.g. "k = 3"
+    title: string;
+    description: string;
+    mood?: "good" | "warning" | "bad";
+    metrics?: { label: string; value: number; max: number; unit?: string }[];
+  }[];
+  question: { prompt: string; correctState: number; feedback: string };
 }
 
 // ---------- Examples ----------

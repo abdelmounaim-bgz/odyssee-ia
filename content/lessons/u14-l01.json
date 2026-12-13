@@ -1,0 +1,268 @@
+{
+  "id": "u14-l01",
+  "unitId": "u14",
+  "kind": "lesson",
+  "title": "Les biais",
+  "subtitle": "Une IA n'est jamais neutre",
+  "durationMin": 13,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Une IA n'est pas neutre",
+      "body": "Une IA apprend à partir de données produites par des humains, dans une société qui a ses inégalités. Elle peut donc **reproduire, voire amplifier**, des discriminations, sans que personne ne l'ait voulu.",
+      "mascot": {
+        "mood": "thinking",
+        "line": "Je suis le reflet de mes données… avec leurs défauts."
+      },
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "📜",
+            "label": "Données issues du passé"
+          },
+          {
+            "emoji": "🤖",
+            "label": "Modèle"
+          },
+          {
+            "emoji": "⚖️",
+            "label": "Décisions qui reproduisent les biais"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t2",
+      "title": "D'où viennent les biais ?",
+      "body": "Des **données historiques** (le modèle imite des décisions passées injustes), de la **représentation** (certains groupes sont sous-représentés), de la **mesure** (on utilise un indicateur qui reflète indirectement autre chose) et des **choix de conception** (ce qu'on décide d'optimiser).",
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "📜",
+          "👥",
+          "📏",
+          "🎯"
+        ],
+        "caption": "Historique · Représentation · Mesure · Conception"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Le recrutement d'Amazon",
+      "body": "En 2018, l'agence Reuters révèle qu'Amazon a abandonné un outil expérimental de tri de CV. Entraîné sur dix ans de candidatures majoritairement masculines, il pénalisait les CV mentionnant le mot « femmes », par exemple « capitaine du club d'échecs féminin ».",
+      "mascot": {
+        "mood": "surprised"
+      },
+      "visual": {
+        "kind": "keyfact",
+        "value": "10 ans",
+        "label": "De CV majoritairement masculins pour entraîner l'outil"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Gender Shades (2018)",
+      "body": "Les chercheuses **Joy Buolamwini** et **Timnit Gebru** testent des systèmes commerciaux d'analyse faciale. Le taux d'erreur sur le genre est inférieur à 1 % pour les hommes à peau claire… et atteint près de 35 % pour les femmes à peau foncée.",
+      "visual": {
+        "kind": "bars",
+        "bars": [
+          {
+            "label": "Hommes à peau claire",
+            "value": 0.8
+          },
+          {
+            "label": "Femmes à peau foncée",
+            "value": 34.7,
+            "highlight": true
+          }
+        ],
+        "unit": "%",
+        "caption": "Taux d'erreur maximal mesuré (Gender Shades, 2018)"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Que faire ?",
+      "body": "Vérifier la **représentativité** des données, **tester les résultats par groupe** (genre, âge, origine…), faire **auditer** les systèmes sensibles, garder une **supervision humaine** et constituer des **équipes diverses**, qui repèrent plus facilement les angles morts.",
+      "mascot": {
+        "mood": "explaining",
+        "line": "Un biais qu'on ne mesure pas est un biais qu'on ne corrige pas."
+      }
+    }
+  ],
+  "practice": {
+    "type": "drag-to-bucket",
+    "title": "D'où vient le biais ?",
+    "intro": "Chaque situation illustre surtout une source de biais. Saurais-tu la retrouver ?",
+    "instructions": "Range chaque situation selon l'origine principale du biais.",
+    "layout": "columns",
+    "buckets": [
+      {
+        "id": "historique",
+        "label": "Données historiques",
+        "emoji": "📜"
+      },
+      {
+        "id": "representation",
+        "label": "Représentation",
+        "emoji": "👥"
+      },
+      {
+        "id": "mesure",
+        "label": "Mesure",
+        "emoji": "📏"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "text": "Un modèle de recrutement entraîné sur dix ans d'embauches majoritairement masculines",
+        "bucket": "historique",
+        "feedback": "Il imite les décisions du passé : biais historique."
+      },
+      {
+        "id": "i2",
+        "text": "Un modèle de crédit qui reproduit d'anciennes pratiques de refus discriminatoires",
+        "bucket": "historique",
+        "feedback": "Les décisions passées injustes deviennent la « vérité » du modèle."
+      },
+      {
+        "id": "i3",
+        "text": "Une reconnaissance faciale entraînée surtout sur des visages à peau claire",
+        "bucket": "representation",
+        "feedback": "Certains groupes sont sous-représentés dans les données : biais de représentation."
+      },
+      {
+        "id": "i4",
+        "text": "Un assistant vocal qui comprend mal certains accents, peu présents dans ses données",
+        "bucket": "representation",
+        "feedback": "Les accents absents des données sont moins bien reconnus."
+      },
+      {
+        "id": "i5",
+        "text": "Une application de santé testée uniquement sur des hommes de 20 à 40 ans",
+        "bucket": "representation",
+        "feedback": "Le reste de la population n'est pas représenté."
+      },
+      {
+        "id": "i6",
+        "text": "Utiliser le code postal comme critère, alors qu'il reflète indirectement l'origine sociale",
+        "bucket": "mesure",
+        "feedback": "Une variable « neutre » en apparence qui sert de substitut à une caractéristique sensible."
+      },
+      {
+        "id": "i7",
+        "text": "Évaluer la performance des salariés par leur temps de connexion",
+        "bucket": "mesure",
+        "feedback": "L'indicateur mesure la présence, pas la performance : biais de mesure."
+      },
+      {
+        "id": "i8",
+        "text": "Prédire la délinquance à partir des arrestations passées, qui dépendent aussi des lieux où la police patrouille",
+        "bucket": "mesure",
+        "feedback": "Les arrestations mesurent aussi l'activité policière, pas seulement la délinquance (avec, en plus, un biais historique)."
+      }
+    ],
+    "successMessage": "Bravo ! Tu sais identifier les principales sources de biais.",
+    "pmTakeaway": "Dans tout projet IA qui touche des personnes (recrutement, crédit, évaluation, accès à un service), prévois dès le cadrage des tests de résultats par groupe et un responsable de cette vérification."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "L'outil de recrutement abandonné",
+      "sector": "Ressources humaines",
+      "emoji": "📄",
+      "story": "Développé à partir de 2014, l'outil d'Amazon notait les candidats de une à cinq étoiles. Les ingénieurs ont tenté de neutraliser les termes problématiques, mais sans garantie que le modèle ne trouverait pas d'autres façons de discriminer. Le projet a été abandonné.",
+      "pmAngle": "Supprimer une variable sensible ne suffit pas : d'autres variables peuvent servir de substitut. Il faut tester les résultats, pas seulement les données d'entrée."
+    },
+    {
+      "id": "e2",
+      "title": "Un audit qui fait bouger les lignes",
+      "sector": "Tech",
+      "emoji": "🔍",
+      "story": "Après la publication de Gender Shades, plusieurs entreprises concernées ont amélioré leurs systèmes. Une étude de suivi a montré une réduction nette des écarts d'erreur entre groupes. La mesure publique des biais a créé une pression pour les corriger.",
+      "pmAngle": "Les audits fonctionnent. Prévois des tests réguliers par groupe dans la vie de ton produit, et pas seulement avant le lancement."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Pourquoi une IA peut-elle être biaisée ?",
+        "options": [
+          "Parce qu'elle est méchante",
+          "Parce qu'elle apprend à partir de données humaines qui reflètent des inégalités",
+          "Parce qu'elle est mal branchée",
+          "Une IA ne peut jamais être biaisée"
+        ],
+        "answer": 1,
+        "explanation": "Elle reproduit les régularités de ses données, y compris les injustices."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Qu'a montré l'étude Gender Shades ?",
+        "options": [
+          "Que l'analyse faciale est parfaite",
+          "Des taux d'erreur beaucoup plus élevés pour les femmes à peau foncée",
+          "Que l'IA ne reconnaît pas les visages",
+          "Que les hommes sont mieux photographiés"
+        ],
+        "answer": 1,
+        "explanation": "Près de 35 % d'erreur contre moins de 1 % selon les groupes."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Retirer la variable « genre » d'un modèle suffit à garantir qu'il ne discrimine pas selon le genre.",
+        "answer": false,
+        "explanation": "Faux. D'autres variables peuvent servir de substitut. Il faut tester les résultats par groupe."
+      },
+      {
+        "type": "match",
+        "id": "q4",
+        "prompt": "Associe chaque situation à sa source de biais.",
+        "pairs": [
+          {
+            "left": "Imiter des décisions passées injustes",
+            "right": "Données historiques"
+          },
+          {
+            "left": "Un groupe absent des données",
+            "right": "Représentation"
+          },
+          {
+            "left": "Un indicateur qui reflète autre chose que ce qu'on croit",
+            "right": "Mesure"
+          }
+        ],
+        "explanation": "Trois sources principales à surveiller."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Quelle mesure est la plus efficace pour détecter un biais ?",
+        "options": [
+          "Faire confiance au fournisseur",
+          "Tester les résultats du modèle séparément pour chaque groupe concerné",
+          "Augmenter la taille du modèle",
+          "Ne rien mesurer"
+        ],
+        "answer": 1,
+        "explanation": "Un biais qu'on ne mesure pas est un biais qu'on ne corrige pas."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "film",
+      "title": "Coded Bias (documentaire, 2020)",
+      "description": "Le documentaire qui suit Joy Buolamwini dans sa découverte des biais de la reconnaissance faciale. Accessible et marquant.",
+      "lang": "en"
+    }
+  ]
+}

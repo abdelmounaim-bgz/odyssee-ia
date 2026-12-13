@@ -1,0 +1,241 @@
+{
+  "id": "u12-l01",
+  "unitId": "u12",
+  "kind": "lesson",
+  "title": "De GPT à ChatGPT",
+  "subtitle": "Comment l'IA générative a conquis le monde en quelques mois",
+  "durationMin": 12,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "La lignée GPT",
+      "body": "En 2018, OpenAI présente **GPT**, un Transformer pré-entraîné à deviner le mot suivant. Suivent GPT-2 (2019), dont la publication complète est d'abord retardée par crainte d'abus, puis GPT-3 (2020), cent fois plus grand que GPT-2.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Bienvenue dans l'ère où l'IA se met à écrire !"
+      },
+      "visual": {
+        "kind": "timeline",
+        "events": [
+          {
+            "year": "2018",
+            "label": "GPT"
+          },
+          {
+            "year": "2019",
+            "label": "GPT-2"
+          },
+          {
+            "year": "2020",
+            "label": "GPT-3"
+          },
+          {
+            "year": "2022",
+            "label": "ChatGPT",
+            "highlight": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "t2",
+      "title": "L'effet d'échelle",
+      "body": "Surprise : en grossissant (plus de paramètres, plus de données, plus de calcul), les modèles acquièrent des capacités nouvelles. GPT-3 sait accomplir une tâche à partir de quelques exemples donnés dans la question, sans réentraînement.",
+      "mascot": {
+        "mood": "surprised"
+      },
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "📈",
+            "label": "Plus de données"
+          },
+          {
+            "emoji": "⚡",
+            "label": "Plus de calcul"
+          },
+          {
+            "emoji": "🧠",
+            "label": "Plus de paramètres"
+          },
+          {
+            "emoji": "✨",
+            "label": "Nouvelles capacités"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t3",
+      "title": "30 novembre 2022",
+      "body": "OpenAI lance **ChatGPT** : un modèle de la famille GPT, affiné avec des retours humains (le RLHF de l'unité 10), dans une simple interface de conversation.\n\nSelon des estimations, il atteint 100 millions d'utilisateurs en deux mois environ : l'adoption la plus rapide jamais vue pour une application grand public.",
+      "visual": {
+        "kind": "keyfact",
+        "value": "≈ 2 mois",
+        "label": "Pour atteindre environ 100 millions d'utilisateurs (estimation)"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "L'explosion",
+      "body": "Les générateurs d'images se répandent dès 2022. En 2023, la concurrence s'intensifie : Claude (Anthropic), Gemini (Google), les modèles ouverts Llama (Meta) et ceux de la start-up française **Mistral AI**. Le texte, l'image, le son et la vidéo deviennent générables.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Une technologie généraliste",
+      "body": "Comme l'électricité ou Internet, l'IA générative n'est pas un produit pour un métier, mais une technologie qui touche **tous les métiers** : rédaction, analyse, code, support, formation, création…",
+      "mascot": {
+        "mood": "thinking",
+        "line": "Et donc, très probablement, tes projets aussi."
+      }
+    }
+  ],
+  "practice": {
+    "type": "timeline-order",
+    "title": "La chronologie de l'IA générative",
+    "intro": "Sept étapes de la révolution générative se sont mélangées.",
+    "instructions": "Classe-les de la plus ancienne à la plus récente.",
+    "events": [
+      {
+        "id": "ev1",
+        "year": 2017,
+        "title": "Le Transformer",
+        "description": "L'architecture qui rend tout le reste possible."
+      },
+      {
+        "id": "ev2",
+        "year": 2018,
+        "title": "GPT",
+        "description": "OpenAI présente son premier Transformer génératif pré-entraîné."
+      },
+      {
+        "id": "ev3",
+        "year": 2019,
+        "title": "GPT-2",
+        "description": "Ses textes sont si convaincants que sa publication complète est d'abord retardée."
+      },
+      {
+        "id": "ev4",
+        "year": 2020,
+        "title": "GPT-3",
+        "description": "Un modèle géant capable d'apprendre une tâche à partir de quelques exemples."
+      },
+      {
+        "id": "ev5",
+        "year": 2021,
+        "title": "DALL-E",
+        "description": "OpenAI génère des images à partir de descriptions écrites."
+      },
+      {
+        "id": "ev6",
+        "year": 2022,
+        "title": "ChatGPT",
+        "description": "L'IA générative arrive dans les mains du grand public."
+      },
+      {
+        "id": "ev7",
+        "year": 2023,
+        "title": "La concurrence s'intensifie",
+        "description": "Claude, Gemini, Llama et Mistral rejoignent la course."
+      }
+    ],
+    "successMessage": "Parfait ! Tu connais l'histoire express de l'IA générative.",
+    "pmTakeaway": "L'IA générative est arrivée chez les utilisateurs avant d'arriver dans les processus de l'entreprise. Dans ton organisation, des collaborateurs l'utilisent sans doute déjà : mieux vaut encadrer et outiller cet usage que l'ignorer."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Les utilisateurs avant la stratégie",
+      "sector": "Organisation",
+      "emoji": "🏃",
+      "story": "Quelques semaines après le lancement de ChatGPT, de nombreux salariés l'utilisent déjà pour rédiger des mails, résumer des documents ou écrire du code, souvent sans que leur entreprise le sache. Les directions découvrent le phénomène, parfois après un incident.",
+      "pmAngle": "Quand une technologie s'impose aussi vite, la gouvernance doit suivre : règles d'usage claires, outils validés, formation. Interdire sans proposer d'alternative pousse l'usage dans l'ombre."
+    },
+    {
+      "id": "e2",
+      "title": "Modèles fermés, modèles ouverts",
+      "sector": "Tech",
+      "emoji": "🔓",
+      "story": "Certains modèles ne sont accessibles qu'à travers le service de leur éditeur. D'autres, dits « ouverts », peuvent être téléchargés et installés sur ses propres serveurs, comme certains modèles de Mistral AI ou de Meta. Ce choix a des conséquences sur le contrôle des données, les coûts et les performances.",
+      "pmAngle": "Le choix du modèle est aussi un choix de souveraineté et de risque : où vont les données ? peut-on changer de fournisseur ? Pose ces questions dès le cadrage."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Quand ChatGPT a-t-il été lancé ?",
+        "options": [
+          "En 2017",
+          "En 2020",
+          "Fin 2022",
+          "En 2025"
+        ],
+        "answer": 2,
+        "explanation": "Le 30 novembre 2022."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Qu'est-ce que « l'effet d'échelle » ?",
+        "options": [
+          "Les modèles deviennent plus lents",
+          "En grossissant, les modèles acquièrent des capacités nouvelles",
+          "Les modèles coûtent moins cher",
+          "Les modèles oublient tout"
+        ],
+        "answer": 1,
+        "explanation": "Plus de données, de calcul et de paramètres ont fait émerger des capacités inattendues."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "ChatGPT a été affiné grâce à des retours humains (RLHF).",
+        "answer": true,
+        "explanation": "Vrai. C'est ce qui le rend plus utile et plus agréable en conversation."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Laquelle de ces entreprises est une start-up française de l'IA générative ?",
+        "options": [
+          "Mistral AI",
+          "OpenAI",
+          "Anthropic",
+          "DeepMind"
+        ],
+        "answer": 0,
+        "explanation": "Mistral AI, fondée en 2023 à Paris."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Tu découvres que ton équipe utilise un chatbot public sans cadre. Quelle est la meilleure réaction ?",
+        "options": [
+          "L'interdire sans rien proposer",
+          "Définir des règles d'usage, proposer un outil validé et former l'équipe",
+          "Faire comme si de rien n'était",
+          "Sanctionner les utilisateurs"
+        ],
+        "answer": 1,
+        "explanation": "Encadrer et outiller vaut mieux qu'interdire et pousser l'usage dans l'ombre."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "ChatGPT — Wikipédia",
+      "description": "L'histoire, le fonctionnement et les controverses autour de ChatGPT.",
+      "url": "https://fr.wikipedia.org/wiki/ChatGPT",
+      "lang": "fr"
+    }
+  ]
+}

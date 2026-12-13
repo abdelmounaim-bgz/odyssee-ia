@@ -1,0 +1,281 @@
+{
+  "id": "u06-l03",
+  "unitId": "u06",
+  "kind": "lesson",
+  "title": "Le clustering : regrouper sans étiquettes",
+  "subtitle": "Laisser les données révéler leurs propres groupes",
+  "durationMin": 12,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Pas de bonne réponse",
+      "body": "Jusqu'ici, on donnait à la machine des exemples avec la bonne réponse. Le **clustering** fonctionne autrement : aucune étiquette. On demande simplement à l'algorithme de trouver des **groupes naturels** dans les données.",
+      "mascot": {
+        "mood": "happy",
+        "line": "C'est comme trier une boîte de boutons sans consigne : par couleur ? par taille ?"
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🔴",
+          "🔵",
+          "🟢",
+          "🔴",
+          "🔵",
+          "🟢"
+        ],
+        "caption": "Trouver des groupes sans qu'on les nomme"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "L'algorithme des k-moyennes",
+      "body": "La méthode la plus connue s'appelle **k-means** (k-moyennes), formalisée dans les années 1950-60. On choisit un nombre de groupes **k**, on place k centres au hasard, on rattache chaque point au centre le plus proche, on recentre… et on recommence jusqu'à stabilité.",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "📍",
+            "label": "Placer k centres"
+          },
+          {
+            "emoji": "🧲",
+            "label": "Rattacher chaque point"
+          },
+          {
+            "emoji": "🎯",
+            "label": "Recentrer les centres"
+          }
+        ],
+        "cycle": true
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Combien de groupes ?",
+      "body": "Le choix de **k** est délicat. Trop peu de groupes, et ils sont trop généraux pour être utiles. Trop, et ils deviennent impossibles à exploiter.\n\nLe bon nombre dépend autant des données que de ce que tu veux en **faire**.",
+      "mascot": {
+        "mood": "thinking"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Donner du sens aux groupes",
+      "body": "L'algorithme livre des groupes numérotés : « groupe 1, groupe 2… ». C'est à l'humain de les **interpréter** et de les nommer : « jeunes actifs connectés », « familles économes »…\n\nSans cette étape, un clustering ne sert à rien.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Des usages partout",
+      "body": "Segmenter des clients, regrouper des documents par thème, repérer des zones géographiques similaires, classer des tickets de support… Le clustering est souvent la première analyse qu'on lance pour **explorer** des données qu'on connaît mal.",
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "👥",
+          "📄",
+          "🗺️",
+          "🎫"
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "type": "slider-explorer",
+    "title": "Segmente les clients",
+    "intro": "Une chaîne de salles de sport veut segmenter ses 20 000 adhérents à partir de leurs habitudes : fréquence, horaires, cours suivis, ancienneté.",
+    "instructions": "Change le nombre de groupes k et observe les segments obtenus.",
+    "sliderLabel": "Nombre de groupes (k)",
+    "states": [
+      {
+        "value": "k = 2",
+        "title": "Deux groupes",
+        "description": "« Assidus » et « occasionnels ». Juste, mais trop général : impossible de personnaliser les offres.",
+        "mood": "bad",
+        "metrics": [
+          {
+            "label": "Finesse des segments",
+            "value": 20,
+            "max": 100
+          },
+          {
+            "label": "Facilité d'action marketing",
+            "value": 90,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "value": "k = 3",
+        "title": "Trois groupes",
+        "description": "Les occasionnels se séparent en « débutants motivés » et « en train de décrocher ». Utile pour la rétention.",
+        "mood": "warning",
+        "metrics": [
+          {
+            "label": "Finesse des segments",
+            "value": 45,
+            "max": 100
+          },
+          {
+            "label": "Facilité d'action marketing",
+            "value": 85,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "value": "k = 4",
+        "title": "Quatre groupes",
+        "description": "Assidus du matin, fans de cours collectifs, débutants motivés, décrocheurs. Chaque groupe appelle une action claire.",
+        "mood": "good",
+        "metrics": [
+          {
+            "label": "Finesse des segments",
+            "value": 70,
+            "max": 100
+          },
+          {
+            "label": "Facilité d'action marketing",
+            "value": 80,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "value": "k = 6",
+        "title": "Six groupes",
+        "description": "Deux nouveaux groupes apparaissent, mais ils se ressemblent beaucoup. L'équipe marketing peine à les distinguer.",
+        "mood": "warning",
+        "metrics": [
+          {
+            "label": "Finesse des segments",
+            "value": 80,
+            "max": 100
+          },
+          {
+            "label": "Facilité d'action marketing",
+            "value": 50,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "value": "k = 12",
+        "title": "Douze groupes",
+        "description": "Des micro-segments de quelques centaines de personnes. Précis, mais personne ne peut créer douze campagnes différentes.",
+        "mood": "bad",
+        "metrics": [
+          {
+            "label": "Finesse des segments",
+            "value": 95,
+            "max": 100
+          },
+          {
+            "label": "Facilité d'action marketing",
+            "value": 15,
+            "max": 100
+          }
+        ]
+      }
+    ],
+    "question": {
+      "prompt": "Quel nombre de groupes offre le meilleur compromis pour cette entreprise ?",
+      "correctState": 2,
+      "feedback": "Exact : avec quatre groupes, les segments sont assez fins pour être pertinents et assez peu nombreux pour être exploités par l'équipe."
+    },
+    "successMessage": "Bravo ! Tu as trouvé l'équilibre entre finesse et utilité.",
+    "pmTakeaway": "Le « bon » nombre de segments n'est pas une vérité mathématique : c'est un compromis entre ce que disent les données et ce que l'organisation peut réellement en faire. Implique les équipes qui devront agir."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "La segmentation d'un opérateur télécom",
+      "sector": "Télécoms",
+      "emoji": "📱",
+      "story": "Un opérateur segmente ses clients selon leurs usages : appels, data, voyages, appareils. Il découvre un groupe inattendu de gros consommateurs de data qui voyagent souvent, mal servi par ses forfaits. Une nouvelle offre est créée pour eux.",
+      "pmAngle": "Le clustering est un excellent outil d'exploration : il fait émerger des groupes auxquels personne n'avait pensé. Prévois du temps pour l'analyse avec le marketing."
+    },
+    {
+      "id": "e2",
+      "title": "Les tickets de support qui se ressemblent",
+      "sector": "Logiciel",
+      "emoji": "🎫",
+      "story": "Une entreprise de logiciels regroupe automatiquement ses tickets de support par similarité de contenu. Après une mise à jour, un nouveau groupe grossit très vite : un bug touche des centaines d'utilisateurs. L'équipe le repère en quelques heures au lieu de quelques jours.",
+      "pmAngle": "Le clustering peut servir de système d'alerte précoce. Suivre l'apparition de nouveaux groupes est un indicateur simple et puissant."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Qu'est-ce qui distingue le clustering ?",
+        "options": [
+          "Il utilise des données étiquetées",
+          "Il trouve des groupes sans qu'on lui donne de bonnes réponses",
+          "Il prédit des prix",
+          "Il ne marche qu'avec des images"
+        ],
+        "answer": 1,
+        "explanation": "Pas d'étiquettes : l'algorithme découvre lui-même les regroupements."
+      },
+      {
+        "type": "order",
+        "id": "q2",
+        "prompt": "Remets dans l'ordre les étapes de l'algorithme des k-moyennes.",
+        "items": [
+          "Choisir le nombre de groupes k",
+          "Placer k centres",
+          "Rattacher chaque point au centre le plus proche",
+          "Recentrer et recommencer jusqu'à stabilité"
+        ],
+        "explanation": "Un cycle simple qui se répète jusqu'à ce que les groupes ne bougent plus."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "L'algorithme nomme lui-même les groupes, par exemple « familles économes ».",
+        "answer": false,
+        "explanation": "Faux. Il fournit des groupes numérotés ; c'est l'humain qui les interprète et les nomme."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Quel est le risque d'un trop grand nombre de groupes ?",
+        "options": [
+          "Les groupes sont trop généraux",
+          "Les groupes deviennent impossibles à exploiter",
+          "L'algorithme s'arrête",
+          "Aucun risque"
+        ],
+        "answer": 1,
+        "explanation": "Trop de micro-segments : personne ne peut agir sur chacun d'eux."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Qui doit participer au choix du nombre de segments ?",
+        "options": [
+          "Uniquement le data scientist",
+          "Le data scientist et les équipes qui devront agir sur les segments",
+          "Uniquement la direction",
+          "Personne, l'algorithme décide"
+        ],
+        "answer": 1,
+        "explanation": "Le bon nombre dépend aussi de ce que l'organisation peut en faire."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "K-moyennes — Wikipédia",
+      "description": "L'algorithme des k-moyennes en détail, avec des illustrations.",
+      "url": "https://fr.wikipedia.org/wiki/K-moyennes",
+      "lang": "fr"
+    }
+  ]
+}

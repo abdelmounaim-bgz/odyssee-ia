@@ -1,5 +1,6 @@
 "use client";
 
+import { InlineMarkdown } from "@/components/ui/Markdown";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import type { Lesson, LessonRef, Resource, Unit } from "@/content/schema";
@@ -256,8 +257,8 @@ function ResourceCard({ resource }: { resource: Resource }) {
             <span className="rounded bg-primary-soft px-1.5 text-[11px] font-bold text-primary">EN</span>
           )}
         </span>
-        <span className="mt-0.5 block font-display font-bold leading-snug">{resource.title}</span>
-        <span className="mt-0.5 block text-sm leading-snug text-ink-soft">{resource.description}</span>
+        <span className="mt-0.5 block font-display font-bold leading-snug"><InlineMarkdown text={resource.title} /></span>
+        <span className="mt-0.5 block text-sm leading-snug text-ink-soft"><InlineMarkdown text={resource.description} /></span>
       </span>
       {resource.url && <ExternalIcon size={18} className="mt-1 shrink-0 text-muted" />}
     </>

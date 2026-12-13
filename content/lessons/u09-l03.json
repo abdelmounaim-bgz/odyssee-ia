@@ -1,0 +1,278 @@
+{
+  "id": "u09-l03",
+  "unitId": "u09",
+  "kind": "lesson",
+  "title": "Voir comme une machine",
+  "subtitle": "Comment l'IA analyse les images",
+  "durationMin": 12,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Une image, ce sont des nombres",
+      "body": "Pour une machine, une image est une grille de **pixels**. Chaque pixel est décrit par trois nombres de 0 à 255 : la quantité de rouge, de vert et de bleu.\n\nUne photo de smartphone, ce sont des dizaines de millions de nombres.",
+      "mascot": {
+        "mood": "happy"
+      },
+      "visual": {
+        "kind": "table",
+        "columns": [
+          "Pixel",
+          "Rouge",
+          "Vert",
+          "Bleu"
+        ],
+        "rows": [
+          [
+            "(1,1)",
+            "255",
+            "0",
+            "0"
+          ],
+          [
+            "(1,2)",
+            "250",
+            "240",
+            "10"
+          ],
+          [
+            "(1,3)",
+            "20",
+            "20",
+            "200"
+          ]
+        ],
+        "caption": "Un pixel rouge, un jaune, un bleu"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Les convolutions",
+      "body": "Les réseaux convolutifs promènent de petits **filtres** sur l'image, comme une loupe qui balaie la page. Chaque filtre détecte un motif : un bord vertical, un coin, une texture. Les couches suivantes combinent ces motifs.",
+      "mascot": {
+        "mood": "explaining"
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🖼️",
+          "🔍",
+          "📐"
+        ],
+        "caption": "Un filtre balaie l'image à la recherche de motifs"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Trois grandes tâches",
+      "body": "La **classification** dit ce que contient l'image (« un chat »). La **détection** localise chaque objet par un cadre (« trois piétons, ici, ici et là »). La **segmentation** attribue une catégorie à chaque pixel (« route, trottoir, ciel »).",
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🏷️",
+          "🔲",
+          "🎨"
+        ],
+        "caption": "Classification · Détection · Segmentation"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Des usages partout",
+      "body": "Contrôle qualité en usine, lecture de documents, aide à l'analyse d'images médicales, agriculture de précision, caisses automatiques, véhicules autonomes, tri des déchets… La vision par ordinateur est l'une des applications les plus répandues du deep learning.",
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🏭",
+          "📄",
+          "🌾",
+          "🚗",
+          "♻️"
+        ]
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Les illusions des machines",
+      "body": "En 2014, des chercheurs montrent qu'en modifiant une image de façon **invisible pour l'œil humain**, on peut faire croire à un modèle qu'un panda est un gibbon, avec une grande assurance. On parle d'**exemples adverses**.\n\nLes machines ne voient pas comme nous.",
+      "mascot": {
+        "mood": "surprised",
+        "line": "Pour toi c'est un panda, pour moi… peut-être pas !"
+      }
+    }
+  ],
+  "practice": {
+    "type": "drag-to-bucket",
+    "title": "Quelle tâche de vision ?",
+    "intro": "Chaque besoin correspond à l'une des trois grandes tâches de vision.",
+    "instructions": "Range chaque besoin dans la bonne tâche.",
+    "layout": "columns",
+    "buckets": [
+      {
+        "id": "classif",
+        "label": "Classification",
+        "emoji": "🏷️"
+      },
+      {
+        "id": "detect",
+        "label": "Détection",
+        "emoji": "🔲"
+      },
+      {
+        "id": "segment",
+        "label": "Segmentation",
+        "emoji": "🎨"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "text": "Dire si une photo contient un chat ou un chien",
+        "bucket": "classif",
+        "feedback": "Une étiquette pour toute l'image : classification."
+      },
+      {
+        "id": "i2",
+        "text": "Trier des photos de pièces : conforme ou défectueuse",
+        "bucket": "classif",
+        "feedback": "Une décision par image : classification."
+      },
+      {
+        "id": "i3",
+        "text": "Encadrer chaque piéton dans une image de rue",
+        "bucket": "detect",
+        "feedback": "Trouver et localiser plusieurs objets : détection."
+      },
+      {
+        "id": "i4",
+        "text": "Compter les voitures sur un parking à partir d'une photo aérienne",
+        "bucket": "detect",
+        "feedback": "Il faut repérer chaque voiture individuellement : détection."
+      },
+      {
+        "id": "i5",
+        "text": "Localiser les plaques d'immatriculation dans une image",
+        "bucket": "detect",
+        "feedback": "On cherche où se trouve l'objet : détection."
+      },
+      {
+        "id": "i6",
+        "text": "Délimiter la route, le trottoir et le ciel, pixel par pixel",
+        "bucket": "segment",
+        "feedback": "Une catégorie pour chaque pixel : segmentation."
+      },
+      {
+        "id": "i7",
+        "text": "Mesurer la surface exacte d'un champ touchée par une maladie sur une image satellite",
+        "bucket": "segment",
+        "feedback": "Pour mesurer une surface précise, il faut délimiter pixel par pixel : segmentation."
+      },
+      {
+        "id": "i8",
+        "text": "Détourer une personne pour flouter l'arrière-plan en visio",
+        "bucket": "segment",
+        "feedback": "Séparer précisément la personne du fond : segmentation."
+      }
+    ],
+    "successMessage": "Bravo ! Tu sais traduire un besoin métier en tâche de vision.",
+    "pmTakeaway": "La tâche choisie change tout : la classification demande juste une étiquette par image, la segmentation demande de dessiner les contours de chaque objet sur chaque image. Le coût d'étiquetage peut être multiplié par dix."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Le contrôle qualité visuel",
+      "sector": "Industrie",
+      "emoji": "🔍",
+      "story": "Une usine installe des caméras pour détecter les rayures sur des pièces. Difficulté : les défauts sont rares, donc les exemples aussi. L'équipe collecte pendant trois mois les photos de pièces défectueuses et les fait annoter par les contrôleurs qualité avant de pouvoir entraîner un modèle fiable.",
+      "pmAngle": "Les cas rares sont souvent les plus importants et les plus difficiles à collecter. Prévois une phase de collecte dédiée dans ton planning, avec l'aide des experts terrain."
+    },
+    {
+      "id": "e2",
+      "title": "Les autocollants sur les panneaux",
+      "sector": "Automobile",
+      "emoji": "🛑",
+      "story": "Des chercheurs ont montré en 2017 que quelques autocollants bien placés sur un panneau stop pouvaient tromper un modèle de reconnaissance de panneaux, alors qu'un humain voit toujours un panneau stop. Une alerte pour tous les systèmes critiques basés sur la vision.",
+      "pmAngle": "Pour un système critique, la robustesse face aux cas inhabituels ou malveillants doit faire partie des critères de test, pas seulement la précision moyenne."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Comment une machine « voit »-elle une image ?",
+        "options": [
+          "Comme un humain",
+          "Comme une grille de nombres décrivant chaque pixel",
+          "Comme un texte",
+          "Elle ne peut pas voir d'images"
+        ],
+        "answer": 1,
+        "explanation": "Chaque pixel est décrit par des valeurs de couleur."
+      },
+      {
+        "type": "match",
+        "id": "q2",
+        "prompt": "Associe chaque tâche à sa description.",
+        "pairs": [
+          {
+            "left": "Classification",
+            "right": "Dire ce que contient l'image"
+          },
+          {
+            "left": "Détection",
+            "right": "Localiser chaque objet avec un cadre"
+          },
+          {
+            "left": "Segmentation",
+            "right": "Attribuer une catégorie à chaque pixel"
+          }
+        ],
+        "explanation": "Trois niveaux de détail, et trois niveaux de coût d'étiquetage."
+      },
+      {
+        "type": "mcq",
+        "id": "q3",
+        "prompt": "Que sont les « exemples adverses » ?",
+        "options": [
+          "Des images floues",
+          "Des images légèrement modifiées pour tromper un modèle, sans que l'humain voie la différence",
+          "Des concurrents",
+          "Des images en noir et blanc"
+        ],
+        "answer": 1,
+        "explanation": "Ils révèlent que les machines ne voient pas comme nous."
+      },
+      {
+        "type": "truefalse",
+        "id": "q4",
+        "prompt": "La segmentation demande généralement un étiquetage plus coûteux que la classification.",
+        "answer": true,
+        "explanation": "Vrai : il faut délimiter les contours de chaque objet au lieu d'une simple étiquette."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Tu veux mesurer précisément la surface de rouille sur des cuves. Quelle tâche choisir ?",
+        "options": [
+          "Classification",
+          "Détection",
+          "Segmentation",
+          "Aucune"
+        ],
+        "answer": 2,
+        "explanation": "Pour une surface précise, il faut savoir quels pixels sont rouillés."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Vision par ordinateur — Wikipédia",
+      "description": "Les techniques et applications de la vision par ordinateur.",
+      "url": "https://fr.wikipedia.org/wiki/Vision_par_ordinateur",
+      "lang": "fr"
+    }
+  ]
+}

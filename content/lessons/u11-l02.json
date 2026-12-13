@@ -1,0 +1,263 @@
+{
+  "id": "u11-l02",
+  "unitId": "u11",
+  "kind": "lesson",
+  "title": "L'attention (2017)",
+  "subtitle": "L'idée qui a donné naissance à ChatGPT",
+  "durationMin": 13,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Lire mot à mot",
+      "body": "Avant 2017, les réseaux lisaient le texte **mot après mot**, comme on suit une ligne du doigt. Les meilleurs, appelés LSTM (1997), avaient une forme de mémoire, mais ils oubliaient souvent le début des longues phrases… et ils étaient lents.",
+      "mascot": {
+        "mood": "thinking"
+      },
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "1️⃣",
+            "label": "Mot 1"
+          },
+          {
+            "emoji": "2️⃣",
+            "label": "Mot 2"
+          },
+          {
+            "emoji": "3️⃣",
+            "label": "Mot 3"
+          },
+          {
+            "emoji": "🤯",
+            "label": "… début oublié"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Un article qui change tout",
+      "body": "En 2017, huit chercheurs de Google publient un article au titre provocateur : *Attention Is All You Need*. Ils y présentent une nouvelle architecture : le **Transformer**.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Le « T » de ChatGPT, c'est lui !"
+      },
+      "visual": {
+        "kind": "keyfact",
+        "value": "2017",
+        "label": "Naissance du Transformer"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Le principe de l'attention",
+      "body": "Au lieu de lire dans l'ordre, chaque mot **regarde tous les autres** et décide lesquels comptent pour comprendre son sens.\n\n« L'avocat a plaidé » ou « l'avocat est bien mûr » : grâce à « plaidé » ou « mûr », le modèle comprend de quel avocat il s'agit.",
+      "mascot": {
+        "mood": "explaining"
+      },
+      "visual": {
+        "kind": "comparison",
+        "left": {
+          "title": "« L'avocat a plaidé »",
+          "points": [
+            "Attention sur « plaidé »",
+            "→ le juriste"
+          ]
+        },
+        "right": {
+          "title": "« L'avocat est bien mûr »",
+          "points": [
+            "Attention sur « mûr »",
+            "→ le fruit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Il, elle… qui ?",
+      "body": "« Le trophée ne rentre pas dans la valise car **il** est trop grand. » Ici, « il » désigne le trophée. Remplace par « car **elle** est trop petite » : il s'agit de la valise.\n\nPour un humain, c'est évident. Pour une machine, c'est un vrai casse-tête que l'attention aide à résoudre.",
+      "mascot": {
+        "mood": "surprised"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Parallèle et massif",
+      "body": "Autre avantage décisif : le Transformer traite tous les mots **en même temps**. Il exploite parfaitement les cartes graphiques et peut donc être entraîné sur des quantités de texte gigantesques.\n\nC'est ce qui ouvrira la voie aux grands modèles de langage.",
+      "visual": {
+        "kind": "comparison",
+        "left": {
+          "title": "Avant",
+          "points": [
+            "Lecture mot à mot",
+            "Lent",
+            "Oublie le début"
+          ]
+        },
+        "right": {
+          "title": "Transformer",
+          "points": [
+            "Tous les mots à la fois",
+            "Rapide sur GPU",
+            "Voit tout le contexte"
+          ]
+        }
+      }
+    }
+  ],
+  "practice": {
+    "type": "swipe-sort",
+    "title": "À qui renvoie le pronom ?",
+    "intro": "Joue le rôle du mécanisme d'attention : pour chaque phrase, à quel nom renvoie le pronom en gras ?",
+    "instructions": "Glisse à gauche si le pronom renvoie au premier nom, à droite s'il renvoie au second.",
+    "leftLabel": "Le 1er nom",
+    "rightLabel": "Le 2e nom",
+    "cards": [
+      {
+        "id": "c1",
+        "emoji": "🏆",
+        "text": "Le trophée ne rentre pas dans la valise parce qu'**il** est trop grand.",
+        "answer": "left",
+        "feedback": "« il » = le trophée : c'est lui qui est trop grand."
+      },
+      {
+        "id": "c2",
+        "emoji": "🧳",
+        "text": "Le trophée ne rentre pas dans la valise parce qu'**elle** est trop petite.",
+        "answer": "right",
+        "feedback": "« elle » = la valise : c'est elle qui est trop petite. Un seul mot change, et tout le sens bascule."
+      },
+      {
+        "id": "c3",
+        "emoji": "🐱",
+        "text": "Le chat n'a pas traversé la rue parce qu'**il** était trop fatigué.",
+        "answer": "left",
+        "feedback": "« il » = le chat : une rue ne peut pas être fatiguée."
+      },
+      {
+        "id": "c4",
+        "emoji": "🛣️",
+        "text": "Le chat n'a pas traversé la rue parce qu'**elle** était trop dangereuse.",
+        "answer": "right",
+        "feedback": "« elle » = la rue : c'est elle qui est dangereuse."
+      },
+      {
+        "id": "c5",
+        "emoji": "🤝",
+        "text": "Marie a remercié Julie parce qu'**elle** l'avait aidée.",
+        "answer": "right",
+        "feedback": "« elle » = Julie : on remercie celle qui nous a aidés."
+      },
+      {
+        "id": "c6",
+        "emoji": "🏛️",
+        "text": "Le conseil municipal a refusé l'autorisation aux manifestants car **il** craignait des débordements.",
+        "answer": "left",
+        "feedback": "« il » = le conseil municipal : c'est lui qui craint des débordements."
+      },
+      {
+        "id": "c7",
+        "emoji": "💻",
+        "text": "L'ordinateur a battu le champion parce qu'**il** calculait plus vite.",
+        "answer": "left",
+        "feedback": "« il » = l'ordinateur : c'est lui qui calcule plus vite."
+      }
+    ],
+    "successMessage": "Bravo ! Tu viens de faire ce que fait le mécanisme d'attention : relier chaque mot à ceux qui lui donnent son sens.",
+    "pmTakeaway": "Les modèles actuels comprennent très bien le contexte, mais ils peuvent encore se tromper sur des phrases ambiguës. Pour les documents importants (contrats, procédures), écris clairement et sans ambiguïté : ça aide les humains comme les machines."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "La traduction automatique passe aux réseaux de neurones",
+      "sector": "Langues",
+      "emoji": "🌍",
+      "story": "En 2016, Google Traduction remplace son ancien système statistique par un réseau de neurones, avec une forte baisse des erreurs. L'année suivante, le Transformer fait encore mieux, plus vite. La traduction automatique devient enfin utilisable au quotidien pour beaucoup de langues.",
+      "pmAngle": "Quand une technologie franchit un seuil de qualité, ses usages explosent. Réévalue régulièrement les solutions que tu avais jugées « pas assez bonnes » il y a quelques années."
+    },
+    {
+      "id": "e2",
+      "title": "Le « T » de GPT",
+      "sector": "Tech",
+      "emoji": "🔤",
+      "story": "GPT signifie *Generative Pre-trained Transformer*. Presque tous les grands modèles de langage actuels reposent sur l'architecture de 2017. Elle est même utilisée au-delà du texte : images, son, et jusqu'à la prédiction de la forme des protéines.",
+      "pmAngle": "Une seule innovation d'architecture a alimenté presque toute la vague d'IA générative. Comprendre ses principes t'aide à décrypter les annonces des fournisseurs."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Comment s'appelle l'architecture présentée en 2017 dans « Attention Is All You Need » ?",
+        "options": [
+          "Le Perceptron",
+          "Le Transformer",
+          "Le LSTM",
+          "Le Logic Theorist"
+        ],
+        "answer": 1,
+        "explanation": "Le Transformer, base de presque tous les grands modèles de langage actuels."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Quel est le principe du mécanisme d'attention ?",
+        "options": [
+          "Lire chaque mot dans l'ordre, un par un",
+          "Chaque mot regarde tous les autres pour déterminer lesquels comptent pour son sens",
+          "Ignorer les mots courts",
+          "Compter les mots"
+        ],
+        "answer": 1,
+        "explanation": "C'est ce qui permet de comprendre le contexte."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Avant les Transformers, les réseaux avaient du mal à se souvenir du début des longues phrases.",
+        "answer": true,
+        "explanation": "Vrai. Et ils étaient plus lents, car ils lisaient mot après mot."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Pourquoi le Transformer a-t-il permis d'entraîner des modèles géants ?",
+        "options": [
+          "Il utilise moins de données",
+          "Il traite tous les mots en parallèle et exploite très bien les cartes graphiques",
+          "Il n'a pas besoin d'électricité",
+          "Il est gratuit"
+        ],
+        "answer": 1,
+        "explanation": "Le parallélisme a permis de passer à une échelle inédite."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Que signifie le « T » de GPT ?",
+        "options": [
+          "Texte",
+          "Transformer",
+          "Turing",
+          "Traduction"
+        ],
+        "answer": 1,
+        "explanation": "Generative Pre-trained Transformer."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Transformeur — Wikipédia",
+      "description": "L'architecture Transformer et le mécanisme d'attention.",
+      "url": "https://fr.wikipedia.org/wiki/Transformeur",
+      "lang": "fr"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { InlineMarkdown } from "@/components/ui/Markdown";
 import { AnimatePresence, motion, type PanInfo } from "motion/react";
 import { useMemo, useRef, useState } from "react";
 import type { DragToBucket as DragToBucketData } from "@/content/schema";
@@ -116,7 +117,7 @@ export function DragToBucket({ practice, seed, accent, onSolved, onProgress }: P
               <span className="font-bold">
                 {feedback.correct ? `✓ Bien vu : ${bucketLabel(feedback.bucket)}. ` : "✗ Pas dans cette case. "}
               </span>
-              {feedback.correct ? feedback.item.feedback : "Relis bien l'élément et réessaie."}
+              {feedback.correct ? <InlineMarkdown text={feedback.item.feedback} /> : "Relis bien l'élément et réessaie."}
             </p>
           ) : (
             !done && (
@@ -164,7 +165,7 @@ export function DragToBucket({ practice, seed, accent, onSolved, onProgress }: P
                   <span className="mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-[12px] font-bold text-white" style={{ background: accent }}>
                     {bucketLabel(placed[it.id])}
                   </span>
-                  <span className="text-ink-soft">{it.text}</span>
+                  <span className="text-ink-soft"><InlineMarkdown text={it.text} /></span>
                 </li>
               ))}
           </ul>
@@ -226,7 +227,7 @@ function TrayItem({
       style={{ borderColor: selected ? accent : "var(--color-line)", outline: selected ? `3px solid color-mix(in srgb, ${accent} 30%, transparent)` : undefined }}
     >
       <span className="sr-only">Élément à ranger : </span>
-      {item.text}
+      <InlineMarkdown text={item.text} />
     </motion.div>
   );
 }
@@ -261,7 +262,7 @@ function BucketBox({ bucket, accent, active, armed, count, onClick, items, round
         <span className="mt-1 flex w-full flex-col gap-1">
           {items.map((it) => (
             <span key={it.id} className="rounded-lg px-2 py-1 text-left text-[12px] leading-snug text-white" style={{ background: accent }}>
-              {it.text}
+              <InlineMarkdown text={it.text} />
             </span>
           ))}
         </span>

@@ -1,0 +1,261 @@
+{
+  "id": "u07-l02",
+  "unitId": "u07",
+  "kind": "lesson",
+  "title": "La régression : prédire un nombre",
+  "subtitle": "Tracer la droite qui colle le mieux aux données",
+  "durationMin": 12,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Prédire un nombre",
+      "body": "Combien coûtera cet appartement ? Combien de temps durera ce projet ? Combien vendrons-nous le mois prochain ? Dès qu'on veut prédire un **nombre**, on parle de **régression**.",
+      "mascot": {
+        "mood": "happy"
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🏠",
+          "⏱️",
+          "📈"
+        ],
+        "caption": "Un prix, une durée, des ventes"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "La meilleure droite",
+      "body": "Imagine des points sur un graphique : la surface des appartements en horizontal, leur prix en vertical. La régression cherche la **droite qui passe au plus près de tous les points**, celle qui minimise les erreurs.\n\nLa méthode mathématique date du début du XIXe siècle (Legendre, Gauss).",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "D'où vient ce drôle de nom ?",
+      "body": "À la fin du XIXe siècle, le savant britannique **Francis Galton** remarque que les enfants de parents très grands sont en moyenne un peu moins grands qu'eux : leur taille « régresse » vers la moyenne. Le mot est resté.",
+      "visual": {
+        "kind": "keyfact",
+        "value": "1886",
+        "label": "Galton et la « régression vers la moyenne »"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Plusieurs indices à la fois",
+      "body": "En pratique, on combine plusieurs variables : surface, quartier, étage, état… Le modèle apprend le **poids** de chacune dans le prix final, comme notre neurone de l'unité 1.",
+      "visual": {
+        "kind": "table",
+        "columns": [
+          "Surface",
+          "Quartier",
+          "Étage",
+          "Prix prédit"
+        ],
+        "rows": [
+          [
+            "45 m²",
+            "Centre",
+            "3e",
+            "210 000 €"
+          ],
+          [
+            "80 m²",
+            "Périphérie",
+            "RDC",
+            "230 000 €"
+          ],
+          [
+            "60 m²",
+            "Centre",
+            "5e",
+            "275 000 €"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Toujours une marge d'erreur",
+      "body": "Une prédiction n'est jamais exacte. Un bon modèle donne une **fourchette** : « entre 190 000 et 230 000 € ».\n\nQuand tu présentes une prévision, communique toujours cette incertitude.",
+      "mascot": {
+        "mood": "thinking",
+        "line": "Une prévision sans marge d'erreur, c'est une promesse déguisée."
+      }
+    }
+  ],
+  "practice": {
+    "type": "slider-explorer",
+    "title": "Trouve la meilleure droite",
+    "intro": "Une agence immobilière veut estimer le prix des appartements à partir de leur surface. Le modèle est une droite : prix = surface × prix au mètre carré.",
+    "instructions": "Change la pente de la droite et observe l'erreur moyenne sur les ventes passées.",
+    "sliderLabel": "Prix au m² choisi par le modèle",
+    "states": [
+      {
+        "value": "1 000 €/m²",
+        "title": "Droite trop plate",
+        "description": "Un 60 m² est estimé à 60 000 €. Presque toutes les ventes réelles sont bien au-dessus.",
+        "mood": "bad",
+        "metrics": [
+          {
+            "label": "Erreur moyenne (k€)",
+            "value": 120,
+            "max": 150
+          }
+        ]
+      },
+      {
+        "value": "2 000 €/m²",
+        "title": "Encore trop bas",
+        "description": "Un 60 m² est estimé à 120 000 €. Mieux, mais le modèle sous-estime toujours.",
+        "mood": "warning",
+        "metrics": [
+          {
+            "label": "Erreur moyenne (k€)",
+            "value": 60,
+            "max": 150
+          }
+        ]
+      },
+      {
+        "value": "3 000 €/m²",
+        "title": "La bonne pente",
+        "description": "Un 60 m² est estimé à 180 000 €. La droite passe au milieu des points : les erreurs sont faibles et réparties des deux côtés.",
+        "mood": "good",
+        "metrics": [
+          {
+            "label": "Erreur moyenne (k€)",
+            "value": 15,
+            "max": 150
+          }
+        ]
+      },
+      {
+        "value": "4 000 €/m²",
+        "title": "Trop haut",
+        "description": "Un 60 m² est estimé à 240 000 €. Le modèle surestime la plupart des biens.",
+        "mood": "warning",
+        "metrics": [
+          {
+            "label": "Erreur moyenne (k€)",
+            "value": 58,
+            "max": 150
+          }
+        ]
+      },
+      {
+        "value": "5 000 €/m²",
+        "title": "Droite trop pentue",
+        "description": "Un 60 m² est estimé à 300 000 €. Les vendeurs seraient ravis, les acheteurs beaucoup moins.",
+        "mood": "bad",
+        "metrics": [
+          {
+            "label": "Erreur moyenne (k€)",
+            "value": 118,
+            "max": 150
+          }
+        ]
+      }
+    ],
+    "question": {
+      "prompt": "Quelle pente le modèle doit-il retenir ?",
+      "correctState": 2,
+      "feedback": "Exact : à 3 000 €/m², l'erreur moyenne est la plus faible. Un algorithme de régression fait exactement ça, mais automatiquement et avec plusieurs variables à la fois."
+    },
+    "successMessage": "Tu viens de faire une régression à la main !",
+    "pmTakeaway": "Un modèle de régression cherche le réglage qui minimise l'erreur moyenne. Mais « erreur moyenne faible » ne veut pas dire « jamais d'erreur » : demande toujours la fourchette d'incertitude et les cas où le modèle se trompe le plus."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Estimer la durée d'un projet",
+      "sector": "Gestion de projet",
+      "emoji": "📅",
+      "story": "En 1981, l'ingénieur Barry Boehm publie COCOMO, un modèle qui estime l'effort d'un projet logiciel à partir de sa taille et de facteurs comme l'expérience de l'équipe. C'est une régression construite sur des dizaines de projets réels. Aujourd'hui, des organisations font de même avec leurs propres historiques.",
+      "pmAngle": "Tes projets passés sont une base d'estimation précieuse. Même une régression simple sur ton historique bat souvent l'intuition, surtout pour repérer les facteurs de dérive."
+    },
+    {
+      "id": "e2",
+      "title": "La prévision de la consommation d'électricité",
+      "sector": "Énergie",
+      "emoji": "⚡",
+      "story": "Les gestionnaires de réseaux électriques prévoient la consommation heure par heure à partir de la météo, du jour de la semaine, des vacances, des événements. Une erreur de prévision coûte cher : il faut produire ou acheter de l'électricité en urgence.",
+      "pmAngle": "La valeur d'une prévision se mesure au coût de ses erreurs. Chiffre ce que coûte 1 % d'erreur en plus ou en moins : ça t'aide à décider jusqu'où investir pour améliorer le modèle."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Laquelle de ces tâches est une régression ?",
+        "options": [
+          "Prédire si un mail est un spam",
+          "Prédire le nombre de ventes du mois prochain",
+          "Regrouper des clients",
+          "Reconnaître un chat sur une photo"
+        ],
+        "answer": 1,
+        "explanation": "On prédit un nombre : c'est une régression."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Que cherche une régression linéaire simple ?",
+        "options": [
+          "La droite qui passe au plus près des points",
+          "La courbe la plus compliquée possible",
+          "Le point le plus haut",
+          "Le nombre de points"
+        ],
+        "answer": 0,
+        "explanation": "La droite qui minimise les erreurs entre prédictions et valeurs réelles."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Un bon modèle de régression donne des prédictions parfaitement exactes.",
+        "answer": false,
+        "explanation": "Faux. Il y a toujours une marge d'erreur, qu'il faut communiquer."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "D'où vient le mot « régression » ?",
+        "options": [
+          "D'un logiciel des années 1990",
+          "Des travaux de Galton sur la taille des enfants qui « régresse » vers la moyenne",
+          "D'un terme militaire",
+          "D'une erreur de traduction"
+        ],
+        "answer": 1,
+        "explanation": "Francis Galton, à la fin du XIXe siècle."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Comment présenter une prévision de ventes à ta direction ?",
+        "options": [
+          "Un chiffre unique, présenté comme certain",
+          "Une valeur centrale avec une fourchette et ses principales hypothèses",
+          "Le chiffre le plus optimiste",
+          "Aucun chiffre"
+        ],
+        "answer": 1,
+        "explanation": "La fourchette rend l'incertitude visible et permet de décider en connaissance de cause."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "cours",
+      "title": "Machine Learning Crash Course (Google)",
+      "description": "Le module sur la régression linéaire, très visuel. En anglais.",
+      "url": "https://developers.google.com/machine-learning/crash-course",
+      "lang": "en"
+    }
+  ]
+}

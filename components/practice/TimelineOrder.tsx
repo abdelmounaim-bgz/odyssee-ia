@@ -1,5 +1,6 @@
 "use client";
 
+import { InlineMarkdown } from "@/components/ui/Markdown";
 import { AnimatePresence, Reorder, useDragControls } from "motion/react";
 import { useMemo, useState } from "react";
 import type { TimelineOrder as TimelineOrderData } from "@/content/schema";
@@ -160,8 +161,8 @@ function TimelineItem({
             </>
           )}
         </div>
-        <p className="mt-1 font-display text-[16px] font-bold leading-snug">{event.title}</p>
-        <p className="mt-0.5 text-[13.5px] leading-snug text-ink-soft">{event.description}</p>
+        <p className="mt-1 font-display text-[16px] font-bold leading-snug"><InlineMarkdown text={event.title} /></p>
+        <p className="mt-0.5 text-[13.5px] leading-snug text-ink-soft"><InlineMarkdown text={event.description} /></p>
       </div>
       {!locked && (
         <div className="flex shrink-0 flex-col justify-center gap-1 pr-2">

@@ -1,0 +1,305 @@
+{
+  "id": "u04-l03",
+  "unitId": "u04",
+  "kind": "lesson",
+  "title": "Pourquoi ça a cassé : le second hiver",
+  "subtitle": "Quand les règles deviennent ingérables",
+  "durationMin": 13,
+  "xp": 30,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Le boom des années 1980",
+      "body": "Après XCON, c'est la ruée : les grandes entreprises créent des cellules d'IA, des start-up vendent des systèmes experts et des ordinateurs spécialisés, les **machines LISP**. Le Japon lance en 1982 un projet national géant, l'**ordinateur de cinquième génération**.",
+      "mascot": {
+        "mood": "happy"
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "💼",
+          "🏭",
+          "🇯🇵"
+        ],
+        "caption": "Le boom commercial des systèmes experts"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Des systèmes fragiles",
+      "body": "Les systèmes experts sont **fragiles** : performants dans leur domaine, ils échouent dès qu'un cas sort de leurs règles. Ils n'ont aucun **bon sens** : un système médical pourrait conseiller un traitement à… une voiture, si on lui décrivait ses « symptômes ».",
+      "mascot": {
+        "mood": "surprised"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Le piège de la maintenance",
+      "body": "Chaque nouveau cas demande de nouvelles règles. Les bases grossissent jusqu'à plusieurs milliers de règles, qui interagissent et se contredisent. Les modifier devient risqué et coûteux. XCON lui-même mobilisait une équipe entière pour sa maintenance.",
+      "visual": {
+        "kind": "bars",
+        "bars": [
+          {
+            "label": "100 règles",
+            "value": 10
+          },
+          {
+            "label": "1 000 règles",
+            "value": 35
+          },
+          {
+            "label": "5 000 règles",
+            "value": 70,
+            "highlight": true
+          },
+          {
+            "label": "10 000 règles",
+            "value": 100,
+            "highlight": true
+          }
+        ],
+        "unit": "",
+        "caption": "Effort de maintenance (illustration)"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "L'effondrement",
+      "body": "En 1987, le marché des machines LISP s'effondre : de simples stations de travail, moins chères, font aussi bien. Les entreprises réduisent leurs investissements, le projet japonais n'atteint pas ses objectifs. C'est le **second hiver de l'IA**, jusqu'au début des années 1990.",
+      "visual": {
+        "kind": "timeline",
+        "events": [
+          {
+            "year": "1980",
+            "label": "XCON chez DEC"
+          },
+          {
+            "year": "1982",
+            "label": "Projet japonais 5e génération"
+          },
+          {
+            "year": "1987",
+            "label": "Effondrement des machines LISP",
+            "highlight": true
+          },
+          {
+            "year": "1993",
+            "label": "Fin du second hiver"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t5",
+      "title": "La leçon",
+      "body": "Écrire le monde à la main en règles ne passe pas à l'échelle. La suite de l'histoire va prendre une autre direction : laisser les machines **apprendre à partir des données**. Mais pour ça, il faut d'abord… des données.",
+      "mascot": {
+        "mood": "explaining",
+        "line": "Direction l'unité suivante : l'ère de la donnée !"
+      }
+    }
+  ],
+  "practice": {
+    "type": "slider-explorer",
+    "title": "La croissance d'un système expert",
+    "intro": "Une entreprise développe un système expert pour traiter ses demandes de remboursement. Chaque nouveau cas particulier ajoute des règles.",
+    "instructions": "Fais grandir la base de règles et observe ce qui se passe.",
+    "sliderLabel": "Nombre de règles",
+    "states": [
+      {
+        "value": "50",
+        "title": "Le prototype",
+        "description": "Le système couvre les cas les plus simples. L'équipe comprend chaque règle. Tout le monde est enthousiaste.",
+        "mood": "good",
+        "metrics": [
+          {
+            "label": "Cas couverts",
+            "value": 40,
+            "max": 100,
+            "unit": "%"
+          },
+          {
+            "label": "Effort de maintenance",
+            "value": 5,
+            "max": 100
+          },
+          {
+            "label": "Contradictions",
+            "value": 0,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "value": "500",
+        "title": "La mise en production",
+        "description": "La plupart des demandes courantes sont traitées automatiquement. Le gain est réel et visible.",
+        "mood": "good",
+        "metrics": [
+          {
+            "label": "Cas couverts",
+            "value": 75,
+            "max": 100,
+            "unit": "%"
+          },
+          {
+            "label": "Effort de maintenance",
+            "value": 20,
+            "max": 100
+          },
+          {
+            "label": "Contradictions",
+            "value": 5,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "value": "2 000",
+        "title": "Les cas particuliers",
+        "description": "Chaque exception demande des règles spécifiques. Une modification en casse parfois une autre ailleurs.",
+        "mood": "warning",
+        "metrics": [
+          {
+            "label": "Cas couverts",
+            "value": 85,
+            "max": 100,
+            "unit": "%"
+          },
+          {
+            "label": "Effort de maintenance",
+            "value": 55,
+            "max": 100
+          },
+          {
+            "label": "Contradictions",
+            "value": 30,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "value": "10 000",
+        "title": "La jungle",
+        "description": "Plus personne ne comprend l'ensemble. Les mises à jour prennent des semaines et les erreurs se multiplient. Le système gagne à peine quelques cas.",
+        "mood": "bad",
+        "metrics": [
+          {
+            "label": "Cas couverts",
+            "value": 90,
+            "max": 100,
+            "unit": "%"
+          },
+          {
+            "label": "Effort de maintenance",
+            "value": 100,
+            "max": 100
+          },
+          {
+            "label": "Contradictions",
+            "value": 75,
+            "max": 100
+          }
+        ]
+      }
+    ],
+    "question": {
+      "prompt": "À quel stade le système offre-t-il le meilleur équilibre entre valeur et coût de maintenance ?",
+      "correctState": 1,
+      "feedback": "Exact : à 500 règles, l'essentiel des cas est couvert pour un effort raisonnable. Au-delà, chaque point de couverture gagné coûte de plus en plus cher."
+    },
+    "successMessage": "Tu as vécu en accéléré la chute des systèmes experts.",
+    "pmTakeaway": "Automatiser 75 % des cas avec un système simple vaut souvent mieux que viser 95 % avec une usine à gaz. Les 20 % restants peuvent rester traités par des humains : c'est un choix de conception, pas un échec."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Cyc, le pari du bon sens",
+      "sector": "Recherche",
+      "emoji": "🧱",
+      "story": "En 1984, le chercheur Doug Lenat lance Cyc, un projet fou : écrire à la main tout le bon sens humain sous forme de règles (« l'eau mouille », « on ne peut pas être à deux endroits à la fois »). Des décennies et des millions de règles plus tard, le projet n'a jamais atteint son ambition initiale.",
+      "pmAngle": "Quand un périmètre semble infini, il l'est probablement. Découpe en lots livrables et mesure la valeur à chaque étape plutôt que de viser l'exhaustivité."
+    },
+    {
+      "id": "e2",
+      "title": "Le système hérité que personne n'ose toucher",
+      "sector": "Banque",
+      "emoji": "🏚️",
+      "story": "Dans de nombreuses entreprises, un vieux moteur de règles tourne encore, avec des milliers de règles accumulées en 20 ans. Personne ne connaît leur origine, et chaque modification est un risque. Les équipes finissent par contourner le système plutôt que de le faire évoluer.",
+      "pmAngle": "La dette technique existe aussi pour les règles et les modèles d'IA. Prévois dès le départ la documentation, la gouvernance et le budget de maintenance."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Pourquoi dit-on que les systèmes experts étaient « fragiles » ?",
+        "options": [
+          "Ils tombaient souvent en panne électrique",
+          "Ils échouaient dès qu'un cas sortait de leurs règles",
+          "Ils étaient faits de verre",
+          "Ils étaient trop rapides"
+        ],
+        "answer": 1,
+        "explanation": "Sans bon sens ni capacité d'adaptation, ils ne savaient traiter que ce qui avait été prévu."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Quel événement de 1987 marque le début du second hiver de l'IA ?",
+        "options": [
+          "La victoire de Deep Blue",
+          "L'effondrement du marché des machines LISP",
+          "L'invention d'Internet",
+          "La création de MYCIN"
+        ],
+        "answer": 1,
+        "explanation": "Des stations de travail moins chères ont rendu ces machines spécialisées inutiles."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Plus un système expert a de règles, plus il est facile à maintenir.",
+        "answer": false,
+        "explanation": "Faux. Les règles interagissent et se contredisent : la maintenance devient de plus en plus lourde."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Quelle grande leçon tire-t-on des systèmes experts ?",
+        "options": [
+          "L'IA est impossible",
+          "Décrire le monde entièrement à la main en règles ne passe pas à l'échelle",
+          "Il faut toujours plus de règles",
+          "Les experts humains sont inutiles"
+        ],
+        "answer": 1,
+        "explanation": "D'où le virage vers l'apprentissage à partir des données."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Ton système automatise 75 % des cas. Un consultant propose d'atteindre 95 % en triplant sa complexité. Ta réaction ?",
+        "options": [
+          "Accepter sans discuter",
+          "Comparer le gain des 20 % supplémentaires avec le coût de construction et de maintenance",
+          "Refuser par principe",
+          "Arrêter le système actuel"
+        ],
+        "answer": 1,
+        "explanation": "Les derniers pourcentages sont souvent les plus chers. Une décision chiffrée s'impose."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Hiver de l'IA — Wikipédia",
+      "description": "Le second hiver de l'IA et l'effondrement du marché des systèmes experts.",
+      "url": "https://fr.wikipedia.org/wiki/Hiver_de_l%27IA",
+      "lang": "fr"
+    }
+  ]
+}

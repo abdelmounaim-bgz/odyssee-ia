@@ -1,0 +1,301 @@
+{
+  "id": "u12-l03",
+  "unitId": "u12",
+  "kind": "lesson",
+  "title": "Bien prompter",
+  "subtitle": "Le prompt, c'est ton cahier des charges",
+  "durationMin": 14,
+  "xp": 30,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Briefer un stagiaire brillant",
+      "body": "Imagine un stagiaire très brillant, qui a tout lu… mais qui ne connaît **rien** de ton entreprise, de ton projet ni de tes attentes. Plus ton brief est précis, meilleur sera son travail.\n\nUn prompt, c'est exactement ça.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Bonne nouvelle : rédiger un bon brief, tu sais déjà faire !"
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🧑‍🎓",
+          "📋",
+          "✨"
+        ]
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Les ingrédients d'un bon prompt",
+      "body": "Un **rôle** (« tu es un chef de projet expérimenté »), un **contexte** (la situation, le public), une **tâche** claire, un **format** attendu, et des **contraintes** (longueur, ton, ce qu'il faut éviter). Des **exemples** aident encore plus.",
+      "visual": {
+        "kind": "table",
+        "columns": [
+          "Ingrédient",
+          "Exemple"
+        ],
+        "rows": [
+          [
+            "Rôle",
+            "Tu es un chef de projet expérimenté"
+          ],
+          [
+            "Contexte",
+            "Le projet a 3 semaines de retard"
+          ],
+          [
+            "Tâche",
+            "Rédige un mail au sponsor"
+          ],
+          [
+            "Format",
+            "5 lignes + 3 actions"
+          ],
+          [
+            "Contraintes",
+            "Ton factuel, pas de jargon"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Avant, après",
+      "body": "« Fais un mail pour le retard » donne un texte générique.\n\n« Tu es chef de projet. Rédige un mail au directeur financier, non technique, pour annoncer 3 semaines de retard dues à un fournisseur. Ton factuel et rassurant, 120 mots maximum, termine par le nouveau planning » donne un mail presque prêt à envoyer.",
+      "visual": {
+        "kind": "comparison",
+        "left": {
+          "title": "Prompt vague",
+          "points": [
+            "Résultat générique",
+            "Beaucoup de retouches"
+          ]
+        },
+        "right": {
+          "title": "Prompt précis",
+          "points": [
+            "Résultat ciblé",
+            "Presque prêt à l'emploi"
+          ]
+        }
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Converser et itérer",
+      "body": "Le premier résultat n'est qu'un brouillon. Corrige, précise, demande des variantes. Astuce : demande au modèle de te **poser des questions** avant de répondre s'il lui manque des informations.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Ce qu'on n'écrit jamais",
+      "body": "Ne colle jamais de données confidentielles ou personnelles dans un outil qui n'a pas été validé par ton entreprise. Vérifie la politique interne : quels outils, pour quelles données ?",
+      "mascot": {
+        "mood": "thinking",
+        "line": "Un prompt peut partir sur des serveurs externes : réfléchis avant de coller !"
+      }
+    }
+  ],
+  "practice": {
+    "type": "drag-to-bucket",
+    "title": "Les ingrédients du prompt",
+    "intro": "Voici un prompt découpé en morceaux. Retrouve à quel ingrédient correspond chaque morceau.",
+    "instructions": "Range chaque morceau dans le bon ingrédient.",
+    "layout": "columns",
+    "buckets": [
+      {
+        "id": "role",
+        "label": "Rôle",
+        "emoji": "🎭"
+      },
+      {
+        "id": "contexte",
+        "label": "Contexte",
+        "emoji": "🗺️"
+      },
+      {
+        "id": "tache",
+        "label": "Tâche",
+        "emoji": "🎯"
+      },
+      {
+        "id": "format",
+        "label": "Format",
+        "emoji": "📐"
+      },
+      {
+        "id": "contraintes",
+        "label": "Contraintes",
+        "emoji": "🚧"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "text": "Tu es un chef de projet expérimenté dans le secteur bancaire.",
+        "bucket": "role",
+        "feedback": "Définir qui parle oriente le vocabulaire et le niveau d'expertise."
+      },
+      {
+        "id": "i2",
+        "text": "Agis comme un relecteur exigeant.",
+        "bucket": "role",
+        "feedback": "Un rôle peut aussi être critique : très utile pour améliorer un document."
+      },
+      {
+        "id": "i3",
+        "text": "Le projet de migration du CRM a 3 semaines de retard à cause d'un fournisseur.",
+        "bucket": "contexte",
+        "feedback": "La situation : sans elle, le modèle invente."
+      },
+      {
+        "id": "i4",
+        "text": "Le destinataire est le directeur financier, qui n'est pas technique.",
+        "bucket": "contexte",
+        "feedback": "Le public visé change tout le ton et le niveau de détail."
+      },
+      {
+        "id": "i5",
+        "text": "Rédige un mail annonçant le retard et le nouveau planning.",
+        "bucket": "tache",
+        "feedback": "Ce qu'on attend précisément."
+      },
+      {
+        "id": "i6",
+        "text": "Propose trois options pour rattraper le retard.",
+        "bucket": "tache",
+        "feedback": "Une tâche claire et délimitée."
+      },
+      {
+        "id": "i7",
+        "text": "Présente la réponse sous forme de tableau à trois colonnes.",
+        "bucket": "format",
+        "feedback": "La forme du résultat."
+      },
+      {
+        "id": "i8",
+        "text": "Termine par une liste de trois actions avec leurs responsables.",
+        "bucket": "format",
+        "feedback": "Structurer la sortie la rend directement utilisable."
+      },
+      {
+        "id": "i9",
+        "text": "Pas plus de 150 mots.",
+        "bucket": "contraintes",
+        "feedback": "Une limite de longueur."
+      },
+      {
+        "id": "i10",
+        "text": "Ne mentionne pas le nom du fournisseur.",
+        "bucket": "contraintes",
+        "feedback": "Ce qu'il faut éviter."
+      }
+    ],
+    "successMessage": "Parfait ! Tu as tous les ingrédients d'un prompt efficace.",
+    "pmTakeaway": "Les prompts qui marchent bien méritent d'être partagés. Une bibliothèque de prompts d'équipe (compte rendu de comité, mail de statut, analyse de risques) fait gagner du temps à tous et harmonise la qualité."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Le compte rendu de comité standardisé",
+      "sector": "Gestion de projet",
+      "emoji": "📝",
+      "story": "Un PMO crée un prompt type pour transformer les notes brutes de comité en compte rendu : décisions, actions avec responsables et échéances, risques, points ouverts. Tous les chefs de projet l'utilisent. Les comptes rendus sont produits plus vite et ont enfin tous le même format.",
+      "pmAngle": "Un bon prompt est un actif réutilisable. Traite-le comme un modèle de document : versionné, partagé, amélioré au fil des retours."
+    },
+    {
+      "id": "e2",
+      "title": "Le prompt qui pose des questions",
+      "sector": "Usage",
+      "emoji": "❓",
+      "story": "Une cheffe de projet demande : « Avant de rédiger le plan de communication, pose-moi les questions nécessaires. » L'assistant lui demande le public, les messages clés, le calendrier et les canaux. Le plan obtenu est bien plus pertinent qu'avec une demande directe.",
+      "pmAngle": "Inverser les rôles et laisser l'IA t'interroger, c'est une façon simple de ne rien oublier. C'est aussi un bon exercice de cadrage."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "À quoi peut-on comparer un bon prompt ?",
+        "options": [
+          "À un mot de passe",
+          "Au brief donné à un stagiaire brillant qui ne connaît pas ton contexte",
+          "À une formule mathématique",
+          "À un slogan"
+        ],
+        "answer": 1,
+        "explanation": "Plus le brief est précis, meilleur est le résultat."
+      },
+      {
+        "type": "match",
+        "id": "q2",
+        "prompt": "Associe chaque morceau de prompt à son ingrédient.",
+        "pairs": [
+          {
+            "left": "« Tu es un expert RH »",
+            "right": "Rôle"
+          },
+          {
+            "left": "« Notre équipe compte 12 personnes en télétravail »",
+            "right": "Contexte"
+          },
+          {
+            "left": "« Propose un plan d'onboarding »",
+            "right": "Tâche"
+          },
+          {
+            "left": "« Sous forme de liste numérotée »",
+            "right": "Format"
+          }
+        ],
+        "explanation": "Rôle, contexte, tâche, format : la base d'un prompt efficace."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Le premier résultat d'un assistant IA doit être utilisé tel quel.",
+        "answer": false,
+        "explanation": "Faux. C'est un brouillon à vérifier, corriger et affiner."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Quelle astuce aide à obtenir un résultat plus pertinent ?",
+        "options": [
+          "Écrire le prompt en majuscules",
+          "Demander au modèle de poser des questions avant de répondre",
+          "Répéter la même demande dix fois",
+          "Utiliser des abréviations"
+        ],
+        "answer": 1,
+        "explanation": "Il comble ainsi les informations manquantes."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Tu veux faire analyser un fichier de salaires. Que fais-tu ?",
+        "options": [
+          "Tu le colles dans le premier chatbot gratuit venu",
+          "Tu vérifies la politique interne et utilises uniquement un outil validé pour ce type de données",
+          "Tu l'envoies par mail à un ami",
+          "Tu le publies en ligne"
+        ],
+        "answer": 1,
+        "explanation": "Les données personnelles et confidentielles exigent un outil approuvé par l'entreprise."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Prompt engineering — documentation Claude",
+      "description": "Le guide officiel d'Anthropic, avec de nombreux exemples de bonnes pratiques. En anglais.",
+      "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview",
+      "lang": "en"
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "id": "u08-l01",
+  "unitId": "u08",
+  "kind": "lesson",
+  "title": "Les 3 V du big data",
+  "subtitle": "Quand les données deviennent massives",
+  "durationMin": 12,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Le déluge",
+      "body": "Dans les années 2000, le web, les réseaux sociaux, les smartphones et les capteurs font exploser la quantité de données produites. Les outils classiques ne suivent plus.\n\nOn invente un nouveau mot : le **big data**.",
+      "mascot": {
+        "mood": "surprised",
+        "line": "Les données ne se comptent plus en fichiers, mais en océans !"
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🌐",
+          "📱",
+          "📡",
+          "🌊"
+        ]
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Les 3 V (2001)",
+      "body": "En 2001, l'analyste **Doug Laney** décrit le défi avec trois mots : le **Volume** (la quantité), la **Vélocité** (la vitesse à laquelle les données arrivent) et la **Variété** (des formats très différents).\n\nOn y ajoutera plus tard la **Véracité** (la fiabilité) et la **Valeur**.",
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "📦",
+          "⚡",
+          "🎨",
+          "✅"
+        ],
+        "caption": "Volume · Vélocité · Variété · Véracité"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Une seule machine ne suffit plus",
+      "body": "Google fait face au problème avant tout le monde. En 2003 et 2004, l'entreprise décrit sa solution : **répartir** le stockage et les calculs sur des milliers d'ordinateurs ordinaires qui travaillent en parallèle (méthode **MapReduce**).",
+      "mascot": {
+        "mood": "explaining"
+      },
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "🗂️",
+            "label": "Énorme tâche"
+          },
+          {
+            "emoji": "✂️",
+            "label": "Découpée en morceaux"
+          },
+          {
+            "emoji": "🖥️",
+            "label": "Traitée par des milliers de machines"
+          },
+          {
+            "emoji": "🧩",
+            "label": "Résultats rassemblés"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Hadoop (2006)",
+      "body": "En 2006, **Doug Cutting** lance **Hadoop**, une version libre de ces idées, soutenue par Yahoo. Le nom vient de l'éléphant en peluche de son fils.\n\nToutes les entreprises peuvent désormais traiter des données massives.",
+      "visual": {
+        "kind": "keyfact",
+        "value": "2006",
+        "label": "Hadoop rend le big data accessible à tous"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Le carburant du deep learning",
+      "body": "Cette abondance de données sera l'un des trois ingrédients de la révolution du deep learning en 2012, avec la puissance de calcul et de meilleurs algorithmes.",
+      "mascot": {
+        "mood": "happy",
+        "line": "On s'approche du grand déclic !"
+      }
+    }
+  ],
+  "practice": {
+    "type": "drag-to-bucket",
+    "title": "Les 4 V en action",
+    "intro": "Chaque situation illustre surtout l'un des défis du big data.",
+    "instructions": "Range chaque situation dans le bon « V ».",
+    "layout": "columns",
+    "buckets": [
+      {
+        "id": "volume",
+        "label": "Volume",
+        "emoji": "📦"
+      },
+      {
+        "id": "velocite",
+        "label": "Vélocité",
+        "emoji": "⚡"
+      },
+      {
+        "id": "variete",
+        "label": "Variété",
+        "emoji": "🎨"
+      },
+      {
+        "id": "veracite",
+        "label": "Véracité",
+        "emoji": "✅"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "text": "Des millions d'heures de vidéos stockées chaque année",
+        "bucket": "volume",
+        "feedback": "La quantité est le défi principal : volume."
+      },
+      {
+        "id": "i2",
+        "text": "L'historique complet de 50 millions de clients sur dix ans",
+        "bucket": "volume",
+        "feedback": "Encore une question de taille : volume."
+      },
+      {
+        "id": "i3",
+        "text": "Des cours de bourse qui changent chaque milliseconde",
+        "bucket": "velocite",
+        "feedback": "Les données arrivent en continu, très vite : vélocité."
+      },
+      {
+        "id": "i4",
+        "text": "Les positions GPS de milliers de véhicules en temps réel",
+        "bucket": "velocite",
+        "feedback": "Un flux continu à traiter immédiatement : vélocité."
+      },
+      {
+        "id": "i5",
+        "text": "Des tableaux, des mails, des photos et des appels dans un même projet",
+        "bucket": "variete",
+        "feedback": "Des formats très différents : variété."
+      },
+      {
+        "id": "i6",
+        "text": "Croiser des relevés de capteurs, des avis clients et des vidéos",
+        "bucket": "variete",
+        "feedback": "Mélanger des types de données hétérogènes : variété."
+      },
+      {
+        "id": "i7",
+        "text": "Des avis en ligne dont une partie sont faux",
+        "bucket": "veracite",
+        "feedback": "Peut-on faire confiance aux données ? Véracité."
+      },
+      {
+        "id": "i8",
+        "text": "Des capteurs qui envoient parfois des valeurs aberrantes",
+        "bucket": "veracite",
+        "feedback": "Des données peu fiables : véracité."
+      }
+    ],
+    "successMessage": "Bravo ! Tu sais décrire n'importe quel défi big data avec les 4 V.",
+    "pmTakeaway": "Avant de parler d'infrastructure big data, vérifie si tu en as vraiment besoin. Beaucoup de projets n'ont ni le volume ni la vitesse qui justifient ces outils : un bon tableur ou une base classique suffit souvent."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Google Flu Trends",
+      "sector": "Santé publique",
+      "emoji": "🤧",
+      "story": "En 2008, Google lance un outil qui estime la propagation de la grippe à partir des recherches sur son moteur. Prometteur au départ, il surestime fortement l'épidémie de 2013, prédisant environ le double des cas réels. Le projet est arrêté en 2015.",
+      "pmAngle": "Beaucoup de données ne garantit pas de bonnes données. Un modèle doit être confronté régulièrement à la réalité, et ses hypothèses revues quand le contexte change."
+    },
+    {
+      "id": "e2",
+      "title": "Les compteurs communicants",
+      "sector": "Énergie",
+      "emoji": "🔌",
+      "story": "Les compteurs électriques communicants envoient régulièrement la consommation de dizaines de millions de foyers. Volume et vélocité explosent par rapport à un relevé manuel tous les six mois, ce qui permet de mieux équilibrer le réseau et de détecter des anomalies.",
+      "pmAngle": "Un changement de capteur ou de fréquence de collecte change toute l'architecture data. Anticipe l'impact sur le stockage, les coûts et la protection des données personnelles."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "match",
+        "id": "q1",
+        "prompt": "Associe chaque « V » à sa signification.",
+        "pairs": [
+          {
+            "left": "Volume",
+            "right": "La quantité de données"
+          },
+          {
+            "left": "Vélocité",
+            "right": "La vitesse d'arrivée des données"
+          },
+          {
+            "left": "Variété",
+            "right": "La diversité des formats"
+          },
+          {
+            "left": "Véracité",
+            "right": "La fiabilité des données"
+          }
+        ],
+        "explanation": "Les 3 V de Doug Laney, enrichis par la suite."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Quelle idée a permis de traiter des données massives ?",
+        "options": [
+          "Acheter un ordinateur géant unique",
+          "Répartir le travail sur des milliers de machines ordinaires",
+          "Supprimer les vieilles données",
+          "Tout imprimer"
+        ],
+        "answer": 1,
+        "explanation": "C'est le principe de MapReduce et de Hadoop."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Plus on a de données, plus les résultats sont forcément fiables.",
+        "answer": false,
+        "explanation": "Faux. Google Flu Trends l'a montré : la quantité ne remplace pas la qualité ni la vérification."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Hadoop a été lancé en…",
+        "options": [
+          "1970",
+          "1997",
+          "2006",
+          "2020"
+        ],
+        "answer": 2,
+        "explanation": "En 2006, par Doug Cutting."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Ton équipe veut une plateforme big data pour analyser 50 000 lignes de ventes. Ta réaction ?",
+        "options": [
+          "Valider : le big data est à la mode",
+          "Vérifier si un outil plus simple ne suffit pas",
+          "Demander une plateforme encore plus grosse",
+          "Refuser toute analyse"
+        ],
+        "answer": 1,
+        "explanation": "50 000 lignes tiennent dans un tableur : inutile d'investir dans une infrastructure lourde."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Big data — Wikipédia",
+      "description": "Les origines, technologies et enjeux du big data.",
+      "url": "https://fr.wikipedia.org/wiki/Big_data",
+      "lang": "fr"
+    }
+  ]
+}

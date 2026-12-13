@@ -1,0 +1,317 @@
+{
+  "id": "u15-l01",
+  "unitId": "u15",
+  "kind": "lesson",
+  "title": "Cadrer un projet IA",
+  "subtitle": "Partir du problème, pas de la technologie",
+  "durationMin": 14,
+  "xp": 30,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Le problème d'abord",
+      "body": "« On veut de l'IA » n'est pas un besoin. Un bon projet part d'un **problème métier** précis : un coût, un délai, une erreur fréquente, une insatisfaction. La technologie vient ensuite, et ce n'est pas toujours de l'IA.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Bienvenue dans l'unité finale ! Tu vas tout assembler."
+      },
+      "visual": {
+        "kind": "comparison",
+        "left": {
+          "title": "Mauvais départ",
+          "points": [
+            "« Il nous faut de l'IA »",
+            "« Comme nos concurrents »"
+          ]
+        },
+        "right": {
+          "title": "Bon départ",
+          "points": [
+            "« Nos devis prennent 5 jours »",
+            "« 30 % des appels sont répétitifs »"
+          ]
+        }
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Les sept questions du cadrage",
+      "body": "**1.** Quel problème ? **2.** Pour qui ? **3.** Comment mesure-t-on le succès ? **4.** Quelle est la situation actuelle ? **5.** Quelles données ? **6.** Que coûte une erreur ? **7.** Qui utilisera et maintiendra la solution ?",
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "❓",
+          "👥",
+          "📏",
+          "📍",
+          "🗂️",
+          "⚠️",
+          "🔧"
+        ]
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Le bon premier cas d'usage",
+      "body": "Un premier projet idéal est **fréquent**, **coûteux**, avec des **données disponibles**, une **erreur tolérable** et un gain **facile à mesurer**. Comme XCON en 1980 !",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Trois niveaux de succès",
+      "body": "Mesure le succès à trois niveaux : la **performance du modèle** (taux d'erreur, précision), la **valeur métier** (temps, argent, satisfaction) et l'**adoption** (les utilisateurs s'en servent-ils vraiment ?). Un modèle excellent que personne n'utilise est un échec.",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "🤖",
+            "label": "Performance du modèle"
+          },
+          {
+            "emoji": "💶",
+            "label": "Valeur métier"
+          },
+          {
+            "emoji": "🙋",
+            "label": "Adoption"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Preuve de concept, pilote, production",
+      "body": "On avance par étapes, avec une décision **go / no-go** à chacune : une **preuve de concept** (ça marche techniquement ?), un **pilote** (ça crée de la valeur en conditions réelles ?), puis la **production** (on généralise, on maintient).",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "🧪",
+            "label": "Preuve de concept"
+          },
+          {
+            "emoji": "🚦",
+            "label": "Go / no-go"
+          },
+          {
+            "emoji": "🧑‍🔬",
+            "label": "Pilote"
+          },
+          {
+            "emoji": "🚦",
+            "label": "Go / no-go"
+          },
+          {
+            "emoji": "🏭",
+            "label": "Production"
+          }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "type": "scenario",
+    "title": "Cadre le projet",
+    "context": "Tu es chef·fe de projet dans une entreprise de vente en ligne. Le directeur de la relation client te convoque : « Je veux un chatbot IA. »",
+    "intro": "Mets en pratique les sept questions du cadrage.",
+    "instructions": "Choisis la meilleure option à chaque étape.",
+    "steps": [
+      {
+        "id": "s1",
+        "situation": "Le directeur insiste : « Je veux un chatbot IA, et vite. » Ta première réaction ?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Lancer tout de suite le développement",
+            "quality": "bad",
+            "consequence": "Tu construis une solution sans savoir quel problème elle doit résoudre ni comment juger son succès."
+          },
+          {
+            "id": "b",
+            "text": "Lui demander quel problème le chatbot doit résoudre et comment on mesurera le succès",
+            "quality": "best",
+            "consequence": "Excellent. Il explique : le service client est débordé et les délais de réponse dépassent 48 heures."
+          },
+          {
+            "id": "c",
+            "text": "Dresser la liste des fournisseurs de chatbots",
+            "quality": "ok",
+            "consequence": "Utile plus tard, mais prématuré : tu ne sais pas encore ce que tu cherches."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "situation": "L'analyse des contacts montre que 40 % des demandes sont « Où est ma commande ? ». Quel périmètre pour la première version ?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Couvrir tous les motifs de contact dès la première version",
+            "quality": "ok",
+            "consequence": "Ambitieux, mais long, risqué et difficile à évaluer. Le premier résultat arrivera tard."
+          },
+          {
+            "id": "b",
+            "text": "Commencer par les réclamations complexes",
+            "quality": "bad",
+            "consequence": "Ce sont les cas les plus difficiles et les plus sensibles : le pire choix pour une première version."
+          },
+          {
+            "id": "c",
+            "text": "Cibler d'abord ce motif fréquent et simple",
+            "quality": "best",
+            "consequence": "Parfait : fréquent, simple, facile à mesurer. Un gain rapide et visible."
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "situation": "Comment mesurer le succès ?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Le chatbot doit être « intelligent »",
+            "quality": "bad",
+            "consequence": "Impossible à mesurer, donc impossible de décider s'il faut continuer."
+          },
+          {
+            "id": "b",
+            "text": "Le nombre de conversations engagées",
+            "quality": "ok",
+            "consequence": "Mesure l'usage, mais pas la valeur : une conversation qui finit en appel au service client n'a rien résolu."
+          },
+          {
+            "id": "c",
+            "text": "Le taux de demandes résolues sans conseiller, la satisfaction et le taux de transfert vers un humain",
+            "quality": "best",
+            "consequence": "Trois indicateurs complémentaires : valeur, qualité et garde-fou."
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "situation": "Avant de choisir une solution, que vérifies-tu côté données ?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Rien, on verra après avoir choisi l'outil",
+            "quality": "bad",
+            "consequence": "Tu découvriras trop tard que le suivi des colis n'est pas accessible en temps réel."
+          },
+          {
+            "id": "b",
+            "text": "L'accès en temps réel au suivi des commandes, et les historiques de conversations pour tester",
+            "quality": "best",
+            "consequence": "La bonne réflexion : sans accès au suivi des commandes, le chatbot ne peut pas répondre à la question principale."
+          },
+          {
+            "id": "c",
+            "text": "Seulement la FAQ actuelle",
+            "quality": "ok",
+            "consequence": "Utile pour les questions générales, mais insuffisant pour répondre « où est MA commande ? »."
+          }
+        ]
+      }
+    ],
+    "successMessage": "Bravo ! Ton projet est cadré sur un problème réel, avec un périmètre et des indicateurs clairs.",
+    "pmTakeaway": "Un cadrage IA tient sur une page : le problème, les utilisateurs, les indicateurs de succès, la situation actuelle, les données, le coût d'une erreur, et qui maintiendra la solution. Si tu ne peux pas remplir cette page, le projet n'est pas prêt."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Le cas d'usage trop ambitieux",
+      "sector": "Assurance",
+      "emoji": "🎯",
+      "story": "Un assureur lance un projet pour automatiser toute la gestion des sinistres. Dix-huit mois plus tard, rien n'est en production : trop de cas différents, trop de systèmes à connecter. Il repart sur un seul type de sinistre, simple et fréquent, et le met en production en quatre mois.",
+      "pmAngle": "Découpe ! Un premier cas d'usage étroit et livré crée la confiance, les compétences et les données pour aller plus loin."
+    },
+    {
+      "id": "e2",
+      "title": "La matrice valeur / faisabilité",
+      "sector": "Méthode",
+      "emoji": "🧮",
+      "story": "Pour choisir parmi vingt idées de projets IA, une direction les place sur une matrice : valeur métier attendue d'un côté, faisabilité (données, complexité, risques) de l'autre. Les projets à forte valeur et forte faisabilité sont lancés en premier.",
+      "pmAngle": "Cette matrice simple rend les arbitrages transparents et évite de lancer le projet le plus spectaculaire plutôt que le plus utile."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Quel est le meilleur point de départ d'un projet IA ?",
+        "options": [
+          "Le choix de la technologie",
+          "Un problème métier précis et mesurable",
+          "Le budget maximal disponible",
+          "Ce que font les concurrents"
+        ],
+        "answer": 1,
+        "explanation": "La technologie vient au service du problème, pas l'inverse."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Quelle caractéristique fait un bon premier cas d'usage ?",
+        "options": [
+          "Le plus complexe possible",
+          "Fréquent, mesurable, avec des données disponibles et une erreur tolérable",
+          "Celui qui impressionne le plus",
+          "Celui sans données"
+        ],
+        "answer": 1,
+        "explanation": "Comme XCON : précis, coûteux, mesurable."
+      },
+      {
+        "type": "match",
+        "id": "q3",
+        "prompt": "Associe chaque niveau de succès à son indicateur.",
+        "pairs": [
+          {
+            "left": "Performance du modèle",
+            "right": "Taux d'erreur"
+          },
+          {
+            "left": "Valeur métier",
+            "right": "Temps de traitement gagné"
+          },
+          {
+            "left": "Adoption",
+            "right": "Part des utilisateurs qui s'en servent"
+          }
+        ],
+        "explanation": "Les trois niveaux doivent être suivis."
+      },
+      {
+        "type": "order",
+        "id": "q4",
+        "prompt": "Remets dans l'ordre les étapes d'un projet IA.",
+        "items": [
+          "Preuve de concept",
+          "Pilote en conditions réelles",
+          "Mise en production"
+        ],
+        "explanation": "Avec une décision go / no-go à chaque étape."
+      },
+      {
+        "type": "truefalse",
+        "id": "q5",
+        "prompt": "Un modèle très performant que personne n'utilise est quand même un succès.",
+        "answer": false,
+        "explanation": "Faux. Sans adoption, aucune valeur n'est créée."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "cours",
+      "title": "AI for Everyone — Andrew Ng",
+      "description": "Le module sur la construction de projets IA détaille le choix des cas d'usage. En anglais, avec sous-titres.",
+      "url": "https://www.coursera.org/learn/ai-for-everyone",
+      "lang": "en"
+    }
+  ]
+}

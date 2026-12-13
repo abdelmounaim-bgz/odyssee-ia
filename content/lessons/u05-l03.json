@@ -1,0 +1,277 @@
+{
+  "id": "u05-l03",
+  "unitId": "u05",
+  "kind": "lesson",
+  "title": "La qualité des données",
+  "subtitle": "Des données fausses donnent une IA fausse",
+  "durationMin": 12,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Garbage in, garbage out",
+      "body": "Une vieille expression d'informaticiens dit : **« garbage in, garbage out »**, des déchets en entrée donnent des déchets en sortie.\n\nAvec l'IA, c'est encore plus vrai : un modèle apprend tout ce qu'il voit, y compris les erreurs.",
+      "mascot": {
+        "mood": "thinking",
+        "line": "Un modèle n'est jamais meilleur que ses données."
+      },
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "🗑️",
+            "label": "Données de mauvaise qualité"
+          },
+          {
+            "emoji": "🤖",
+            "label": "Modèle d'IA"
+          },
+          {
+            "emoji": "❌",
+            "label": "Décisions erronées"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Les dimensions de la qualité",
+      "body": "On évalue la qualité selon plusieurs critères : l'**exactitude** (la valeur est-elle juste ?), la **complétude** (manque-t-il des valeurs ?), la **cohérence** (les sources sont-elles d'accord ?), la **fraîcheur** (est-ce à jour ?) et l'**unicité** (y a-t-il des doublons ?).",
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🎯",
+          "🧩",
+          "🤝",
+          "⏱️",
+          "1️⃣"
+        ],
+        "caption": "Exactitude · Complétude · Cohérence · Fraîcheur · Unicité"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Une sonde perdue (1999)",
+      "body": "En 1999, la sonde **Mars Climate Orbiter** de la NASA est détruite en arrivant près de Mars. La cause : une équipe utilisait des unités anglo-saxonnes, l'autre le système métrique. Un problème de cohérence des données à plus de 100 millions de dollars.",
+      "mascot": {
+        "mood": "surprised"
+      },
+      "visual": {
+        "kind": "keyfact",
+        "value": "1999",
+        "label": "Une sonde perdue pour une erreur d'unités"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Le temps caché du nettoyage",
+      "body": "Dans un projet data, une grande partie du temps part dans la préparation et le nettoyage des données, souvent bien plus que dans la construction du modèle lui-même. C'est le poste le plus souvent sous-estimé dans les plannings.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "La qualité se joue à la source",
+      "body": "Corriger après coup coûte cher. Mieux vaut empêcher les erreurs à la saisie : formulaires avec contrôles, listes déroulantes, formats imposés. Et surtout, nommer un **responsable** pour chaque donnée importante.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Prévenir vaut mieux que nettoyer !"
+      }
+    }
+  ],
+  "practice": {
+    "type": "drag-to-bucket",
+    "title": "Diagnostique la qualité",
+    "intro": "Voici des problèmes réels rencontrés dans les données d'une entreprise. À quelle dimension de la qualité chacun correspond-il ?",
+    "instructions": "Range chaque problème dans la bonne catégorie.",
+    "layout": "columns",
+    "buckets": [
+      {
+        "id": "exact",
+        "label": "Exactitude",
+        "emoji": "🎯"
+      },
+      {
+        "id": "complet",
+        "label": "Complétude",
+        "emoji": "🧩"
+      },
+      {
+        "id": "coherence",
+        "label": "Cohérence",
+        "emoji": "🤝"
+      },
+      {
+        "id": "fraicheur",
+        "label": "Fraîcheur",
+        "emoji": "⏱️"
+      },
+      {
+        "id": "unicite",
+        "label": "Unicité",
+        "emoji": "1️⃣"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "text": "Le même client apparaît trois fois avec des orthographes différentes",
+        "bucket": "unicite",
+        "feedback": "Des doublons : problème d'unicité."
+      },
+      {
+        "id": "i2",
+        "text": "40 % des fiches clients n'ont pas de numéro de téléphone",
+        "bucket": "complet",
+        "feedback": "Des valeurs manquantes : problème de complétude."
+      },
+      {
+        "id": "i3",
+        "text": "Une date de naissance indique un client de 142 ans",
+        "bucket": "exact",
+        "feedback": "Une valeur manifestement fausse : problème d'exactitude."
+      },
+      {
+        "id": "i4",
+        "text": "Le stock affiché date de la semaine dernière",
+        "bucket": "fraicheur",
+        "feedback": "Une donnée périmée : problème de fraîcheur."
+      },
+      {
+        "id": "i5",
+        "text": "Le CRM indique « Rabat », la facturation « Fès » pour le même client",
+        "bucket": "coherence",
+        "feedback": "Deux sources en désaccord : problème de cohérence."
+      },
+      {
+        "id": "i6",
+        "text": "Une équipe saisit les montants en euros, l'autre en dirhams, sans le préciser",
+        "bucket": "coherence",
+        "feedback": "Comme pour la sonde martienne : des unités différentes, un problème de cohérence."
+      },
+      {
+        "id": "i7",
+        "text": "Le prix d'un produit a été saisi dix fois trop élevé",
+        "bucket": "exact",
+        "feedback": "Une erreur de saisie : problème d'exactitude."
+      },
+      {
+        "id": "i8",
+        "text": "Les adresses n'ont pas été mises à jour depuis 2019",
+        "bucket": "fraicheur",
+        "feedback": "Des données vieillissantes : problème de fraîcheur."
+      },
+      {
+        "id": "i9",
+        "text": "Le champ « secteur d'activité » est vide pour la moitié des entreprises",
+        "bucket": "complet",
+        "feedback": "Encore des valeurs manquantes : complétude."
+      }
+    ],
+    "successMessage": "Excellent diagnostic ! Tu sais repérer les grands problèmes de qualité.",
+    "pmTakeaway": "Dès le cadrage d'un projet IA, prévois un audit rapide de la qualité des données. C'est la première cause de retard des projets data, et la moins visible au départ."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Les unités de Mars Climate Orbiter",
+      "sector": "Spatial",
+      "emoji": "🚀",
+      "story": "Le logiciel au sol fourni par un sous-traitant calculait les poussées en unités anglo-saxonnes, alors que le logiciel de navigation attendait des unités métriques. Personne n'a détecté l'écart pendant des mois de vol. La sonde est arrivée beaucoup trop près de Mars et a été perdue.",
+      "pmAngle": "Quand plusieurs équipes ou prestataires échangent des données, écris noir sur blanc les formats, unités et définitions attendus. Certaines organisations appellent ça un « contrat de données »."
+    },
+    {
+      "id": "e2",
+      "title": "L'assistant RH et ses vieilles règles",
+      "sector": "Ressources humaines",
+      "emoji": "📘",
+      "story": "Une entreprise déploie un assistant IA qui répond aux questions des salariés à partir de ses documents internes. Mais l'ancienne politique de télétravail n'a jamais été archivée : l'assistant cite parfois des règles abolies depuis deux ans. Les salariés perdent confiance.",
+      "pmAngle": "La fraîcheur des documents est un enjeu majeur pour les assistants IA. Prévois un processus d'archivage et un propriétaire pour chaque source documentaire."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Que signifie « garbage in, garbage out » ?",
+        "options": [
+          "Il faut trier ses déchets",
+          "Des données de mauvaise qualité produisent des résultats de mauvaise qualité",
+          "Les ordinateurs produisent des déchets",
+          "Il faut supprimer les vieilles données"
+        ],
+        "answer": 1,
+        "explanation": "Un modèle n'est jamais meilleur que les données dont il apprend."
+      },
+      {
+        "type": "match",
+        "id": "q2",
+        "prompt": "Associe chaque problème à sa dimension.",
+        "pairs": [
+          {
+            "left": "Doublons",
+            "right": "Unicité"
+          },
+          {
+            "left": "Valeurs manquantes",
+            "right": "Complétude"
+          },
+          {
+            "left": "Données périmées",
+            "right": "Fraîcheur"
+          },
+          {
+            "left": "Sources contradictoires",
+            "right": "Cohérence"
+          }
+        ],
+        "explanation": "Ces dimensions servent de grille pour auditer des données."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Dans un projet data, la construction du modèle prend généralement plus de temps que la préparation des données.",
+        "answer": false,
+        "explanation": "Faux. La préparation et le nettoyage prennent souvent la plus grande partie du temps."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Quelle est la cause de la perte de Mars Climate Orbiter ?",
+        "options": [
+          "Une panne de moteur",
+          "Une incohérence d'unités entre deux logiciels",
+          "Une tempête martienne",
+          "Un piratage"
+        ],
+        "answer": 1,
+        "explanation": "Unités anglo-saxonnes d'un côté, métriques de l'autre."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Quelle est la façon la plus efficace d'améliorer la qualité des données ?",
+        "options": [
+          "Les corriger une fois par an",
+          "Empêcher les erreurs à la source et nommer des responsables",
+          "Acheter un modèle d'IA plus puissant",
+          "Ignorer les erreurs mineures"
+        ],
+        "answer": 1,
+        "explanation": "Prévenir à la saisie coûte bien moins cher que corriger après coup."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Qualité des données — Wikipédia",
+      "description": "Les dimensions et les enjeux de la qualité des données.",
+      "url": "https://fr.wikipedia.org/wiki/Qualit%C3%A9_des_donn%C3%A9es",
+      "lang": "fr"
+    }
+  ]
+}

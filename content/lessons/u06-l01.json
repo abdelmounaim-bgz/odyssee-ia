@@ -1,0 +1,275 @@
+{
+  "id": "u06-l01",
+  "unitId": "u06",
+  "kind": "lesson",
+  "title": "Trouver des pépites : le KDD",
+  "subtitle": "Que cachent nos bases de données ?",
+  "durationMin": 12,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Des montagnes de données",
+      "body": "Dans les années 1990, les codes-barres, les cartes de fidélité et l'informatisation remplissent les bases de données. Les entreprises se demandent : et si ces données cachaient des **connaissances** utiles ?",
+      "mascot": {
+        "mood": "happy",
+        "line": "Sors ta pioche, on part à la mine !"
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🏔️",
+          "⛏️",
+          "💎"
+        ]
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Le KDD (1989)",
+      "body": "En 1989, le chercheur **Gregory Piatetsky-Shapiro** organise le premier atelier sur la *Knowledge Discovery in Databases* : la **découverte de connaissances dans les bases de données**, ou KDD.\n\nLe **data mining** en est l'étape centrale.",
+      "visual": {
+        "kind": "keyfact",
+        "value": "1989",
+        "label": "Premier atelier sur la découverte de connaissances (KDD)"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Un processus en cinq étapes",
+      "body": "Le KDD ne se limite pas à l'algorithme. On **sélectionne** les données utiles, on les **nettoie**, on les **transforme**, on lance la **fouille**, puis on **interprète** les résultats avec le métier.",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "🎯",
+            "label": "Sélection"
+          },
+          {
+            "emoji": "🧹",
+            "label": "Nettoyage"
+          },
+          {
+            "emoji": "🔄",
+            "label": "Transformation"
+          },
+          {
+            "emoji": "⛏️",
+            "label": "Fouille"
+          },
+          {
+            "emoji": "💡",
+            "label": "Interprétation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Ce qu'on cherche",
+      "body": "Le data mining vise quatre grands types de pépites : des **associations** (ce qui va ensemble), des **groupes** (des clients qui se ressemblent), des **classifications** (prédire une catégorie) et des **anomalies** (ce qui sort de l'ordinaire).",
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🔗",
+          "👥",
+          "🏷️",
+          "🚨"
+        ],
+        "caption": "Associations · Groupes · Classification · Anomalies"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "La métaphore de la mine",
+      "body": "Dans une mine, on remue des tonnes de roche pour quelques grammes d'or. En data mining aussi : beaucoup de préparation, beaucoup de résultats sans intérêt, et quelques vraies découvertes qui changent les décisions.",
+      "mascot": {
+        "mood": "explaining",
+        "line": "Le métier est indispensable pour distinguer l'or des cailloux."
+      }
+    }
+  ],
+  "practice": {
+    "type": "drag-to-bucket",
+    "title": "Les étapes du KDD",
+    "intro": "Une chaîne de supermarchés veut mieux comprendre ses ventes. Voici les tâches de son projet, mélangées.",
+    "instructions": "Range chaque tâche dans la bonne étape du processus KDD.",
+    "layout": "columns",
+    "buckets": [
+      {
+        "id": "sel",
+        "label": "Sélection",
+        "emoji": "🎯"
+      },
+      {
+        "id": "net",
+        "label": "Nettoyage",
+        "emoji": "🧹"
+      },
+      {
+        "id": "trans",
+        "label": "Transformation",
+        "emoji": "🔄"
+      },
+      {
+        "id": "fouille",
+        "label": "Fouille",
+        "emoji": "⛏️"
+      },
+      {
+        "id": "interp",
+        "label": "Interprétation",
+        "emoji": "💡"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "text": "N'analyser que les ventes des deux dernières années",
+        "bucket": "sel",
+        "feedback": "On choisit le périmètre des données : sélection."
+      },
+      {
+        "id": "i2",
+        "text": "Se limiter aux magasins de la région Nord pour commencer",
+        "bucket": "sel",
+        "feedback": "Encore un choix de périmètre : sélection."
+      },
+      {
+        "id": "i3",
+        "text": "Supprimer les tickets de caisse en double",
+        "bucket": "net",
+        "feedback": "On retire les erreurs : nettoyage."
+      },
+      {
+        "id": "i4",
+        "text": "Corriger les prix négatifs saisis par erreur",
+        "bucket": "net",
+        "feedback": "On corrige des valeurs aberrantes : nettoyage."
+      },
+      {
+        "id": "i5",
+        "text": "Calculer le panier moyen de chaque client à partir des tickets",
+        "bucket": "trans",
+        "feedback": "On crée une nouvelle donnée utile à partir des données brutes : transformation."
+      },
+      {
+        "id": "i6",
+        "text": "Regrouper les milliers de produits en grandes familles",
+        "bucket": "trans",
+        "feedback": "On change le niveau de détail : transformation."
+      },
+      {
+        "id": "i7",
+        "text": "Lancer un algorithme qui trouve les produits souvent achetés ensemble",
+        "bucket": "fouille",
+        "feedback": "C'est le cœur du data mining : la fouille."
+      },
+      {
+        "id": "i8",
+        "text": "Vérifier avec les chefs de rayon si les associations trouvées ont du sens",
+        "bucket": "interp",
+        "feedback": "Le regard métier valide les découvertes : interprétation."
+      },
+      {
+        "id": "i9",
+        "text": "Présenter les cinq découvertes les plus utiles à la direction",
+        "bucket": "interp",
+        "feedback": "Transformer les résultats en décisions : interprétation."
+      }
+    ],
+    "successMessage": "Bravo ! Tu as compris que l'algorithme n'est qu'une étape parmi d'autres.",
+    "pmTakeaway": "Dans ton planning, la fouille proprement dite n'est qu'une petite partie du travail. Réserve du temps pour la préparation en amont et pour l'interprétation avec le métier en aval."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Les cartes de fidélité",
+      "sector": "Grande distribution",
+      "emoji": "💳",
+      "story": "Au milieu des années 1990, une grande enseigne britannique lance sa carte de fidélité et confie l'analyse des achats à des spécialistes de la donnée. En quelques mois, elle en apprend davantage sur ses clients qu'en des décennies, et personnalise ses bons de réduction. Le modèle sera copié dans le monde entier.",
+      "pmAngle": "La valeur ne vient pas de la carte, mais de ce qu'on fait des données. Un projet data réussi se termine toujours par une action concrète : une offre, un processus, une décision."
+    },
+    {
+      "id": "e2",
+      "title": "La fraude à la carte bancaire",
+      "sector": "Banque",
+      "emoji": "🚨",
+      "story": "Les banques analysent des millions de transactions pour repérer les anomalies : un achat à l'autre bout du monde une heure après un achat près de chez toi, un montant inhabituel, une série de petits paiements suspects. La détection d'anomalies est l'une des plus anciennes applications du data mining.",
+      "pmAngle": "Une détection d'anomalies produit des alertes, pas des certitudes. Prévois qui traite les alertes, en combien de temps, et comment éviter de bloquer trop de clients honnêtes."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Que signifie KDD ?",
+        "options": [
+          "Découverte de connaissances dans les bases de données",
+          "Kit de développement de données",
+          "Base de données du savoir",
+          "Un logiciel d'IBM"
+        ],
+        "answer": 0,
+        "explanation": "Knowledge Discovery in Databases."
+      },
+      {
+        "type": "order",
+        "id": "q2",
+        "prompt": "Remets les étapes du KDD dans l'ordre.",
+        "items": [
+          "Sélection",
+          "Nettoyage",
+          "Transformation",
+          "Fouille",
+          "Interprétation"
+        ],
+        "explanation": "L'algorithme de fouille n'arrive qu'à la quatrième étape."
+      },
+      {
+        "type": "mcq",
+        "id": "q3",
+        "prompt": "Repérer une transaction bancaire inhabituelle relève de…",
+        "options": [
+          "L'association",
+          "La détection d'anomalies",
+          "Le regroupement",
+          "La transformation"
+        ],
+        "answer": 1,
+        "explanation": "On cherche ce qui sort de l'ordinaire."
+      },
+      {
+        "type": "truefalse",
+        "id": "q4",
+        "prompt": "Tous les résultats d'un data mining sont utiles et doivent être appliqués.",
+        "answer": false,
+        "explanation": "Faux. Beaucoup sont triviaux ou trompeurs : le regard métier est indispensable."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Comment se termine un projet data réussi ?",
+        "options": [
+          "Par un joli rapport",
+          "Par une action concrète : décision, offre ou nouveau processus",
+          "Par l'achat d'un logiciel",
+          "Par une base de données plus grande"
+        ],
+        "answer": 1,
+        "explanation": "Sans action, la découverte n'a pas de valeur."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Exploration de données — Wikipédia",
+      "description": "Les techniques et usages du data mining.",
+      "url": "https://fr.wikipedia.org/wiki/Exploration_de_donn%C3%A9es",
+      "lang": "fr"
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "id": "u02-l01",
+  "unitId": "u02",
+  "kind": "lesson",
+  "title": "Penser avec des règles",
+  "subtitle": "Quand l'intelligence se résumait à la logique",
+  "durationMin": 12,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Le pari de la logique",
+      "body": "Après Dartmouth, une idée domine : être intelligent, c'est **manipuler des symboles** selon des **règles logiques**. On parle d'**IA symbolique**.\n\nPlus tard, on la surnommera avec tendresse « GOFAI » : *Good Old-Fashioned AI*, la bonne vieille IA.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Bienvenue dans l'âge d'or de la logique !"
+      },
+      "visual": {
+        "kind": "keyfact",
+        "value": "GOFAI",
+        "label": "Good Old-Fashioned AI : l'IA à base de règles"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Des faits, des règles, une conclusion",
+      "body": "Le principe : on donne à la machine des **faits** et des **règles** de type « SI… ALORS… ».\n\nExemple : SI l'animal a des plumes ET pond des œufs, ALORS c'est un oiseau. La machine enchaîne les règles jusqu'à une conclusion.",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "📋",
+            "label": "Faits"
+          },
+          {
+            "emoji": "⚙️",
+            "label": "Règles SI… ALORS…"
+          },
+          {
+            "emoji": "✅",
+            "label": "Conclusion"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Le General Problem Solver (1957)",
+      "body": "Newell et Simon, les auteurs du Logic Theorist, vont plus loin : un programme censé résoudre **n'importe quel problème**, en le découpant en buts et sous-buts.\n\nIl brille sur des casse-têtes comme les tours de Hanoï… mais se perd dès qu'on l'emmène dans le monde réel.",
+      "mascot": {
+        "mood": "thinking"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Des langages pour l'IA",
+      "body": "En 1958, John McCarthy crée **LISP**, un langage fait pour manipuler des symboles. Il sera la langue de l'IA pendant des décennies.\n\nEn 1972, à Marseille, **Alain Colmerauer** crée **Prolog**, un langage de programmation logique : une contribution française majeure à l'IA.",
+      "visual": {
+        "kind": "timeline",
+        "events": [
+          {
+            "year": "1957",
+            "label": "General Problem Solver"
+          },
+          {
+            "year": "1958",
+            "label": "LISP",
+            "highlight": true
+          },
+          {
+            "year": "1972",
+            "label": "Prolog (Marseille)",
+            "highlight": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Le grand paradoxe",
+      "body": "Les chercheurs découvrent une surprise : ce qui est **difficile pour nous** (les échecs, les maths) est assez facile à écrire en règles. Ce qui est **facile pour nous** (reconnaître un visage, marcher, comprendre une blague) est presque impossible à décrire en règles.\n\nOn l'appellera le **paradoxe de Moravec**.",
+      "mascot": {
+        "mood": "surprised",
+        "line": "Un enfant de 3 ans bat facilement les meilleurs systèmes à règles pour reconnaître un chat !"
+      }
+    }
+  ],
+  "practice": {
+    "type": "swipe-sort",
+    "title": "Facile ou difficile en règles ?",
+    "intro": "Mets-toi dans la peau d'un chercheur des années 1960 : peux-tu écrire cette tâche sous forme de règles « SI… ALORS… » ?",
+    "instructions": "Glisse à gauche si c'est facile à écrire en règles, à droite si c'est difficile.",
+    "leftLabel": "Facile en règles",
+    "rightLabel": "Difficile en règles",
+    "cards": [
+      {
+        "id": "c1",
+        "emoji": "🧾",
+        "text": "Calculer une TVA de 20 % sur une facture",
+        "answer": "left",
+        "feedback": "Facile : une seule règle de calcul, toujours la même."
+      },
+      {
+        "id": "c2",
+        "emoji": "👩",
+        "text": "Reconnaître le visage de ta mère sur une photo",
+        "answer": "right",
+        "feedback": "Difficile : essaie d'écrire les règles qui décrivent un visage précis sous tous les angles… impossible !"
+      },
+      {
+        "id": "c3",
+        "emoji": "🔐",
+        "text": "Vérifier qu'un mot de passe contient au moins 8 caractères",
+        "answer": "left",
+        "feedback": "Facile : une règle simple et vérifiable."
+      },
+      {
+        "id": "c4",
+        "emoji": "😏",
+        "text": "Détecter l'ironie dans un mail",
+        "answer": "right",
+        "feedback": "Difficile : l'ironie dépend du contexte, du ton, de la relation… Aucune liste de règles n'y suffit."
+      },
+      {
+        "id": "c5",
+        "emoji": "🗺️",
+        "text": "Trouver le chemin le plus court entre deux villes sur une carte",
+        "answer": "left",
+        "feedback": "Facile pour une machine : des algorithmes de recherche le font très bien depuis les années 1950-60."
+      },
+      {
+        "id": "c6",
+        "emoji": "🐱",
+        "text": "Distinguer un chat d'un chien sur une photo",
+        "answer": "right",
+        "feedback": "Difficile en règles ! Il faudra attendre l'apprentissage à partir d'exemples (et surtout le deep learning)."
+      },
+      {
+        "id": "c7",
+        "emoji": "🎟️",
+        "text": "Appliquer un tarif réduit selon l'âge du client",
+        "answer": "left",
+        "feedback": "Facile : SI âge < 26 ALORS tarif jeune. Les règles excellent sur ce genre de grille."
+      },
+      {
+        "id": "c8",
+        "emoji": "🤖",
+        "text": "Faire marcher un robot sur un sol glissant",
+        "answer": "right",
+        "feedback": "Difficile : l'équilibre demande des milliers d'ajustements imprévisibles. C'est le cœur du paradoxe de Moravec."
+      },
+      {
+        "id": "c9",
+        "emoji": "♟️",
+        "text": "Jouer aux dames",
+        "answer": "left",
+        "feedback": "Difficile pour un humain, mais faisable pour une machine qui explore les coups possibles avec des règles."
+      }
+    ],
+    "successMessage": "Bien vu ! Tu as compris la force et la limite de l'IA symbolique.",
+    "pmTakeaway": "Si un expert peut écrire sa règle clairement sur une feuille, des règles suffisent souvent. S'il te dit « je le reconnais, c'est tout », il faudra probablement une approche qui apprend à partir d'exemples."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Les moteurs de règles métier",
+      "sector": "Assurance",
+      "emoji": "🛡️",
+      "story": "Aujourd'hui encore, assureurs et banques utilisent des moteurs de règles pour l'éligibilité ou la tarification : « SI conducteur de moins de 25 ans ET véhicule puissant, ALORS majoration ». Chaque décision peut être retracée règle par règle, ce qui rassure les régulateurs.",
+      "pmAngle": "Les règles sont explicables et contrôlables : idéal dans un contexte réglementé. Mais il faut un propriétaire clair pour chaque règle et un processus pour les faire évoluer, sinon elles s'accumulent et se contredisent."
+    },
+    {
+      "id": "e2",
+      "title": "Ton GPS calcule comme en 1960",
+      "sector": "Mobilité",
+      "emoji": "🗺️",
+      "story": "Pour trouver ton itinéraire, ton GPS utilise des algorithmes de recherche nés à l'époque de l'IA symbolique, comme l'algorithme de Dijkstra (1959) ou A* (1968), conçu à l'origine pour guider un robot. L'IA moderne prédit le trafic, mais le calcul du chemin reste de la recherche classique.",
+      "pmAngle": "Ancienne technique ne veut pas dire technique dépassée. Les meilleurs produits combinent souvent des briques classiques, fiables et peu coûteuses, avec de l'IA moderne là où elle apporte vraiment quelque chose."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Sur quoi repose l'IA symbolique ?",
+        "options": [
+          "Des symboles manipulés par des règles logiques",
+          "Des millions d'exemples d'images",
+          "Des réseaux de neurones profonds",
+          "Le hasard"
+        ],
+        "answer": 0,
+        "explanation": "L'IA symbolique représente le savoir sous forme de symboles et de règles « SI… ALORS… »."
+      },
+      {
+        "type": "truefalse",
+        "id": "q2",
+        "prompt": "Le General Problem Solver résolvait facilement les problèmes du monde réel.",
+        "answer": false,
+        "explanation": "Faux. Il brillait sur des casse-têtes bien définis, mais le monde réel est trop flou et trop vaste pour être décrit entièrement en règles."
+      },
+      {
+        "type": "mcq",
+        "id": "q3",
+        "prompt": "Quel langage John McCarthy a-t-il créé en 1958 pour l'IA ?",
+        "options": [
+          "Python",
+          "LISP",
+          "Java",
+          "SQL"
+        ],
+        "answer": 1,
+        "explanation": "LISP, conçu pour manipuler des symboles, a été la langue de l'IA pendant des décennies."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "D'après le paradoxe de Moravec, quelle tâche est la plus difficile à écrire en règles ?",
+        "options": [
+          "Calculer une moyenne",
+          "Jouer aux dames",
+          "Reconnaître un visage",
+          "Appliquer une grille tarifaire"
+        ],
+        "answer": 2,
+        "explanation": "Les tâches perceptives, faciles pour nous, sont les plus difficiles à décrire sous forme de règles."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Un expert métier te dit : « Je ne sais pas l'expliquer, je le vois tout de suite. » Qu'en déduis-tu pour ton projet ?",
+        "options": [
+          "Il suffit de lui demander d'écrire ses règles",
+          "Une approche qui apprend à partir d'exemples sera sans doute nécessaire",
+          "Le projet est impossible",
+          "Il faut remplacer l'expert"
+        ],
+        "answer": 1,
+        "explanation": "Un savoir intuitif est difficile à transformer en règles. Il vaut mieux collecter des exemples de ses décisions pour entraîner un modèle."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Paradoxe de Moravec — Wikipédia",
+      "description": "Pourquoi ce qui est facile pour nous est si difficile pour les machines.",
+      "url": "https://fr.wikipedia.org/wiki/Paradoxe_de_Moravec",
+      "lang": "fr"
+    }
+  ]
+}

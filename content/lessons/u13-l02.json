@@ -1,0 +1,254 @@
+{
+  "id": "u13-l02",
+  "unitId": "u13",
+  "kind": "lesson",
+  "title": "L'IA multimodale",
+  "subtitle": "Texte, images, sons, vidéos : l'IA comprend tout",
+  "durationMin": 12,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Au-delà du texte",
+      "body": "Les modèles récents sont **multimodaux** : ils comprennent et produisent du texte, mais aussi des **images**, du **son** et de la **vidéo**. On peut leur montrer une photo, leur parler, ou leur demander de créer une illustration.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Montre-moi, parle-moi, écris-moi : je comprends tout !"
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "📝",
+          "🖼️",
+          "🎙️",
+          "🎬"
+        ],
+        "caption": "Texte · Image · Son · Vidéo"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Ce que ça change",
+      "body": "Une photo du tableau blanc devient un compte rendu structuré. Une facture scannée devient des données. Une conversation vocale remplace le clavier. Une image est décrite à une personne malvoyante.",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "📸",
+            "label": "Photo du tableau blanc"
+          },
+          {
+            "emoji": "🤖",
+            "label": "Modèle multimodal"
+          },
+          {
+            "emoji": "📋",
+            "label": "Compte rendu structuré"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Créer des images, des voix, des vidéos",
+      "body": "L'IA générative produit aussi des visuels, des voix de synthèse et des vidéos à partir d'une description. Idéal pour prototyper une affiche, illustrer une formation ou créer une voix off… avec des questions de droits et d'authenticité.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Les deepfakes",
+      "body": "Les mêmes techniques permettent de fabriquer de faux contenus très réalistes. En 2024, à Hong Kong, un employé d'une entreprise d'ingénierie transfère environ 25 millions de dollars après une visioconférence où son directeur financier et ses collègues étaient… des imitations générées par IA.",
+      "mascot": {
+        "mood": "surprised",
+        "line": "Voir n'est plus forcément croire."
+      },
+      "visual": {
+        "kind": "keyfact",
+        "value": "≈ 25 M$",
+        "label": "Détournés grâce à une visio truquée (2024)"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Transparence obligatoire",
+      "body": "Le règlement européen sur l'IA prévoit des obligations de **transparence** : signaler les contenus générés ou manipulés par IA, comme les deepfakes. Dans ton organisation, fixe aussi des règles : quand indiquer qu'un visuel ou une voix sont générés ?",
+      "mascot": {
+        "mood": "thinking"
+      }
+    }
+  ],
+  "practice": {
+    "type": "drag-to-bucket",
+    "title": "Quelle transformation ?",
+    "intro": "Les modèles multimodaux transforment un type de contenu en un autre. Identifie la transformation pour chaque usage.",
+    "instructions": "Range chaque usage dans la bonne transformation.",
+    "layout": "columns",
+    "buckets": [
+      {
+        "id": "img2txt",
+        "label": "Image → texte",
+        "emoji": "🖼️"
+      },
+      {
+        "id": "audio2txt",
+        "label": "Son → texte",
+        "emoji": "🎙️"
+      },
+      {
+        "id": "txt2img",
+        "label": "Texte → image",
+        "emoji": "🎨"
+      },
+      {
+        "id": "txt2audio",
+        "label": "Texte → son",
+        "emoji": "🔊"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "text": "Photographier un tableau blanc et obtenir un compte rendu",
+        "bucket": "img2txt",
+        "feedback": "Le modèle lit l'image et produit du texte."
+      },
+      {
+        "id": "i2",
+        "text": "Extraire les montants d'une facture scannée",
+        "bucket": "img2txt",
+        "feedback": "De l'image vers des données textuelles."
+      },
+      {
+        "id": "i3",
+        "text": "Transcrire une réunion enregistrée",
+        "bucket": "audio2txt",
+        "feedback": "Reconnaissance vocale : du son vers le texte."
+      },
+      {
+        "id": "i4",
+        "text": "Résumer un long message vocal",
+        "bucket": "audio2txt",
+        "feedback": "Le son est transcrit puis résumé."
+      },
+      {
+        "id": "i5",
+        "text": "Créer une illustration pour une présentation à partir d'une description",
+        "bucket": "txt2img",
+        "feedback": "Génération d'image à partir d'un texte."
+      },
+      {
+        "id": "i6",
+        "text": "Générer plusieurs pistes visuelles pour une affiche",
+        "bucket": "txt2img",
+        "feedback": "Du texte vers des images : parfait pour prototyper."
+      },
+      {
+        "id": "i7",
+        "text": "Lire un document à voix haute pour un collègue malvoyant",
+        "bucket": "txt2audio",
+        "feedback": "Synthèse vocale : un vrai progrès pour l'accessibilité."
+      },
+      {
+        "id": "i8",
+        "text": "Créer la voix off d'une vidéo de formation",
+        "bucket": "txt2audio",
+        "feedback": "Du texte vers une voix de synthèse."
+      }
+    ],
+    "successMessage": "Bravo ! Tu sais repérer les usages multimodaux.",
+    "pmTakeaway": "Les usages multimodaux les plus rentables sont souvent très concrets : lire des documents scannés, transcrire des réunions, rendre des contenus accessibles. Commence par là avant les usages créatifs plus délicats."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "La visio truquée de Hong Kong",
+      "sector": "Sécurité",
+      "emoji": "🎭",
+      "story": "Début 2024, un employé du bureau de Hong Kong d'une entreprise d'ingénierie britannique reçoit un message de son directeur financier lui demandant une transaction confidentielle. D'abord méfiant, il est rassuré par une visioconférence où il reconnaît plusieurs collègues. Tous étaient générés par IA. Il effectue une série de virements pour environ 25 millions de dollars.",
+      "pmAngle": "Les processus de validation doivent résister aux deepfakes : double validation par un autre canal pour les paiements importants, codes de vérification, formation des équipes."
+    },
+    {
+      "id": "e2",
+      "title": "Les rapports de chantier en photos",
+      "sector": "BTP",
+      "emoji": "🏗️",
+      "story": "Sur un chantier, les conducteurs de travaux photographient l'avancement et les problèmes, puis dictent quelques mots. Un modèle multimodal produit un rapport structuré : avancement par lot, réserves, photos légendées. Le reporting quotidien passe d'une heure à dix minutes.",
+      "pmAngle": "Le multimodal permet d'aller chercher l'information là où elle naît, sur le terrain, sans ressaisie. Implique les utilisateurs de terrain dès la conception."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Qu'est-ce qu'un modèle multimodal ?",
+        "options": [
+          "Un modèle qui parle plusieurs langues",
+          "Un modèle qui comprend et produit plusieurs types de contenus : texte, image, son, vidéo",
+          "Un modèle très rapide",
+          "Un modèle installé sur plusieurs ordinateurs"
+        ],
+        "answer": 1,
+        "explanation": "Il passe d'un type de contenu à l'autre."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Transcrire une réunion enregistrée, c'est une transformation…",
+        "options": [
+          "Image → texte",
+          "Son → texte",
+          "Texte → image",
+          "Texte → son"
+        ],
+        "answer": 1,
+        "explanation": "La reconnaissance vocale transforme le son en texte."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Une visioconférence avec des visages connus garantit qu'on parle à de vraies personnes.",
+        "answer": false,
+        "explanation": "Faux. Le cas de Hong Kong en 2024 montre que les deepfakes peuvent imiter des collègues en vidéo."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Quelle mesure protège le mieux contre les fraudes par deepfake ?",
+        "options": [
+          "Ne plus faire de visio",
+          "Une double validation par un autre canal pour les opérations sensibles",
+          "Faire confiance à la qualité de l'image",
+          "Rien, c'est impossible"
+        ],
+        "answer": 1,
+        "explanation": "Un second canal de vérification casse la plupart des scénarios de fraude."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Que prévoit le règlement européen sur l'IA concernant les contenus générés ?",
+        "options": [
+          "Ils sont tous interdits",
+          "Des obligations de transparence, comme signaler les deepfakes",
+          "Rien du tout",
+          "Ils doivent être imprimés"
+        ],
+        "answer": 1,
+        "explanation": "L'objectif : que chacun sache quand un contenu a été généré ou manipulé par IA."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Deepfake — Wikipédia",
+      "description": "Les techniques, les usages et les risques des hypertrucages.",
+      "url": "https://fr.wikipedia.org/wiki/Deepfake",
+      "lang": "fr"
+    }
+  ]
+}

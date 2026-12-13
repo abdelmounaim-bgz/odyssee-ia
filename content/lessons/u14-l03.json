@@ -1,0 +1,275 @@
+{
+  "id": "u14-l03",
+  "unitId": "u14",
+  "kind": "lesson",
+  "title": "L'AI Act européen",
+  "subtitle": "Le premier grand cadre légal de l'IA au monde",
+  "durationMin": 14,
+  "xp": 30,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Un cadre pionnier",
+      "body": "Adopté en 2024, le **règlement européen sur l'intelligence artificielle** (AI Act) est entré en vigueur le 1er août 2024. Il s'applique progressivement, et concerne aussi les entreprises hors d'Europe dont les systèmes d'IA sont utilisés dans l'Union.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Un texte important pour tous ceux qui pilotent des projets IA !"
+      },
+      "visual": {
+        "kind": "keyfact",
+        "value": "1er août 2024",
+        "label": "Entrée en vigueur de l'AI Act"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Une approche par les risques",
+      "body": "Le texte classe les usages en quatre niveaux : **inacceptable** (interdit), **élevé** (obligations strictes), **limité** (obligations de transparence) et **minimal** (pas d'obligation spécifique). Plus le risque pour les personnes est grand, plus les règles sont strictes.",
+      "visual": {
+        "kind": "bars",
+        "bars": [
+          {
+            "label": "Inacceptable : interdit",
+            "value": 100,
+            "highlight": true
+          },
+          {
+            "label": "Élevé : obligations strictes",
+            "value": 70
+          },
+          {
+            "label": "Limité : transparence",
+            "value": 35
+          },
+          {
+            "label": "Minimal : libre",
+            "value": 10
+          }
+        ],
+        "unit": "",
+        "caption": "Niveau d'exigence selon le risque"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Ce qui est interdit",
+      "body": "Depuis février 2025, certaines pratiques sont **interdites** : la notation sociale des personnes, la manipulation exploitant les vulnérabilités, la reconnaissance des émotions au travail et à l'école (sauf raisons médicales ou de sécurité), ou la collecte massive non ciblée d'images de visages.",
+      "mascot": {
+        "mood": "surprised"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Le haut risque",
+      "body": "Les systèmes utilisés pour le **recrutement**, le **crédit**, l'**éducation**, les infrastructures critiques ou la justice sont à **haut risque** : qualité des données, documentation, supervision humaine, robustesse. Après une révision adoptée en 2026, ces obligations s'appliquent à partir de décembre 2027 (et d'août 2028 pour l'IA intégrée dans certains produits).",
+      "visual": {
+        "kind": "timeline",
+        "events": [
+          {
+            "year": "2024",
+            "label": "Entrée en vigueur"
+          },
+          {
+            "year": "2025",
+            "label": "Interdictions, puis règles des modèles généralistes"
+          },
+          {
+            "year": "2027",
+            "label": "Haut risque (systèmes autonomes)",
+            "highlight": true
+          },
+          {
+            "year": "2028",
+            "label": "Haut risque intégré à des produits"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Transparence et sanctions",
+      "body": "Un chatbot doit indiquer qu'il est une IA, et les contenus générés ou truqués doivent être signalés. Les fournisseurs de modèles généralistes ont leurs propres obligations depuis août 2025. Les pratiques interdites exposent à des amendes jusqu'à 35 millions d'euros ou 7 % du chiffre d'affaires mondial.",
+      "mascot": {
+        "mood": "explaining",
+        "line": "Le calendrier a déjà bougé une fois : garde une veille active !"
+      }
+    }
+  ],
+  "practice": {
+    "type": "drag-to-bucket",
+    "title": "Classe selon le risque",
+    "intro": "Voici des usages de l'IA. À quel niveau de risque l'AI Act les rattache-t-il ?",
+    "instructions": "Range chaque usage dans le bon niveau de risque.",
+    "layout": "columns",
+    "buckets": [
+      {
+        "id": "inacceptable",
+        "label": "Inacceptable",
+        "emoji": "⛔"
+      },
+      {
+        "id": "eleve",
+        "label": "Élevé",
+        "emoji": "🔴"
+      },
+      {
+        "id": "limite",
+        "label": "Limité",
+        "emoji": "🟡"
+      },
+      {
+        "id": "minimal",
+        "label": "Minimal",
+        "emoji": "🟢"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "text": "Noter les citoyens selon leur comportement social pour leur accorder des droits",
+        "bucket": "inacceptable",
+        "feedback": "La notation sociale est interdite."
+      },
+      {
+        "id": "i2",
+        "text": "Analyser les émotions des salariés par webcam pour évaluer leur engagement",
+        "bucket": "inacceptable",
+        "feedback": "La reconnaissance des émotions au travail est interdite, sauf raisons médicales ou de sécurité."
+      },
+      {
+        "id": "i3",
+        "text": "Trier automatiquement les CV des candidats",
+        "bucket": "eleve",
+        "feedback": "Le recrutement est un domaine à haut risque."
+      },
+      {
+        "id": "i4",
+        "text": "Évaluer la solvabilité d'une personne pour un crédit",
+        "bucket": "eleve",
+        "feedback": "L'accès au crédit est un domaine à haut risque."
+      },
+      {
+        "id": "i5",
+        "text": "Noter automatiquement des examens dans un établissement scolaire",
+        "bucket": "eleve",
+        "feedback": "L'éducation et l'évaluation des élèves sont à haut risque."
+      },
+      {
+        "id": "i6",
+        "text": "Un chatbot de service client",
+        "bucket": "limite",
+        "feedback": "Obligation de transparence : l'utilisateur doit savoir qu'il parle à une IA."
+      },
+      {
+        "id": "i7",
+        "text": "Une image publicitaire générée par IA représentant une personne réaliste",
+        "bucket": "limite",
+        "feedback": "Les contenus générés ou truqués doivent être signalés."
+      },
+      {
+        "id": "i8",
+        "text": "Un filtre anti-spam",
+        "bucket": "minimal",
+        "feedback": "Risque minimal : pas d'obligation spécifique."
+      },
+      {
+        "id": "i9",
+        "text": "Un correcteur orthographique",
+        "bucket": "minimal",
+        "feedback": "Risque minimal."
+      }
+    ],
+    "successMessage": "Parfait ! Tu sais situer un projet dans la logique de l'AI Act.",
+    "pmTakeaway": "Dès le cadrage, classe ton projet selon les niveaux de risque de l'AI Act. Un projet à haut risque implique documentation, supervision humaine et contrôle qualité des données : à prévoir dans le budget et le planning, avec les juristes."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "L'outil de tri de CV acheté sur étagère",
+      "sector": "Ressources humaines",
+      "emoji": "🛒",
+      "story": "Une entreprise achète un logiciel de présélection de candidats. Elle pense que la conformité est l'affaire du fournisseur. Or l'AI Act prévoit aussi des obligations pour les utilisateurs professionnels d'un système à haut risque : l'utiliser conformément à ses instructions, assurer une supervision humaine, informer les personnes concernées.",
+      "pmAngle": "Acheter une solution ne transfère pas toute la responsabilité. Exige la documentation de conformité du fournisseur et prévois ta propre organisation de supervision."
+    },
+    {
+      "id": "e2",
+      "title": "Un calendrier qui bouge",
+      "sector": "Régulation",
+      "emoji": "📅",
+      "story": "Les obligations sur l'IA à haut risque devaient initialement s'appliquer en août 2026. Face aux retards dans les normes techniques, l'Union européenne a adopté en 2026 une révision qui les repousse à fin 2027 et 2028. D'autres ajustements restent possibles.",
+      "pmAngle": "Un report n'est pas une dispense. Les entreprises qui préparent leur conformité en avance s'épargnent une course de dernière minute et gagnent la confiance de leurs clients."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Sur quel principe repose l'AI Act ?",
+        "options": [
+          "Tout interdire",
+          "Une approche graduée selon le niveau de risque pour les personnes",
+          "Tout autoriser",
+          "Taxer les entreprises d'IA"
+        ],
+        "answer": 1,
+        "explanation": "Plus le risque est grand, plus les obligations sont strictes."
+      },
+      {
+        "type": "order",
+        "id": "q2",
+        "prompt": "Classe les niveaux de risque du plus strict au moins strict.",
+        "items": [
+          "Inacceptable",
+          "Élevé",
+          "Limité",
+          "Minimal"
+        ],
+        "explanation": "De l'interdiction à l'absence d'obligation spécifique."
+      },
+      {
+        "type": "mcq",
+        "id": "q3",
+        "prompt": "Lequel de ces usages est interdit par l'AI Act ?",
+        "options": [
+          "Un filtre anti-spam",
+          "La notation sociale des citoyens",
+          "Un chatbot de service client",
+          "Un correcteur orthographique"
+        ],
+        "answer": 1,
+        "explanation": "La notation sociale fait partie des pratiques inacceptables."
+      },
+      {
+        "type": "truefalse",
+        "id": "q4",
+        "prompt": "Un système de tri de CV est considéré comme à haut risque.",
+        "answer": true,
+        "explanation": "Vrai. Le recrutement fait partie des domaines à haut risque."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Ton entreprise est située hors de l'Union européenne mais son chatbot est utilisé par des clients européens. L'AI Act s'applique-t-il ?",
+        "options": [
+          "Non, jamais",
+          "Oui, il peut s'appliquer aux systèmes utilisés dans l'Union",
+          "Seulement le dimanche",
+          "Seulement si l'entreprise le souhaite"
+        ],
+        "answer": 1,
+        "explanation": "Comme le RGPD, l'AI Act vise les systèmes mis sur le marché ou utilisés dans l'Union."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "CNIL : l'intelligence artificielle",
+      "description": "La CNIL publie des fiches pratiques sur l'IA, le RGPD et le règlement européen sur l'IA.",
+      "url": "https://www.cnil.fr/",
+      "lang": "fr"
+    }
+  ]
+}

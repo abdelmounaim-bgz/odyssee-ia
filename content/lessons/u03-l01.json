@@ -1,0 +1,207 @@
+{
+  "id": "u03-l01",
+  "unitId": "u03",
+  "kind": "lesson",
+  "title": "Le perceptron de Rosenblatt (1958)",
+  "subtitle": "Le premier neurone artificiel qui apprend",
+  "durationMin": 12,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Un psychologue et une machine",
+      "body": "En 1958, **Frank Rosenblatt**, psychologue au laboratoire aéronautique de Cornell, présente le **perceptron** : un neurone artificiel qui, contrairement à celui de 1943, **apprend ses poids tout seul** à partir d'exemples.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Enfin un neurone qui apprend ! Je suis émue."
+      },
+      "visual": {
+        "kind": "keyfact",
+        "value": "1958",
+        "label": "Le perceptron, premier neurone qui apprend"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Une vraie machine",
+      "body": "D'abord simulé sur un ordinateur IBM, le perceptron devient ensuite une machine physique, le **Mark I** : 400 cellules photoélectriques forment un « œil » de 20 × 20 pixels, et des moteurs ajustent les poids pendant l'apprentissage.",
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "👁️",
+          "🔌",
+          "⚙️"
+        ],
+        "caption": "Le Mark I Perceptron : un œil, des fils, des moteurs"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "La démonstration",
+      "body": "Financé par la marine américaine, le perceptron est présenté à la presse. Après une cinquantaine d'essais, il apprend à distinguer des cartes marquées d'un signe à gauche de celles marquées à droite.\n\nModeste… mais il a appris, sans qu'on lui écrive de règle.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "L'emballement médiatique",
+      "body": "La presse s'enflamme. Le *New York Times* rapporte que la marine espère une machine capable un jour de marcher, parler, voir, écrire, se reproduire et même être consciente de son existence.\n\nUne promesse démesurée pour une machine qui distinguait la gauche de la droite.",
+      "mascot": {
+        "mood": "surprised",
+        "line": "Ça te rappelle quelque chose ?"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "La graine du deep learning",
+      "body": "Le perceptron pose les bases de tout l'apprentissage par réseaux de neurones : des poids, des exemples, et un ajustement automatique. ChatGPT, la reconnaissance faciale ou la traduction automatique en sont les lointains descendants."
+    }
+  ],
+  "practice": {
+    "type": "swipe-sort",
+    "title": "Hype ou réalité ?",
+    "intro": "En 1958, on prête toutes sortes de capacités au perceptron. Lesquelles étaient réelles à l'époque ?",
+    "instructions": "Glisse à droite si le perceptron de 1958 en était vraiment capable, à gauche si c'était de la hype.",
+    "leftLabel": "Hype",
+    "rightLabel": "Réalité en 1958",
+    "cards": [
+      {
+        "id": "c1",
+        "emoji": "↔️",
+        "text": "Distinguer une marque à gauche d'une marque à droite",
+        "answer": "right",
+        "feedback": "Réalité : c'est exactement la démonstration de 1958."
+      },
+      {
+        "id": "c2",
+        "emoji": "🧠",
+        "text": "Être conscient de sa propre existence",
+        "answer": "left",
+        "feedback": "Pure hype. Même les IA d'aujourd'hui n'ont pas de conscience."
+      },
+      {
+        "id": "c3",
+        "emoji": "📚",
+        "text": "Apprendre à partir d'exemples, sans règles écrites",
+        "answer": "right",
+        "feedback": "Réalité : c'est la grande nouveauté du perceptron."
+      },
+      {
+        "id": "c4",
+        "emoji": "🚶",
+        "text": "Marcher et parler",
+        "answer": "left",
+        "feedback": "Hype : il faudra des décennies pour que des machines parlent de façon convaincante."
+      },
+      {
+        "id": "c5",
+        "emoji": "🔤",
+        "text": "Reconnaître des formes simples, comme certaines lettres",
+        "answer": "right",
+        "feedback": "Réalité, dans une certaine mesure : des formes simples et bien cadrées."
+      },
+      {
+        "id": "c6",
+        "emoji": "🧬",
+        "text": "Se reproduire",
+        "answer": "left",
+        "feedback": "Hype totale !"
+      },
+      {
+        "id": "c7",
+        "emoji": "🌍",
+        "text": "Traduire instantanément d'une langue à l'autre",
+        "answer": "left",
+        "feedback": "Hype : la traduction automatique de qualité n'arrivera qu'au XXIe siècle."
+      }
+    ],
+    "successMessage": "Bien joué : tu sais séparer une vraie avancée de l'emballement qui l'entoure.",
+    "pmTakeaway": "Derrière chaque annonce spectaculaire, demande : « Qu'est-ce que le système fait vraiment, aujourd'hui, sur quelles données ? » Une avancée réelle peut être très utile, même si elle est bien plus modeste que la promesse."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Le tri automatique du courrier",
+      "sector": "Services postaux",
+      "emoji": "✉️",
+      "story": "Reconnaître des codes postaux écrits à la main est l'héritier direct du rêve du perceptron : voir et classer des formes. Il a fallu attendre les réseaux de neurones des années 1990 pour que ce soit fiable à grande échelle dans les centres de tri.",
+      "pmAngle": "Entre la première démonstration d'une technologie et son usage industriel, il peut s'écouler des décennies. Évalue toujours la maturité d'une solution avant de t'engager sur des délais."
+    },
+    {
+      "id": "e2",
+      "title": "Les communiqués de presse d'aujourd'hui",
+      "sector": "Communication",
+      "emoji": "📰",
+      "story": "Une start-up annonce une IA « qui remplace les avocats ». En creusant, l'outil aide à trouver des clauses types dans des contrats standards. Utile, mais très loin du titre. Le schéma de 1958 se répète régulièrement.",
+      "pmAngle": "Quand tu communiques sur ton propre projet IA, promets moins et livre plus. Une attente gonflée transforme un succès réel en déception."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Qu'est-ce qui distingue le perceptron du neurone formel de 1943 ?",
+        "options": [
+          "Il est plus petit",
+          "Il apprend ses poids à partir d'exemples",
+          "Il n'a pas de seuil",
+          "Il comprend le langage"
+        ],
+        "answer": 1,
+        "explanation": "C'est la grande nouveauté : les poids ne sont plus réglés à la main."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Qui a inventé le perceptron ?",
+        "options": [
+          "Frank Rosenblatt",
+          "Alan Turing",
+          "John McCarthy",
+          "Joseph Weizenbaum"
+        ],
+        "answer": 0,
+        "explanation": "Frank Rosenblatt, en 1958."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Le Mark I Perceptron possédait un « œil » fait de cellules photoélectriques.",
+        "answer": true,
+        "explanation": "Vrai : 400 cellules photoélectriques en grille de 20 × 20."
+      },
+      {
+        "type": "truefalse",
+        "id": "q4",
+        "prompt": "Les promesses de la presse en 1958 correspondaient aux capacités réelles du perceptron.",
+        "answer": false,
+        "explanation": "Faux. On lui prêtait la parole et la conscience alors qu'il distinguait des formes très simples."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Face à une annonce IA spectaculaire, quelle est la meilleure question à poser ?",
+        "options": [
+          "Combien coûte l'entreprise ?",
+          "Que fait réellement le système aujourd'hui, et sur quelles données ?",
+          "Qui est le PDG ?",
+          "Quand sort la version suivante ?"
+        ],
+        "answer": 1,
+        "explanation": "Revenir aux capacités réelles et mesurées permet de séparer la valeur de la hype."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Perceptron — Wikipédia",
+      "description": "Le fonctionnement et l'histoire du perceptron.",
+      "url": "https://fr.wikipedia.org/wiki/Perceptron",
+      "lang": "fr"
+    }
+  ]
+}

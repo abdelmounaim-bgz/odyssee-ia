@@ -78,6 +78,15 @@ A Duolingo-style web app that teaches AI and data to **non-technical project man
 - `neuron-playground`: animated neuron diagram, two input toggles, sliders for weight 1, weight 2, threshold. Live calculation shown in plain French ("1 × 1 + 1 × 1 = 2 ≥ 2 → le neurone s'allume"). Truth table with live ✓/✗ per row. Challenge solved when all rows match. For `impossible: true`, after 3 "Vérifier" attempts or tapping "Je donne ma langue au chat", show `impossibleReveal` and count it as completed.
 - `chat-judge`: chat bubbles appear one by one (typing animation), then two buttons "Humain" / "Machine", then `reveal`.
 
+- `scenario`: shows `context` first, then one step at a time: situation card + choice buttons. After a pick, reveal `consequence` with a color (best = green, ok = amber, bad = red). `bad` forces a retry of the step; `ok` offers "Continuer" or "Essayer une autre option"; `best` continues. End: stars (best on first try) and summary.
+- `slider-explorer`: a big discrete slider (stops labelled with `value`). Each state animates its title, description, mood color and metric bars (value / max). Show "États explorés : 3/5". When all states are visited, show `question.prompt`; the learner places the slider and taps "Valider"; correct = `correctState` index, then show `feedback`.
+
+- **Inline markdown everywhere**: any text field (theory body, card text, item text, choices, feedback) may contain `**bold**` or `*italic*`. Render it with a tiny shared inline-markdown helper, never show raw asterisks.
+
+## Visual kinds (VisualRenderer)
+
+`emoji-scene`, `keyfact`, `quote`, `comparison`, `timeline`, `diagram` (nested-circles, neuron-bio, neuron-formal, turing-test, neural-network), `flow` (steps with animated arrows, looping arrow if `cycle`), `bars` (animated horizontal bars), `table` (small styled table, rows fade in one by one).
+
 ## Sound & voice
 
 - Sound effects are synthesized with the Web Audio API in `lib/sound.ts` (no audio files). Use `playSound(name)` / `feedback.correct()` / `feedback.wrong()`; buttons play a tap unless `silent`.

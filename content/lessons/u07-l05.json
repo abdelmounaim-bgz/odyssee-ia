@@ -1,0 +1,332 @@
+{
+  "id": "u07-l05",
+  "unitId": "u07",
+  "kind": "lesson",
+  "title": "Évaluer un modèle",
+  "subtitle": "Précision, rappel… et la question qui compte vraiment",
+  "durationMin": 14,
+  "xp": 30,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Le piège du 99 %",
+      "body": "Seulement 1 % des transactions sont frauduleuses. Un modèle qui répond **toujours** « pas de fraude » a donc raison… 99 fois sur 100.\n\nSon exactitude est de 99 %, et pourtant il ne sert absolument à rien.",
+      "mascot": {
+        "mood": "surprised",
+        "line": "Les chiffres peuvent mentir en disant la vérité !"
+      },
+      "visual": {
+        "kind": "keyfact",
+        "value": "99 %",
+        "label": "D'exactitude… pour un modèle inutile"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Quatre cas possibles",
+      "body": "Pour chaque prédiction, il y a quatre possibilités. Le modèle alerte et c'est une vraie fraude : **vrai positif**. Il alerte à tort : **faux positif**. Il ne dit rien et tout va bien : **vrai négatif**. Il rate une fraude : **faux négatif**.",
+      "visual": {
+        "kind": "table",
+        "columns": [
+          "",
+          "Vraie fraude",
+          "Pas de fraude"
+        ],
+        "rows": [
+          [
+            "Alerte",
+            "✅ Vrai positif",
+            "⚠️ Faux positif"
+          ],
+          [
+            "Pas d'alerte",
+            "❌ Faux négatif",
+            "✅ Vrai négatif"
+          ]
+        ],
+        "caption": "La matrice de confusion"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Précision et rappel",
+      "body": "La **précision** : parmi les alertes, combien sont de vraies fraudes ? Le **rappel** : parmi toutes les vraies fraudes, combien ont été détectées ?\n\nUn modèle peut avoir une bonne précision et un mauvais rappel, ou l'inverse.",
+      "mascot": {
+        "mood": "explaining"
+      },
+      "visual": {
+        "kind": "comparison",
+        "left": {
+          "title": "Précision",
+          "points": [
+            "Mes alertes sont-elles justes ?",
+            "Évite de déranger pour rien"
+          ]
+        },
+        "right": {
+          "title": "Rappel",
+          "points": [
+            "Ai-je tout trouvé ?",
+            "Évite de rater des cas"
+          ]
+        }
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Le curseur de décision",
+      "body": "Le modèle donne un score de risque. C'est **nous** qui fixons le seuil d'alerte. Seuil bas : on attrape presque tout, mais avec beaucoup de fausses alertes. Seuil haut : peu de fausses alertes, mais des fraudes ratées.",
+      "mascot": {
+        "mood": "thinking"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Quelle erreur coûte le plus ?",
+      "body": "C'est une **décision métier**, pas technique. Pour un filtre anti-spam, un faux positif (un mail important perdu) coûte cher. Pour un contrôle de sécurité, un faux négatif (un danger raté) coûte bien plus.\n\nC'est à toi d'animer cette discussion.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Voilà une question parfaite pour ton comité de pilotage."
+      }
+    }
+  ],
+  "practice": {
+    "type": "slider-explorer",
+    "title": "Règle le seuil d'alerte",
+    "intro": "Une banque utilise un modèle qui attribue un score de risque à chaque paiement. L'équipe antifraude peut traiter environ 150 alertes par jour et veut détecter le maximum de fraudes.",
+    "instructions": "Déplace le seuil d'alerte et observe les conséquences.",
+    "sliderLabel": "Seuil d'alerte",
+    "states": [
+      {
+        "value": "Très bas",
+        "title": "Tout est suspect",
+        "description": "Presque toutes les fraudes sont attrapées, mais l'équipe est noyée sous les alertes, et des milliers de clients honnêtes sont dérangés.",
+        "mood": "bad",
+        "metrics": [
+          {
+            "label": "Fraudes détectées (rappel)",
+            "value": 98,
+            "max": 100,
+            "unit": "%"
+          },
+          {
+            "label": "Alertes justifiées (précision)",
+            "value": 5,
+            "max": 100,
+            "unit": "%"
+          },
+          {
+            "label": "Alertes par jour",
+            "value": 2100,
+            "max": 2100
+          }
+        ]
+      },
+      {
+        "value": "Bas",
+        "title": "Encore trop d'alertes",
+        "description": "Très bon rappel, mais 450 alertes par jour : trois fois la capacité de l'équipe.",
+        "mood": "warning",
+        "metrics": [
+          {
+            "label": "Fraudes détectées (rappel)",
+            "value": 90,
+            "max": 100,
+            "unit": "%"
+          },
+          {
+            "label": "Alertes justifiées (précision)",
+            "value": 20,
+            "max": 100,
+            "unit": "%"
+          },
+          {
+            "label": "Alertes par jour",
+            "value": 450,
+            "max": 2100
+          }
+        ]
+      },
+      {
+        "value": "Moyen",
+        "title": "L'équilibre",
+        "description": "Trois fraudes sur quatre détectées, près d'une alerte sur deux justifiée, et un volume que l'équipe peut traiter.",
+        "mood": "good",
+        "metrics": [
+          {
+            "label": "Fraudes détectées (rappel)",
+            "value": 75,
+            "max": 100,
+            "unit": "%"
+          },
+          {
+            "label": "Alertes justifiées (précision)",
+            "value": 45,
+            "max": 100,
+            "unit": "%"
+          },
+          {
+            "label": "Alertes par jour",
+            "value": 135,
+            "max": 2100
+          }
+        ]
+      },
+      {
+        "value": "Haut",
+        "title": "Prudent",
+        "description": "Les alertes sont souvent justes, mais la moitié des fraudes passent entre les mailles.",
+        "mood": "warning",
+        "metrics": [
+          {
+            "label": "Fraudes détectées (rappel)",
+            "value": 50,
+            "max": 100,
+            "unit": "%"
+          },
+          {
+            "label": "Alertes justifiées (précision)",
+            "value": 70,
+            "max": 100,
+            "unit": "%"
+          },
+          {
+            "label": "Alertes par jour",
+            "value": 45,
+            "max": 2100
+          }
+        ]
+      },
+      {
+        "value": "Très haut",
+        "title": "Presque muet",
+        "description": "Quand il alerte, il a presque toujours raison… mais il ne détecte qu'une fraude sur cinq.",
+        "mood": "bad",
+        "metrics": [
+          {
+            "label": "Fraudes détectées (rappel)",
+            "value": 20,
+            "max": 100,
+            "unit": "%"
+          },
+          {
+            "label": "Alertes justifiées (précision)",
+            "value": 90,
+            "max": 100,
+            "unit": "%"
+          },
+          {
+            "label": "Alertes par jour",
+            "value": 7,
+            "max": 2100
+          }
+        ]
+      }
+    ],
+    "question": {
+      "prompt": "Avec une capacité de 150 alertes par jour, quel seuil choisir pour détecter le plus de fraudes ?",
+      "correctState": 2,
+      "feedback": "Exact : le seuil « moyen » génère 135 alertes, compatibles avec la capacité de l'équipe, tout en détectant 75 % des fraudes. Le bon réglage dépend des contraintes opérationnelles, pas seulement du modèle."
+    },
+    "successMessage": "Bravo ! Tu as compris que régler un modèle est une décision métier.",
+    "pmTakeaway": "Le seuil d'un modèle se décide avec le métier : capacité de traitement, coût d'une erreur dans chaque sens, impact client. Organise cet arbitrage explicitement et documente le choix."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Le filtre anti-spam trop zélé",
+      "sector": "Messagerie",
+      "emoji": "📧",
+      "story": "Une entreprise durcit son filtre anti-spam après une vague de mails frauduleux. Résultat : des devis de clients et des candidatures finissent en spam pendant des semaines sans que personne ne s'en aperçoive. Le coût des faux positifs dépasse largement celui du spam évité.",
+      "pmAngle": "Mesure les deux types d'erreurs, pas seulement celle qui fait du bruit. Les faux positifs sont souvent silencieux, donc invisibles si personne ne les suit."
+    },
+    {
+      "id": "e2",
+      "title": "Le contrôle qualité en usine",
+      "sector": "Industrie",
+      "emoji": "🔩",
+      "story": "Une caméra intelligente inspecte des pièces automobiles. Laisser passer une pièce défectueuse (faux négatif) peut provoquer un rappel de véhicules très coûteux. L'usine règle donc le seuil très bas, quitte à envoyer beaucoup de pièces en contrôle manuel (faux positifs).",
+      "pmAngle": "Quand un faux négatif est grave, accepte plus de faux positifs et prévois les ressources humaines pour les traiter. Le modèle et le processus se conçoivent ensemble."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "truefalse",
+        "id": "q1",
+        "prompt": "Un modèle avec 99 % d'exactitude est forcément utile.",
+        "answer": false,
+        "explanation": "Faux. Si le cas recherché est rare, un modèle qui ne le détecte jamais peut quand même afficher 99 %."
+      },
+      {
+        "type": "match",
+        "id": "q2",
+        "prompt": "Associe chaque situation à son nom.",
+        "pairs": [
+          {
+            "left": "Alerte sur une vraie fraude",
+            "right": "Vrai positif"
+          },
+          {
+            "left": "Alerte sur un paiement honnête",
+            "right": "Faux positif"
+          },
+          {
+            "left": "Fraude non détectée",
+            "right": "Faux négatif"
+          }
+        ],
+        "explanation": "Ces notions forment la matrice de confusion."
+      },
+      {
+        "type": "mcq",
+        "id": "q3",
+        "prompt": "Que mesure le rappel ?",
+        "options": [
+          "La part des alertes qui sont justifiées",
+          "La part des vrais cas qui ont été détectés",
+          "La vitesse du modèle",
+          "Le coût du modèle"
+        ],
+        "answer": 1,
+        "explanation": "Le rappel répond à : « ai-je trouvé tous les cas ? »."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Si on baisse le seuil d'alerte, que se passe-t-il généralement ?",
+        "options": [
+          "Moins d'alertes et plus de fraudes ratées",
+          "Plus d'alertes, plus de fraudes détectées, mais plus de fausses alertes",
+          "Rien ne change",
+          "Le modèle s'arrête"
+        ],
+        "answer": 1,
+        "explanation": "C'est le compromis entre précision et rappel."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Qui doit décider du seuil d'un modèle de détection ?",
+        "options": [
+          "Uniquement le data scientist",
+          "Le métier, avec l'équipe data, selon le coût des erreurs et les capacités opérationnelles",
+          "Le fournisseur du logiciel",
+          "Personne, il se règle seul"
+        ],
+        "answer": 1,
+        "explanation": "C'est une décision métier éclairée par la technique."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "cours",
+      "title": "Machine Learning Crash Course (Google)",
+      "description": "Le module sur la classification explique précision, rappel et seuil avec des exercices interactifs. En anglais.",
+      "url": "https://developers.google.com/machine-learning/crash-course",
+      "lang": "en"
+    }
+  ]
+}

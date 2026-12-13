@@ -1,0 +1,259 @@
+{
+  "id": "u14-l02",
+  "unitId": "u14",
+  "kind": "lesson",
+  "title": "Vie privée et RGPD",
+  "subtitle": "Protéger les données personnelles à l'ère de l'IA",
+  "durationMin": 13,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Les données personnelles",
+      "body": "Une **donnée personnelle** est toute information qui permet d'identifier une personne, directement ou indirectement : nom, e-mail, téléphone, adresse IP, localisation, photo, voix, numéro client…",
+      "mascot": {
+        "mood": "happy"
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🪪",
+          "📧",
+          "📍",
+          "📸",
+          "🎙️"
+        ]
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Le RGPD (2018)",
+      "body": "Le **Règlement général sur la protection des données** s'applique depuis le 25 mai 2018 à toute organisation qui traite des données de personnes situées dans l'Union européenne, où qu'elle soit établie. Les amendes peuvent atteindre 20 millions d'euros ou 4 % du chiffre d'affaires mondial.",
+      "visual": {
+        "kind": "keyfact",
+        "value": "4 %",
+        "label": "Du chiffre d'affaires mondial : l'amende maximale du RGPD"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Les grands principes",
+      "body": "Une **finalité** précise et annoncée. La **minimisation** : seulement les données nécessaires. Une **durée de conservation** limitée. La **sécurité**. La **transparence** envers les personnes. Et des **droits** : accès, rectification, effacement, opposition.",
+      "visual": {
+        "kind": "table",
+        "columns": [
+          "Principe",
+          "En clair"
+        ],
+        "rows": [
+          [
+            "Finalité",
+            "Je sais pourquoi je collecte"
+          ],
+          [
+            "Minimisation",
+            "Je ne collecte que le nécessaire"
+          ],
+          [
+            "Conservation",
+            "Je ne garde pas indéfiniment"
+          ],
+          [
+            "Transparence",
+            "J'informe les personnes"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Hors d'Europe aussi",
+      "body": "Beaucoup de pays ont leurs propres lois. Au Maroc, par exemple, la **loi 09-08** de 2009 encadre la protection des données personnelles, sous le contrôle de la **CNDP**. Vérifie toujours les règles applicables dans chaque pays où tes données sont collectées.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "L'IA et les données personnelles",
+      "body": "L'IA ajoute des risques : données personnelles utilisées pour entraîner des modèles, copiées dans des prompts, ou déduites (un modèle peut deviner des informations sensibles). Pour les traitements à risque, le RGPD impose une **analyse d'impact** avant de commencer.",
+      "mascot": {
+        "mood": "thinking",
+        "line": "Avant de coller un fichier dans un prompt, demande-toi : y a-t-il des personnes dedans ?"
+      }
+    }
+  ],
+  "practice": {
+    "type": "swipe-sort",
+    "title": "OK ou pas OK ?",
+    "intro": "Voici des pratiques rencontrées dans des projets data et IA. Lesquelles respectent les principes de protection des données ?",
+    "instructions": "Glisse à droite si c'est OK, à gauche si ce n'est pas OK.",
+    "leftLabel": "Pas OK",
+    "rightLabel": "OK",
+    "cards": [
+      {
+        "id": "c1",
+        "emoji": "💸",
+        "text": "Coller la liste des salaires de l'équipe dans un chatbot public pour faire un graphique",
+        "answer": "left",
+        "feedback": "Pas OK : des données personnelles sensibles envoyées à un outil non validé."
+      },
+      {
+        "id": "c2",
+        "emoji": "🏢",
+        "text": "Utiliser l'assistant IA validé par l'entreprise pour résumer un compte rendu interne",
+        "answer": "right",
+        "feedback": "OK : un outil approuvé, dans le cadre prévu."
+      },
+      {
+        "id": "c3",
+        "emoji": "🎂",
+        "text": "Collecter la date de naissance des clients « au cas où ça servirait un jour »",
+        "answer": "left",
+        "feedback": "Pas OK : contraire au principe de minimisation. Pas de finalité, pas de collecte."
+      },
+      {
+        "id": "c4",
+        "emoji": "📞",
+        "text": "Informer les clients que leurs appels sont analysés par une IA pour améliorer le service",
+        "answer": "right",
+        "feedback": "OK : la transparence est une obligation."
+      },
+      {
+        "id": "c5",
+        "emoji": "🗄️",
+        "text": "Garder indéfiniment les CV des candidats non retenus",
+        "answer": "left",
+        "feedback": "Pas OK : les données doivent avoir une durée de conservation limitée."
+      },
+      {
+        "id": "c6",
+        "emoji": "🎭",
+        "text": "Anonymiser les données avant de les confier à un prestataire d'analyse",
+        "answer": "right",
+        "feedback": "OK : une excellente pratique de protection."
+      },
+      {
+        "id": "c7",
+        "emoji": "🎯",
+        "text": "Réutiliser les adresses de livraison pour du ciblage publicitaire, sans en informer les clients",
+        "answer": "left",
+        "feedback": "Pas OK : détournement de finalité sans information des personnes."
+      },
+      {
+        "id": "c8",
+        "emoji": "🗑️",
+        "text": "Supprimer les données d'un client qui en fait la demande",
+        "answer": "right",
+        "feedback": "OK : c'est le droit à l'effacement (sauf obligation légale de conservation)."
+      }
+    ],
+    "successMessage": "Bravo ! Tu as les bons réflexes de protection des données.",
+    "pmTakeaway": "Implique le délégué à la protection des données (DPO) dès le cadrage de tout projet IA utilisant des données personnelles. Le faire à la fin coûte toujours plus cher, quand ça ne bloque pas le projet."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Le code source dans le chatbot",
+      "sector": "Électronique",
+      "emoji": "💻",
+      "story": "Au printemps 2023, des ingénieurs d'un grand groupe d'électronique coréen collent du code source confidentiel et des notes de réunion dans ChatGPT pour se faire aider. L'entreprise découvre la fuite potentielle et restreint l'usage des outils d'IA générative publics sur ses appareils.",
+      "pmAngle": "Ce qui est tapé dans un outil externe peut sortir de l'entreprise. Des règles claires et un outil interne validé évitent ce type d'incident, souvent commis de bonne foi."
+    },
+    {
+      "id": "e2",
+      "title": "La reconnaissance faciale sanctionnée",
+      "sector": "Régulation",
+      "emoji": "🏛️",
+      "story": "En 2022, la CNIL, autorité française de protection des données, inflige une amende de 20 millions d'euros à Clearview AI. L'entreprise avait aspiré des milliards de photos sur Internet pour constituer une base de reconnaissance faciale, sans base légale ni information des personnes.",
+      "pmAngle": "« C'est public sur Internet » ne veut pas dire « c'est libre d'usage ». Vérifie toujours la base légale de la collecte des données qui alimentent un projet IA."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Laquelle de ces informations est une donnée personnelle ?",
+        "options": [
+          "La température moyenne à Paris",
+          "L'adresse e-mail d'un client",
+          "Le prix d'un produit",
+          "Le nombre total de ventes"
+        ],
+        "answer": 1,
+        "explanation": "Elle permet d'identifier une personne."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Depuis quand le RGPD s'applique-t-il ?",
+        "options": [
+          "2009",
+          "Mai 2018",
+          "2024",
+          "Il n'est pas encore appliqué"
+        ],
+        "answer": 1,
+        "explanation": "Depuis le 25 mai 2018."
+      },
+      {
+        "type": "match",
+        "id": "q3",
+        "prompt": "Associe chaque principe à sa signification.",
+        "pairs": [
+          {
+            "left": "Minimisation",
+            "right": "Ne collecter que le nécessaire"
+          },
+          {
+            "left": "Finalité",
+            "right": "Savoir pourquoi on collecte"
+          },
+          {
+            "left": "Conservation limitée",
+            "right": "Ne pas garder les données indéfiniment"
+          }
+        ],
+        "explanation": "Des principes simples, à appliquer dès la conception."
+      },
+      {
+        "type": "truefalse",
+        "id": "q4",
+        "prompt": "Des photos publiées sur Internet peuvent être librement utilisées pour entraîner un système de reconnaissance faciale.",
+        "answer": false,
+        "explanation": "Faux. La CNIL a sanctionné Clearview AI pour cette pratique."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Quand faut-il impliquer le DPO dans un projet IA utilisant des données personnelles ?",
+        "options": [
+          "Jamais",
+          "À la fin, juste avant le lancement",
+          "Dès le cadrage",
+          "Seulement en cas de plainte"
+        ],
+        "answer": 2,
+        "explanation": "Plus tôt il intervient, moins il y a de mauvaises surprises."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "CNIL",
+      "description": "Le site de l'autorité française de protection des données, avec de nombreux guides pratiques, dont plusieurs sur l'IA.",
+      "url": "https://www.cnil.fr/",
+      "lang": "fr"
+    },
+    {
+      "type": "article",
+      "title": "CNDP (Maroc)",
+      "description": "Le site de la Commission nationale de contrôle de la protection des données à caractère personnel.",
+      "url": "https://www.cndp.ma/",
+      "lang": "fr"
+    }
+  ]
+}

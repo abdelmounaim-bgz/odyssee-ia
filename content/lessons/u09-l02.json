@@ -1,0 +1,270 @@
+{
+  "id": "u09-l02",
+  "unitId": "u09",
+  "kind": "lesson",
+  "title": "ImageNet 2012 : le déclic",
+  "subtitle": "Le jour où le deep learning a tout changé",
+  "durationMin": 12,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Une base d'images géante",
+      "body": "En 2009, la chercheuse **Fei-Fei Li** et son équipe publient **ImageNet** : environ 14 millions d'images annotées à la main, réparties en milliers de catégories. Pour y parvenir, elles font appel à des milliers de contributeurs en ligne.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Sans cette base d'images, pas de révolution !"
+      },
+      "visual": {
+        "kind": "keyfact",
+        "value": "14 M",
+        "label": "Images annotées dans ImageNet"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Le grand concours",
+      "body": "À partir de 2010, un concours annuel met les équipes au défi : reconnaître le contenu d'images réparties en 1 000 catégories. On mesure le taux d'erreur : le modèle a-t-il la bonne réponse parmi ses cinq propositions ?",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Le choc de 2012",
+      "body": "En 2012, l'équipe de Geoffrey Hinton à Toronto présente **AlexNet**, un réseau profond. Son taux d'erreur tombe à environ 15 %, contre environ 26 % pour le deuxième. Un écart énorme qui sidère la communauté.",
+      "visual": {
+        "kind": "bars",
+        "bars": [
+          {
+            "label": "Meilleur 2011",
+            "value": 26
+          },
+          {
+            "label": "AlexNet 2012",
+            "value": 15,
+            "highlight": true
+          },
+          {
+            "label": "Humain (estimation)",
+            "value": 5
+          },
+          {
+            "label": "Meilleur 2015",
+            "value": 3.6
+          }
+        ],
+        "unit": "%",
+        "caption": "Taux d'erreur au concours ImageNet"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Les trois ingrédients",
+      "body": "Pourquoi maintenant ? Trois ingrédients se rencontrent enfin : des **données** massives (ImageNet), de la **puissance de calcul** (des cartes graphiques conçues pour les jeux vidéo) et de meilleurs **algorithmes**.",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "🗂️",
+            "label": "Données"
+          },
+          {
+            "emoji": "🎮",
+            "label": "Calcul (GPU)"
+          },
+          {
+            "emoji": "🧠",
+            "label": "Algorithmes"
+          },
+          {
+            "emoji": "🚀",
+            "label": "Révolution"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Le grand basculement",
+      "body": "En quelques années, tous les grands groupes technologiques investissent massivement dans le deep learning. En 2015, les modèles dépassent même l'estimation de la performance humaine sur ce concours.\n\nMais attention : réussir un concours n'est pas réussir dans le monde réel.",
+      "mascot": {
+        "mood": "thinking"
+      }
+    }
+  ],
+  "practice": {
+    "type": "drag-to-bucket",
+    "title": "Les trois ingrédients",
+    "intro": "La révolution de 2012 repose sur trois ingrédients. Retrouve à quoi correspond chaque élément.",
+    "instructions": "Range chaque élément dans le bon ingrédient.",
+    "layout": "columns",
+    "buckets": [
+      {
+        "id": "data",
+        "label": "Données",
+        "emoji": "🗂️"
+      },
+      {
+        "id": "calcul",
+        "label": "Puissance de calcul",
+        "emoji": "🎮"
+      },
+      {
+        "id": "algo",
+        "label": "Algorithmes",
+        "emoji": "🧠"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "text": "14 millions d'images annotées",
+        "bucket": "data",
+        "feedback": "La matière première de l'apprentissage."
+      },
+      {
+        "id": "i2",
+        "text": "Des milliers de contributeurs qui étiquettent des images en ligne",
+        "bucket": "data",
+        "feedback": "L'étiquetage à grande échelle a rendu ImageNet possible."
+      },
+      {
+        "id": "i3",
+        "text": "Des cartes graphiques conçues pour les jeux vidéo",
+        "bucket": "calcul",
+        "feedback": "Les GPU font des milliers de calculs en parallèle : parfait pour les réseaux de neurones."
+      },
+      {
+        "id": "i4",
+        "text": "Des processeurs capables de milliards d'opérations en parallèle",
+        "bucket": "calcul",
+        "feedback": "La puissance de calcul permet d'entraîner des réseaux énormes."
+      },
+      {
+        "id": "i5",
+        "text": "Le cloud qui permet de louer des serveurs puissants",
+        "bucket": "calcul",
+        "feedback": "Plus besoin de posséder les machines pour en profiter."
+      },
+      {
+        "id": "i6",
+        "text": "La rétropropagation, popularisée en 1986",
+        "bucket": "algo",
+        "feedback": "La méthode pour entraîner les réseaux profonds."
+      },
+      {
+        "id": "i7",
+        "text": "Les réseaux convolutifs de Yann LeCun",
+        "bucket": "algo",
+        "feedback": "L'architecture idéale pour les images."
+      },
+      {
+        "id": "i8",
+        "text": "Le « dropout », une astuce qui limite le surapprentissage",
+        "bucket": "algo",
+        "feedback": "Une technique utilisée par AlexNet : désactiver des neurones au hasard pendant l'entraînement."
+      }
+    ],
+    "successMessage": "Parfait ! Tu connais la recette de la révolution du deep learning.",
+    "pmTakeaway": "Les trois ingrédients valent aussi pour ton projet : as-tu les données, la puissance de calcul (ou le budget cloud) et les compétences ? Si l'un manque, le projet boitera, quel que soit l'enthousiasme."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Les cartes graphiques deviennent le moteur de l'IA",
+      "sector": "Industrie",
+      "emoji": "🎮",
+      "story": "Conçues pour afficher des jeux vidéo, les cartes graphiques s'avèrent idéales pour entraîner des réseaux de neurones. Leur principal fabricant, NVIDIA, devient en une décennie l'une des entreprises les plus valorisées au monde, porté par la demande liée à l'IA.",
+      "pmAngle": "Le coût du calcul est une ligne majeure du budget des projets IA modernes. Fais-le estimer tôt, et suis-le comme n'importe quelle autre dépense."
+    },
+    {
+      "id": "e2",
+      "title": "Champion du concours, perdu à l'usine",
+      "sector": "Industrie",
+      "emoji": "🏭",
+      "story": "Un modèle de vision excellent sur des photos du web est déployé pour inspecter des pièces en usine. Résultat décevant : éclairage différent, angle de caméra inhabituel, pièces jamais vues. Il faut collecter et étiqueter des images de la vraie chaîne de production pour l'adapter.",
+      "pmAngle": "Les performances annoncées sur un jeu de test public ne garantissent rien sur tes données. Prévois toujours un test sur tes conditions réelles avant de t'engager."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Qui a lancé la base d'images ImageNet ?",
+        "options": [
+          "Fei-Fei Li",
+          "Alan Turing",
+          "Yann LeCun",
+          "Doug Cutting"
+        ],
+        "answer": 0,
+        "explanation": "Fei-Fei Li et son équipe, en 2009."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Que s'est-il passé au concours ImageNet en 2012 ?",
+        "options": [
+          "Aucun modèle n'a fonctionné",
+          "Un réseau profond, AlexNet, a écrasé la concurrence",
+          "Le concours a été annulé",
+          "Un humain a gagné"
+        ],
+        "answer": 1,
+        "explanation": "Environ 15 % d'erreur contre environ 26 % pour le deuxième."
+      },
+      {
+        "type": "match",
+        "id": "q3",
+        "prompt": "Associe chaque ingrédient à son exemple.",
+        "pairs": [
+          {
+            "left": "Données",
+            "right": "ImageNet"
+          },
+          {
+            "left": "Puissance de calcul",
+            "right": "Les cartes graphiques (GPU)"
+          },
+          {
+            "left": "Algorithmes",
+            "right": "Les réseaux convolutifs"
+          }
+        ],
+        "explanation": "Les trois ingrédients de la révolution de 2012."
+      },
+      {
+        "type": "truefalse",
+        "id": "q4",
+        "prompt": "Un modèle champion sur un concours public fonctionnera forcément aussi bien sur tes propres données.",
+        "answer": false,
+        "explanation": "Faux. Les conditions réelles diffèrent souvent : il faut tester sur tes données."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Pourquoi les cartes graphiques sont-elles si utiles pour le deep learning ?",
+        "options": [
+          "Elles affichent de belles images",
+          "Elles font énormément de calculs en parallèle",
+          "Elles consomment peu d'énergie",
+          "Elles stockent les données"
+        ],
+        "answer": 1,
+        "explanation": "Les réseaux de neurones demandent des milliards de calculs simples et parallélisables."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "ImageNet — Wikipédia",
+      "description": "L'histoire de la base d'images et de son concours.",
+      "url": "https://fr.wikipedia.org/wiki/ImageNet",
+      "lang": "fr"
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "id": "u11-l01",
+  "unitId": "u11",
+  "kind": "lesson",
+  "title": "Transformer les mots en nombres",
+  "subtitle": "Comment une machine représente le sens des mots",
+  "durationMin": 12,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Les machines ne lisent pas",
+      "body": "Un ordinateur ne manipule que des **nombres**. Pour qu'il traite du texte, il faut donc transformer les mots en nombres… sans perdre leur **sens**. C'est tout le défi du traitement du langage.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Bienvenue dans les coulisses de ChatGPT !"
+      },
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "📝",
+            "label": "Texte"
+          },
+          {
+            "emoji": "🔢",
+            "label": "Nombres"
+          },
+          {
+            "emoji": "🤖",
+            "label": "Modèle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Découper en tokens",
+      "body": "D'abord, on découpe le texte en petits morceaux appelés **tokens** : des mots entiers, ou des morceaux de mots. « Anticonstitutionnellement » peut par exemple être découpé en plusieurs tokens.\n\nC'est d'ailleurs en tokens que l'on mesure (et facture) l'usage des modèles de langage.",
+      "visual": {
+        "kind": "table",
+        "columns": [
+          "Texte",
+          "Tokens"
+        ],
+        "rows": [
+          [
+            "Bonjour",
+            "Bonjour"
+          ],
+          [
+            "inoubliable",
+            "in · oubli · able"
+          ]
+        ],
+        "caption": "Un découpage en tokens (illustration)"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Les embeddings : une carte du sens",
+      "body": "Ensuite, chaque token devient une liste de nombres : ses **coordonnées** dans un espace du sens. Les mots de sens proche se retrouvent **voisins** : « chat » près de « chien », loin de « facture ».\n\nOn appelle ces coordonnées des **embeddings**.",
+      "mascot": {
+        "mood": "explaining"
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🐱",
+          "🐶",
+          "···",
+          "🧾"
+        ],
+        "caption": "Proches par le sens, proches sur la carte"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "word2vec (2013)",
+      "body": "En 2013, une équipe de Google menée par **Tomas Mikolov** présente **word2vec**, qui apprend ces coordonnées en lisant d'immenses quantités de texte. Résultat célèbre : « roi » − « homme » + « femme » donne un point très proche de « reine ».",
+      "visual": {
+        "kind": "keyfact",
+        "value": "roi − homme + femme ≈ reine",
+        "label": "La célèbre arithmétique des mots"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "On reconnaît un mot à ses fréquentations",
+      "body": "L'idée vient d'un linguiste des années 1950, John Firth : le sens d'un mot se devine aux mots qui l'entourent. Un modèle qui lit des milliards de phrases apprend ainsi que « café » côtoie « tasse », « matin » et « serré ».",
+      "mascot": {
+        "mood": "thinking"
+      }
+    }
+  ],
+  "practice": {
+    "type": "drag-to-bucket",
+    "title": "La carte du sens",
+    "intro": "Dans l'espace des embeddings, les mots se regroupent en quartiers selon leur sens. Recrée cette carte !",
+    "instructions": "Place chaque mot dans le quartier où un modèle le rangerait.",
+    "layout": "columns",
+    "buckets": [
+      {
+        "id": "fruits",
+        "label": "Fruits",
+        "emoji": "🍎"
+      },
+      {
+        "id": "emotions",
+        "label": "Émotions",
+        "emoji": "😊"
+      },
+      {
+        "id": "transports",
+        "label": "Transports",
+        "emoji": "🚲"
+      },
+      {
+        "id": "metiers",
+        "label": "Métiers",
+        "emoji": "👷"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "text": "pomme",
+        "bucket": "fruits",
+        "feedback": "Un fruit… mais remarque que « pomme » côtoie aussi « ordinateur » dans certains textes. Le contexte compte !"
+      },
+      {
+        "id": "i2",
+        "text": "mangue",
+        "bucket": "fruits",
+        "feedback": "Proche de « pomme », « ananas », « jus »."
+      },
+      {
+        "id": "i3",
+        "text": "orange",
+        "bucket": "fruits",
+        "feedback": "Fruit ici, mais aussi couleur ou opérateur télécom selon le contexte. C'est exactement le problème que résoudra l'attention, dans la prochaine leçon."
+      },
+      {
+        "id": "i4",
+        "text": "joie",
+        "bucket": "emotions",
+        "feedback": "Voisine de « bonheur », « sourire »."
+      },
+      {
+        "id": "i5",
+        "text": "colère",
+        "bucket": "emotions",
+        "feedback": "Proche de « rage », « énervé »."
+      },
+      {
+        "id": "i6",
+        "text": "tristesse",
+        "bucket": "emotions",
+        "feedback": "Dans le quartier des émotions, à l'opposé de « joie »."
+      },
+      {
+        "id": "i7",
+        "text": "tramway",
+        "bucket": "transports",
+        "feedback": "Voisin de « bus », « métro », « ligne »."
+      },
+      {
+        "id": "i8",
+        "text": "vélo",
+        "bucket": "transports",
+        "feedback": "Proche de « trottinette », « piste cyclable »."
+      },
+      {
+        "id": "i9",
+        "text": "infirmière",
+        "bucket": "metiers",
+        "feedback": "Un métier… et attention : les embeddings peuvent associer certains métiers à un genre, reflet des biais des textes."
+      },
+      {
+        "id": "i10",
+        "text": "plombier",
+        "bucket": "metiers",
+        "feedback": "Voisin de « électricien », « artisan »."
+      }
+    ],
+    "successMessage": "Bravo ! Tu as dessiné une carte du sens, comme le font les embeddings.",
+    "pmTakeaway": "Les embeddings permettent de chercher par le sens et non plus par mots-clés : une recherche « congé maternité » trouve aussi les documents qui parlent de « congé de naissance ». C'est la base des moteurs de recherche internes intelligents et des assistants sur documents."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "La recherche intelligente dans l'intranet",
+      "sector": "Organisation",
+      "emoji": "🔎",
+      "story": "Les salariés d'une entreprise ne trouvaient jamais rien dans l'intranet : il fallait taper exactement le bon mot. Avec une recherche par embeddings, une question comme « comment me faire rembourser un taxi ? » trouve la procédure intitulée « Notes de frais : transports ».",
+      "pmAngle": "La recherche par le sens est souvent un premier projet IA rapide, visible et apprécié. Il demande surtout des documents à jour et bien organisés."
+    },
+    {
+      "id": "e2",
+      "title": "Les biais cachés dans les mots",
+      "sector": "Recherche",
+      "emoji": "⚖️",
+      "story": "En 2016, des chercheurs montrent que les embeddings appris sur des articles de presse reproduisent des stéréotypes : l'analogie « homme est à programmeur ce que femme est à… » donnait « femme au foyer ». Les modèles apprennent les biais présents dans les textes humains.",
+      "pmAngle": "Un modèle de langage hérite des biais de ses données. Teste ton système sur des cas sensibles (genre, origine, âge) avant tout déploiement. On y revient dans l'unité « IA responsable »."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Qu'est-ce qu'un token ?",
+        "options": [
+          "Une pièce de monnaie",
+          "Un morceau de texte (mot ou partie de mot) traité par le modèle",
+          "Un mot de passe",
+          "Un type d'ordinateur"
+        ],
+        "answer": 1,
+        "explanation": "C'est l'unité de base du texte pour les modèles de langage."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Que représente un embedding ?",
+        "options": [
+          "La traduction d'un mot",
+          "Les coordonnées d'un mot dans un espace où les sens proches sont voisins",
+          "La définition du dictionnaire",
+          "Le nombre de lettres"
+        ],
+        "answer": 1,
+        "explanation": "Une carte du sens, en quelque sorte."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Dans un espace d'embeddings, « chat » est plus proche de « chien » que de « facture ».",
+        "answer": true,
+        "explanation": "Vrai. Les mots qui apparaissent dans des contextes similaires sont voisins."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Quel résultat célèbre de word2vec illustre l'arithmétique des mots ?",
+        "options": [
+          "Paris + France = Europe",
+          "Roi − homme + femme ≈ reine",
+          "Chat + chien = animal",
+          "Un + un = deux"
+        ],
+        "answer": 1,
+        "explanation": "Les relations de sens deviennent des directions dans l'espace."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Quel est l'intérêt principal de la recherche par embeddings ?",
+        "options": [
+          "Elle est plus jolie",
+          "Elle trouve des documents par le sens, même sans les mots exacts",
+          "Elle ne demande aucun document",
+          "Elle remplace les bases de données"
+        ],
+        "answer": 1,
+        "explanation": "C'est la base des moteurs de recherche internes intelligents."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Word2vec — Wikipédia",
+      "description": "Le fonctionnement de word2vec et des plongements de mots.",
+      "url": "https://fr.wikipedia.org/wiki/Word2vec",
+      "lang": "fr"
+    }
+  ]
+}

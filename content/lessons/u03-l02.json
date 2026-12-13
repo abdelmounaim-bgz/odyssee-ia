@@ -1,0 +1,264 @@
+{
+  "id": "u03-l02",
+  "unitId": "u03",
+  "kind": "lesson",
+  "title": "Comment un neurone apprend",
+  "subtitle": "Se tromper, corriger, recommencer",
+  "durationMin": 12,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Apprendre de ses erreurs",
+      "body": "Le perceptron apprend comme toi : il **essaie**, il **compare** avec la bonne réponse, et il **corrige**. Puis il recommence, exemple après exemple.",
+      "mascot": {
+        "mood": "happy"
+      },
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "🎯",
+            "label": "Prédire"
+          },
+          {
+            "emoji": "⚖️",
+            "label": "Comparer à la bonne réponse"
+          },
+          {
+            "emoji": "🔧",
+            "label": "Ajuster les poids"
+          }
+        ],
+        "cycle": true
+      }
+    },
+    {
+      "id": "t2",
+      "title": "La règle du perceptron",
+      "body": "Si la réponse est **juste**, on ne change rien.\n\nSi elle est **fausse**, on pousse légèrement chaque poids dans la direction qui aurait donné la bonne réponse. Petit à petit, les poids trouvent leur bon réglage.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Comme un lancer franc",
+      "body": "Au basket, ton premier tir est trop court ? Tu forces un peu plus. Le suivant est trop long ? Tu forces un peu moins.\n\nTu ne connais pas la formule parfaite, mais tes corrections successives te rapprochent du panier. C'est exactement l'idée.",
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🏀",
+          "↩️",
+          "🎯"
+        ]
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Des exemples étiquetés",
+      "body": "Pour apprendre, il faut des exemples **avec la bonne réponse** : des photos marquées « chat » ou « chien », des mails marqués « spam » ou « pas spam ». On appelle ça des **données étiquetées**.\n\nPas d'étiquettes, pas de correction possible.",
+      "visual": {
+        "kind": "table",
+        "columns": [
+          "Exemple",
+          "Étiquette"
+        ],
+        "rows": [
+          [
+            "Photo n° 1",
+            "Chat"
+          ],
+          [
+            "Photo n° 2",
+            "Chien"
+          ],
+          [
+            "Photo n° 3",
+            "Chat"
+          ]
+        ],
+        "caption": "Un jeu de données étiqueté"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Un principe universel",
+      "body": "Tous les réseaux de neurones modernes apprennent encore selon ce principe : **ajuster des poids pour réduire l'erreur**. Les maths sont plus sophistiquées et les poids se comptent en milliards, mais l'idée de 1958 est toujours là.",
+      "mascot": {
+        "mood": "thinking",
+        "line": "Moi aussi, j'ai appris en me trompant des milliards de fois."
+      }
+    }
+  ],
+  "practice": {
+    "type": "slider-explorer",
+    "title": "Regarde le neurone apprendre",
+    "intro": "Un neurone apprend à trier des fruits sur un tapis roulant : pomme ou orange ? Il utilise deux indices, le poids et la couleur.",
+    "instructions": "Avance le curseur pour lui montrer de plus en plus d'exemples étiquetés, et observe ses erreurs.",
+    "sliderLabel": "Nombre d'exemples vus",
+    "states": [
+      {
+        "value": "0",
+        "title": "Avant l'apprentissage",
+        "description": "Les poids sont réglés au hasard. Le neurone répond comme s'il tirait à pile ou face.",
+        "mood": "bad",
+        "metrics": [
+          {
+            "label": "Taux d'erreur",
+            "value": 50,
+            "max": 100,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "value": "5",
+        "title": "Les premiers essais",
+        "description": "Il commence à remarquer que la couleur compte. Encore beaucoup d'erreurs.",
+        "mood": "bad",
+        "metrics": [
+          {
+            "label": "Taux d'erreur",
+            "value": 35,
+            "max": 100,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "value": "20",
+        "title": "Ça se précise",
+        "description": "Il a compris l'essentiel : orange et un peu plus lourd, c'est souvent une orange.",
+        "mood": "warning",
+        "metrics": [
+          {
+            "label": "Taux d'erreur",
+            "value": 15,
+            "max": 100,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "value": "50",
+        "title": "Presque au point",
+        "description": "Il ne se trompe plus que sur des cas ambigus, comme une pomme jaune très lourde.",
+        "mood": "good",
+        "metrics": [
+          {
+            "label": "Taux d'erreur",
+            "value": 4,
+            "max": 100,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "value": "100",
+        "title": "Le plateau",
+        "description": "Deux fois plus d'exemples, mais presque aucun progrès : avec seulement deux indices, il a atteint sa limite.",
+        "mood": "good",
+        "metrics": [
+          {
+            "label": "Taux d'erreur",
+            "value": 3,
+            "max": 100,
+            "unit": "%"
+          }
+        ]
+      }
+    ],
+    "question": {
+      "prompt": "À partir de quel moment ajouter des exemples n'apporte presque plus rien ?",
+      "correctState": 3,
+      "feedback": "Bien vu : après 50 exemples, les progrès deviennent minimes. Pour faire mieux, il faudrait de nouveaux indices (la forme, la texture…), pas seulement plus d'exemples."
+    },
+    "successMessage": "Tu as vu un neurone apprendre, puis atteindre un plateau. C'est le quotidien de tout projet de machine learning.",
+    "pmTakeaway": "Plus de données aide… jusqu'à un certain point. Quand les progrès stagnent, la question n'est plus « combien d'exemples ? » mais « avons-nous les bonnes informations ? ». C'est une décision d'investissement à prendre avec l'équipe."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "L'étiquetage, un métier à part entière",
+      "sector": "Industrie de la donnée",
+      "emoji": "🏷️",
+      "story": "Pour entraîner leurs modèles, les entreprises font étiqueter des millions d'images, de textes ou de sons : « piéton », « panneau stop », « réclamation »… Ce travail, souvent sous-traité, représente une part importante du coût et de la durée des projets.",
+      "pmAngle": "Dans ton planning, l'étiquetage des données est un lot de travail à part entière : budget, délais, consignes claires, contrôle qualité. Il est souvent sous-estimé."
+    },
+    {
+      "id": "e2",
+      "title": "Le tri des demandes clients",
+      "sector": "Services",
+      "emoji": "📨",
+      "story": "Une entreprise veut classer automatiquement ses demandes clients. Les conseillers étiquettent 2 000 demandes historiques par catégorie. Le modèle atteint vite 85 % de bonnes réponses, puis stagne. L'équipe découvre que deux catégories se recoupent : elle les fusionne, et le modèle dépasse 92 %.",
+      "pmAngle": "Parfois, le blocage ne vient pas du modèle mais de la définition du problème. Revoir les catégories métier peut rapporter plus que des mois d'optimisation technique."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "order",
+        "id": "q1",
+        "prompt": "Remets dans l'ordre le cycle d'apprentissage d'un neurone.",
+        "items": [
+          "Faire une prédiction",
+          "Comparer avec la bonne réponse",
+          "Ajuster les poids",
+          "Recommencer avec l'exemple suivant"
+        ],
+        "explanation": "Ce cycle se répète des milliers, voire des milliards de fois."
+      },
+      {
+        "type": "truefalse",
+        "id": "q2",
+        "prompt": "Quand le perceptron donne une bonne réponse, il modifie quand même ses poids.",
+        "answer": false,
+        "explanation": "Faux. Il ne corrige que lorsqu'il se trompe."
+      },
+      {
+        "type": "mcq",
+        "id": "q3",
+        "prompt": "Que sont des données étiquetées ?",
+        "options": [
+          "Des données rangées par date",
+          "Des exemples accompagnés de la bonne réponse",
+          "Des données confidentielles",
+          "Des données en plusieurs langues"
+        ],
+        "answer": 1,
+        "explanation": "L'étiquette est la bonne réponse qui permet au modèle de se corriger."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Les performances de ton modèle stagnent malgré plus de données. Que faire en priorité ?",
+        "options": [
+          "Ajouter encore plus de données identiques",
+          "Chercher de nouvelles informations utiles ou revoir la définition du problème",
+          "Arrêter le projet",
+          "Changer de logo"
+        ],
+        "answer": 1,
+        "explanation": "Un plateau signale souvent qu'il manque des informations pertinentes, ou que les catégories sont mal définies."
+      },
+      {
+        "type": "truefalse",
+        "id": "q5",
+        "prompt": "Les réseaux de neurones modernes apprennent toujours en ajustant des poids pour réduire leurs erreurs.",
+        "answer": true,
+        "explanation": "Vrai. Les techniques ont évolué, mais le principe de 1958 demeure."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "outil",
+      "title": "Teachable Machine",
+      "description": "Entraîne toi-même un modèle avec ta webcam en quelques minutes, sans code : tu verras l'apprentissage par l'exemple en direct.",
+      "url": "https://teachablemachine.withgoogle.com/",
+      "lang": "fr"
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "id": "u12-l02",
+  "unitId": "u12",
+  "kind": "lesson",
+  "title": "Comment un LLM génère du texte",
+  "subtitle": "Un mot à la fois, avec un peu de hasard",
+  "durationMin": 13,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Un mot à la fois",
+      "body": "Un grand modèle de langage (LLM) écrit **un token à la fois**. Il lit tout ce qui précède, calcule quel token devrait venir ensuite, l'ajoute… et recommence, jusqu'à la fin de sa réponse.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Oui, même moi j'écris un petit morceau à la fois !"
+      },
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "📖",
+            "label": "Lire le texte"
+          },
+          {
+            "emoji": "🎲",
+            "label": "Choisir le token suivant"
+          },
+          {
+            "emoji": "➕",
+            "label": "L'ajouter"
+          }
+        ],
+        "cycle": true
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Des probabilités",
+      "body": "Pour « Le ciel est… », le modèle n'a pas une seule réponse, mais une **liste de probabilités** : « bleu » très probable, « gris » assez probable, « étoilé » possible… Il en choisit un selon ces probabilités.",
+      "visual": {
+        "kind": "bars",
+        "bars": [
+          {
+            "label": "bleu",
+            "value": 55,
+            "highlight": true
+          },
+          {
+            "label": "gris",
+            "value": 20
+          },
+          {
+            "label": "nuageux",
+            "value": 12
+          },
+          {
+            "label": "étoilé",
+            "value": 8
+          },
+          {
+            "label": "magnifique",
+            "value": 5
+          }
+        ],
+        "unit": "%",
+        "caption": "« Le ciel est… » : probabilités du mot suivant (illustration)"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "La température",
+      "body": "Un réglage, la **température**, contrôle la part de hasard. Basse : le modèle choisit presque toujours le mot le plus probable, il est prévisible. Haute : il prend plus de risques, il est plus créatif… et parfois incohérent.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Trois étapes de fabrication",
+      "body": "Un assistant comme ChatGPT ou Claude est fabriqué en trois temps : un **pré-entraînement** sur d'immenses volumes de texte, un **affinage** sur des exemples d'instructions et de bonnes réponses, puis un ajustement par **retours humains**.",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "🌍",
+            "label": "Pré-entraînement"
+          },
+          {
+            "emoji": "📋",
+            "label": "Affinage sur des instructions"
+          },
+          {
+            "emoji": "👍",
+            "label": "Retours humains"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Ce qu'il n'est pas",
+      "body": "Un LLM n'est **pas une base de données** : il ne « consulte » pas des faits, il génère du texte plausible à partir de ce qu'il a appris. Ses connaissances s'arrêtent à une date, sauf s'il est connecté à des outils comme la recherche web.",
+      "mascot": {
+        "mood": "thinking",
+        "line": "C'est la clé pour comprendre la leçon sur les hallucinations."
+      }
+    }
+  ],
+  "practice": {
+    "type": "slider-explorer",
+    "title": "Joue avec la température",
+    "intro": "On demande au modèle : « Écris un slogan pour un café de quartier. » Voyons ce que donne la température.",
+    "instructions": "Fais varier la température et observe le slogan généré.",
+    "sliderLabel": "Température",
+    "states": [
+      {
+        "value": "0",
+        "title": "« Votre café, chaque matin. »",
+        "description": "Toujours le choix le plus probable. Même question, même réponse à chaque fois. Fiable, mais sans surprise.",
+        "mood": "warning",
+        "metrics": [
+          {
+            "label": "Créativité",
+            "value": 10,
+            "max": 100
+          },
+          {
+            "label": "Cohérence",
+            "value": 100,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "value": "0,5",
+        "title": "« Le café qui réveille le quartier. »",
+        "description": "Un peu de variété, toujours très maîtrisé.",
+        "mood": "good",
+        "metrics": [
+          {
+            "label": "Créativité",
+            "value": 35,
+            "max": 100
+          },
+          {
+            "label": "Cohérence",
+            "value": 95,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "value": "1",
+        "title": "« Ici, chaque tasse raconte une histoire. »",
+        "description": "Plus original, et la réponse change à chaque essai. Un bon réglage pour le brainstorming.",
+        "mood": "good",
+        "metrics": [
+          {
+            "label": "Créativité",
+            "value": 65,
+            "max": 100
+          },
+          {
+            "label": "Cohérence",
+            "value": 85,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "value": "1,5",
+        "title": "« Grains d'aube, rires de comptoir, la ville s'étire. »",
+        "description": "Poétique et inattendu… mais moins clair pour un slogan commercial.",
+        "mood": "warning",
+        "metrics": [
+          {
+            "label": "Créativité",
+            "value": 85,
+            "max": 100
+          },
+          {
+            "label": "Cohérence",
+            "value": 55,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "value": "2",
+        "title": "« Tasse lune violon matin croissant quantique ! »",
+        "description": "Trop de hasard : le texte perd tout son sens.",
+        "mood": "bad",
+        "metrics": [
+          {
+            "label": "Créativité",
+            "value": 100,
+            "max": 100
+          },
+          {
+            "label": "Cohérence",
+            "value": 10,
+            "max": 100
+          }
+        ]
+      }
+    ],
+    "question": {
+      "prompt": "Quelle température choisir pour un assistant qui reformule des clauses de contrat ?",
+      "correctState": 0,
+      "feedback": "Exact : pour des textes où la précision et la constance comptent, une température basse est préférable. On garde les températures plus élevées pour la créativité."
+    },
+    "successMessage": "Tu maîtrises maintenant l'un des réglages clés des modèles de langage.",
+    "pmTakeaway": "Le même modèle peut être prévisible ou créatif selon ses réglages. Pour un usage métier (réponses clients, documents officiels), demande des réglages stables et des modèles de réponse ; garde la créativité pour l'idéation."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Pourquoi deux réponses différentes ?",
+      "sector": "Usage",
+      "emoji": "🔀",
+      "story": "Deux collègues posent exactement la même question au même assistant IA et obtiennent deux réponses différentes. L'un pense que l'outil est « buggé ». En réalité, c'est la part de hasard dans le choix des mots qui produit cette variété.",
+      "pmAngle": "Pour un processus qui exige la même réponse à chaque fois, prévois des consignes très précises, des modèles de réponse et des réglages adaptés. Et explique ce comportement aux utilisateurs."
+    },
+    {
+      "id": "e2",
+      "title": "Le coût au token",
+      "sector": "Budget",
+      "emoji": "💶",
+      "story": "Les services de modèles de langage facturent souvent au nombre de tokens, en entrée et en sortie. Un assistant qui lit des documents de 50 pages pour chaque question peut coûter bien plus cher que prévu une fois utilisé par des milliers de personnes.",
+      "pmAngle": "Estime le volume d'usage (nombre d'utilisateurs, de questions, taille des documents) avant de lancer un projet. Le coût d'usage d'un projet IA générative peut dépasser son coût de construction."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Comment un LLM produit-il une réponse ?",
+        "options": [
+          "Il recopie une réponse stockée",
+          "Il génère un token après l'autre, en choisissant le suivant selon des probabilités",
+          "Il cherche dans une encyclopédie",
+          "Il demande à un humain"
+        ],
+        "answer": 1,
+        "explanation": "Un token à la fois, en tenant compte de tout ce qui précède."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Que contrôle la température ?",
+        "options": [
+          "La vitesse du modèle",
+          "La part de hasard dans le choix des mots",
+          "La langue utilisée",
+          "La taille du modèle"
+        ],
+        "answer": 1,
+        "explanation": "Basse : prévisible. Haute : créatif, voire incohérent."
+      },
+      {
+        "type": "order",
+        "id": "q3",
+        "prompt": "Remets dans l'ordre les étapes de fabrication d'un assistant conversationnel.",
+        "items": [
+          "Pré-entraînement sur d'immenses volumes de texte",
+          "Affinage sur des exemples d'instructions",
+          "Ajustement par retours humains"
+        ],
+        "explanation": "Du modèle brut à l'assistant utile."
+      },
+      {
+        "type": "truefalse",
+        "id": "q4",
+        "prompt": "Un LLM consulte une base de données de faits vérifiés pour chaque réponse.",
+        "answer": false,
+        "explanation": "Faux. Il génère du texte plausible à partir de ce qu'il a appris, sauf s'il est connecté à des sources externes."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Pour un brainstorming de noms de produits, quelle température privilégier ?",
+        "options": [
+          "Très basse",
+          "Moyenne à élevée",
+          "Peu importe",
+          "Le modèle ne peut pas faire ça"
+        ],
+        "answer": 1,
+        "explanation": "On veut de la variété et de l'originalité, sans tomber dans l'incohérence."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "vidéo",
+      "title": "Neural Networks — 3Blue1Brown",
+      "description": "Les derniers chapitres de la série expliquent visuellement les Transformers et les grands modèles de langage. En anglais.",
+      "url": "https://www.3blue1brown.com/topics/neural-networks",
+      "lang": "en"
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "id": "u13-l03",
+  "unitId": "u13",
+  "kind": "lesson",
+  "title": "L'IA dans tes projets demain",
+  "subtitle": "Ton nouveau coéquipier, et ce qui reste ton métier",
+  "durationMin": 13,
+  "xp": 30,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Ton nouveau coéquipier",
+      "body": "Comptes rendus, plans de projet, registres de risques, reporting, recherches, rédaction : l'IA peut t'assister sur une grande partie de tes tâches de chef de projet. Pas pour te remplacer, mais pour te libérer du temps pour ce qui compte.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Je m'occupe des brouillons, tu t'occupes des décisions !"
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "📝",
+          "📅",
+          "⚠️",
+          "📊"
+        ]
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Ce qu'on peut déléguer",
+      "body": "Les **premiers jets** (mails, plans, notes), les **synthèses** (réunions, documents longs), la **mise en forme**, l'**analyse** de données simples, le **brainstorming** (risques, options, questions à poser).",
+      "visual": {
+        "kind": "comparison",
+        "left": {
+          "title": "L'IA t'aide à…",
+          "points": [
+            "Rédiger un premier jet",
+            "Synthétiser",
+            "Structurer",
+            "Explorer des options"
+          ]
+        },
+        "right": {
+          "title": "Tu restes maître de…",
+          "points": [
+            "Valider",
+            "Décider",
+            "Arbitrer",
+            "Embarquer les gens"
+          ]
+        }
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Ce qui reste humain",
+      "body": "La **relation** avec les parties prenantes, la lecture du **contexte politique**, l'**arbitrage**, le **leadership**, la gestion des **conflits** et surtout la **responsabilité**. L'IA ne porte jamais la responsabilité d'un projet : toi, si.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "L'humain dans la boucle",
+      "body": "Principe d'or : **l'IA propose, l'humain dispose**. Tout contenu généré qui part vers un client, un sponsor ou un comité est relu, vérifié et assumé par toi.",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "🤖",
+            "label": "L'IA propose"
+          },
+          {
+            "emoji": "🧐",
+            "label": "Tu vérifies"
+          },
+          {
+            "emoji": "✍️",
+            "label": "Tu corriges"
+          },
+          {
+            "emoji": "✅",
+            "label": "Tu valides et assumes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Commencer petit",
+      "body": "Choisis deux ou trois tâches récurrentes, mesure le temps gagné, partage les prompts qui marchent avec ton équipe et respecte les règles de l'entreprise sur les outils et les données.",
+      "mascot": {
+        "mood": "thinking",
+        "line": "Les petites victoires répétées valent mieux qu'un grand plan jamais lancé."
+      }
+    }
+  ],
+  "practice": {
+    "type": "scenario",
+    "title": "Une journée de chef de projet augmenté",
+    "context": "Tu pilotes un projet de déploiement d'un nouvel outil dans dix agences. Ton entreprise met à ta disposition un assistant IA validé. Voici ta journée.",
+    "intro": "À chaque moment de la journée, choisis la meilleure façon d'utiliser (ou non) l'IA.",
+    "instructions": "Choisis la meilleure option à chaque étape.",
+    "steps": [
+      {
+        "id": "s1",
+        "situation": "9 h : le comité de pilotage vient de se terminer. Il faut envoyer le compte rendu.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Faire résumer la transcription par l'assistant, puis relire et corriger avant l'envoi",
+            "quality": "best",
+            "consequence": "Gain de temps et qualité maîtrisée : tu corriges une décision mal interprétée avant l'envoi."
+          },
+          {
+            "id": "b",
+            "text": "Rédiger le compte rendu entièrement à la main, comme d'habitude",
+            "quality": "ok",
+            "consequence": "Fiable, mais tu y passes une heure que tu aurais pu consacrer à autre chose."
+          },
+          {
+            "id": "c",
+            "text": "Envoyer directement le résumé de l'IA sans le relire",
+            "quality": "bad",
+            "consequence": "Le résumé attribue une décision à la mauvaise personne. Le sponsor n'est pas content."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "situation": "11 h : tu dois mettre à jour le registre des risques avant la phase de déploiement.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Copier tel quel la liste de risques proposée par l'IA",
+            "quality": "bad",
+            "consequence": "La liste est générique et passe à côté du vrai risque : la grève prévue dans deux agences."
+          },
+          {
+            "id": "b",
+            "text": "Demander à l'IA de proposer des risques à partir du planning, puis les challenger avec l'équipe",
+            "quality": "best",
+            "consequence": "L'IA élargit la réflexion, l'équipe apporte le contexte terrain. Le registre est bien plus complet."
+          },
+          {
+            "id": "c",
+            "text": "Remplir le registre seul, sans aide",
+            "quality": "ok",
+            "consequence": "Correct, mais tu risques d'oublier des angles morts que l'IA aurait pu suggérer."
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "situation": "14 h : tu veux analyser un fichier budgétaire contenant des données nominatives de salariés.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Le coller dans un chatbot public gratuit pour aller plus vite",
+            "quality": "bad",
+            "consequence": "Des données personnelles sortent de l'entreprise, en violation de la politique interne et potentiellement de la loi."
+          },
+          {
+            "id": "b",
+            "text": "Utiliser l'assistant validé par l'entreprise, en respectant la politique de données",
+            "quality": "best",
+            "consequence": "Tu bénéficies de l'IA dans un cadre sécurisé et conforme."
+          },
+          {
+            "id": "c",
+            "text": "Anonymiser d'abord le fichier, puis utiliser l'assistant validé",
+            "quality": "best",
+            "consequence": "Encore plus prudent : minimiser les données personnelles est toujours une bonne pratique."
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "situation": "16 h : deux responsables d'agence sont en conflit sur l'ordre de déploiement.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Laisser l'IA décider qui a raison",
+            "quality": "bad",
+            "consequence": "Un arbitrage délégué à une machine décrédibilise ton rôle et ne règle pas la tension humaine."
+          },
+          {
+            "id": "b",
+            "text": "Gérer toi-même la discussion, en t'aidant éventuellement de l'IA pour préparer tes arguments",
+            "quality": "best",
+            "consequence": "L'IA t'aide à préparer, mais l'arbitrage et la relation restent ton métier."
+          },
+          {
+            "id": "c",
+            "text": "Faire rédiger par l'IA un message d'arbitrage, que tu envoies après relecture",
+            "quality": "ok",
+            "consequence": "Possible, mais un sujet aussi sensible mérite une vraie conversation, pas seulement un message."
+          }
+        ]
+      }
+    ],
+    "successMessage": "Bravo ! Tu as utilisé l'IA là où elle aide, et gardé la main là où ton rôle compte.",
+    "pmTakeaway": "Délègue à l'IA la production et la synthèse, garde pour toi la validation, la décision et la relation. Et respecte toujours les règles de l'entreprise sur les outils et les données."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Mesurer avant de généraliser",
+      "sector": "PMO",
+      "emoji": "⏱️",
+      "story": "Une équipe PMO teste pendant un mois l'usage d'un assistant IA sur trois tâches : comptes rendus, reporting et préparation des comités. Chacun note le temps passé avant et après. Le gain est net sur les comptes rendus, faible sur le reporting tant que les données restent dispersées. L'équipe priorise en conséquence.",
+      "pmAngle": "Mesure le gain réel sur tes propres tâches avant de convaincre les autres. Des chiffres internes valent mieux que toutes les promesses des fournisseurs."
+    },
+    {
+      "id": "e2",
+      "title": "La bibliothèque de prompts de l'équipe",
+      "sector": "Organisation",
+      "emoji": "📚",
+      "story": "Dans une direction de projets, chacun partage ses prompts les plus utiles dans un espace commun : compte rendu de comité, analyse de risques, préparation d'un entretien difficile, synthèse pour la direction. Les nouveaux arrivants montent en compétence beaucoup plus vite.",
+      "pmAngle": "L'adoption de l'IA est un projet de conduite du changement. Partage, formation et exemples concrets font plus que n'importe quelle note de service."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Que signifie « l'IA propose, l'humain dispose » ?",
+        "options": [
+          "L'IA prend les décisions",
+          "L'IA produit des propositions que l'humain vérifie, corrige et valide",
+          "L'humain ne fait plus rien",
+          "L'IA est interdite"
+        ],
+        "answer": 1,
+        "explanation": "La responsabilité reste humaine."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Laquelle de ces tâches reste avant tout humaine ?",
+        "options": [
+          "Rédiger un premier jet de compte rendu",
+          "Synthétiser un long document",
+          "Arbitrer un conflit entre deux responsables",
+          "Mettre en forme un tableau"
+        ],
+        "answer": 2,
+        "explanation": "Relation, contexte et responsabilité : c'est le cœur du métier de chef de projet."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "On peut coller n'importe quel fichier interne dans un chatbot public, du moment qu'on gagne du temps.",
+        "answer": false,
+        "explanation": "Faux. Les données confidentielles et personnelles exigent un outil validé et le respect de la politique de l'entreprise."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Comment bien démarrer l'usage de l'IA dans tes projets ?",
+        "options": [
+          "Tout automatiser dès le premier jour",
+          "Choisir deux ou trois tâches récurrentes, mesurer le gain et partager ce qui marche",
+          "Attendre que tout le monde soit prêt",
+          "Interdire l'IA à l'équipe"
+        ],
+        "answer": 1,
+        "explanation": "Commencer petit, mesurer, partager."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Le résumé de réunion généré par l'IA contient une erreur. Qui est responsable s'il est envoyé tel quel ?",
+        "options": [
+          "L'IA",
+          "Le fournisseur de l'outil",
+          "La personne qui l'a envoyé",
+          "Personne"
+        ],
+        "answer": 2,
+        "explanation": "Celui qui envoie assume le contenu, quel que soit l'outil utilisé."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "cours",
+      "title": "AI for Everyone — Andrew Ng",
+      "description": "Une partie du cours porte sur la façon d'intégrer l'IA dans son organisation et son travail. En anglais, avec sous-titres.",
+      "url": "https://www.coursera.org/learn/ai-for-everyone",
+      "lang": "en"
+    }
+  ]
+}

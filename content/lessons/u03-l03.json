@@ -1,0 +1,271 @@
+{
+  "id": "u03-l03",
+  "unitId": "u03",
+  "kind": "lesson",
+  "title": "Le problème du XOR (1969)",
+  "subtitle": "Le petit casse-tête qui a gelé la recherche pendant 15 ans",
+  "durationMin": 12,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Un livre qui fait mal",
+      "body": "En 1969, **Marvin Minsky** et **Seymour Papert**, deux grands noms du MIT, publient *Perceptrons*. Ils y démontrent mathématiquement les limites d'un perceptron à une seule couche.",
+      "mascot": {
+        "mood": "thinking",
+        "line": "Tu te souviens du défi impossible de l'unité 1 ? On y est !"
+      },
+      "visual": {
+        "kind": "keyfact",
+        "value": "1969",
+        "label": "Parution du livre « Perceptrons »"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Séparer avec une ligne",
+      "body": "Un neurone seul ne sait faire qu'une chose : **tracer une ligne droite** pour séparer les « oui » des « non ».\n\nPour le ET ou le OU, une ligne suffit. Mais pour le **OU exclusif** (XOR), les « oui » sont en diagonale : aucune ligne droite ne peut les isoler.",
+      "visual": {
+        "kind": "table",
+        "columns": [
+          "Entrée 1",
+          "Entrée 2",
+          "XOR"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "0"
+          ]
+        ],
+        "caption": "Le XOR : vrai si une seule entrée est active"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "La solution… qu'on ne sait pas utiliser",
+      "body": "Avec **plusieurs couches** de neurones, le XOR devient facile : une couche découpe le problème, la suivante combine les morceaux.\n\nMais à l'époque, personne ne sait **entraîner** efficacement un réseau à plusieurs couches.",
+      "mascot": {
+        "mood": "explaining"
+      },
+      "visual": {
+        "kind": "diagram",
+        "diagram": "neural-network"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Les neurones au placard",
+      "body": "Le livre renforce le scepticisme envers les réseaux de neurones. Les financements se tournent vers l'IA symbolique. Rosenblatt meurt en 1971, et les chercheurs « connexionnistes » travaillent dans l'ombre pendant près de quinze ans.",
+      "mascot": {
+        "mood": "thinking"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "La revanche de 1986",
+      "body": "En 1986, **David Rumelhart**, **Geoffrey Hinton** et **Ronald Williams** popularisent la **rétropropagation**, une méthode pour entraîner les réseaux à plusieurs couches.\n\nLe XOR est vaincu. Hinton recevra le prix Nobel de physique en 2024, avec John Hopfield, pour ces travaux fondateurs.",
+      "visual": {
+        "kind": "timeline",
+        "events": [
+          {
+            "year": "1958",
+            "label": "Perceptron"
+          },
+          {
+            "year": "1969",
+            "label": "Livre Perceptrons"
+          },
+          {
+            "year": "1986",
+            "label": "Rétropropagation",
+            "highlight": true
+          },
+          {
+            "year": "2024",
+            "label": "Prix Nobel pour Hinton et Hopfield"
+          }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "type": "swipe-sort",
+    "title": "Une ligne suffit-elle ?",
+    "intro": "Certains problèmes se résolvent avec un seul neurone (une seule « ligne »). D'autres demandent plusieurs couches.",
+    "instructions": "Glisse à gauche si un seul neurone suffit, à droite s'il faut plusieurs couches.",
+    "leftLabel": "Un neurone suffit",
+    "rightLabel": "Plusieurs couches",
+    "cards": [
+      {
+        "id": "c1",
+        "emoji": "🛒",
+        "text": "Accorder une remise si le panier dépasse 100 €",
+        "answer": "left",
+        "feedback": "Un seul seuil sur une seule valeur : un neurone suffit."
+      },
+      {
+        "id": "c2",
+        "emoji": "💡",
+        "text": "Lampe d'escalier : allumée si un seul des deux interrupteurs est levé",
+        "answer": "right",
+        "feedback": "C'est le XOR en personne ! Il faut plusieurs couches."
+      },
+      {
+        "id": "c3",
+        "emoji": "🎓",
+        "text": "Admis si la note de maths plus la note de français atteint 24",
+        "answer": "left",
+        "feedback": "Une somme pondérée et un seuil : exactement ce que fait un neurone."
+      },
+      {
+        "id": "c4",
+        "emoji": "🌡️",
+        "text": "Alerte si la température est trop basse OU trop haute",
+        "answer": "right",
+        "feedback": "Il faut deux seuils (un en bas, un en haut) : une seule ligne ne peut pas isoler la zone normale au milieu."
+      },
+      {
+        "id": "c5",
+        "emoji": "🚪",
+        "text": "Le videur : entrer avec une invitation, sauf si on est sur liste noire",
+        "answer": "left",
+        "feedback": "Tu l'as résolu toi-même avec un seul neurone et un poids négatif !"
+      },
+      {
+        "id": "c6",
+        "emoji": "🏁",
+        "text": "Deviner la couleur d'une case d'un damier à partir de sa ligne et de sa colonne",
+        "answer": "right",
+        "feedback": "Le damier est un XOR géant : il faut plusieurs couches."
+      },
+      {
+        "id": "c7",
+        "emoji": "📧",
+        "text": "Marquer un mail comme spam s'il contient beaucoup de mots suspects",
+        "answer": "left",
+        "feedback": "Plus il y a de mots suspects, plus le score monte : un seuil suffit."
+      }
+    ],
+    "successMessage": "Tu sais maintenant pourquoi les réseaux de neurones ont besoin de profondeur.",
+    "pmTakeaway": "Un problème qui semble simple peut cacher une structure complexe, et inversement. C'est pourquoi on teste toujours plusieurs approches, de la plus simple à la plus complexe, avant de choisir."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Quand un livre change une stratégie",
+      "sector": "Recherche",
+      "emoji": "📕",
+      "story": "Le livre de Minsky et Papert parlait des réseaux à une seule couche. Il a pourtant été lu comme une condamnation de tous les réseaux de neurones, ce que les auteurs eux-mêmes ont ensuite nuancé. Résultat : une piste prometteuse a été délaissée pendant des années.",
+      "pmAngle": "Une conclusion technique est valable dans un périmètre précis. Avant d'abandonner une piste, vérifie ce qui a vraiment été démontré, et dans quelles conditions."
+    },
+    {
+      "id": "e2",
+      "title": "Les règles métier en forme de XOR",
+      "sector": "Commerce",
+      "emoji": "🎁",
+      "story": "Une enseigne veut cibler les clients qui achètent soit en ligne, soit en magasin, mais pas les deux, pour les inciter à essayer l'autre canal. Un modèle trop simple n'arrive pas à les isoler. Un modèle avec plusieurs couches, ou une simple règle combinée, y parvient.",
+      "pmAngle": "Quand un modèle échoue sur une règle métier pourtant claire, il manque peut-être une combinaison de variables. Expliquer la logique métier à l'équipe data permet souvent de débloquer la situation."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Que démontrait le livre « Perceptrons » (1969) ?",
+        "options": [
+          "Qu'un perceptron à une seule couche ne peut pas résoudre certains problèmes comme le XOR",
+          "Que les réseaux de neurones sont conscients",
+          "Que les ordinateurs sont trop lents",
+          "Que le perceptron était parfait"
+        ],
+        "answer": 0,
+        "explanation": "Minsky et Papert ont montré les limites mathématiques des perceptrons à une couche."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Que fait géométriquement un neurone seul ?",
+        "options": [
+          "Il trace un cercle",
+          "Il trace une ligne droite pour séparer deux catégories",
+          "Il dessine des formes complexes",
+          "Il ne sépare rien"
+        ],
+        "answer": 1,
+        "explanation": "D'où l'impossibilité du XOR, dont les « oui » sont en diagonale."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "En 1969, on savait déjà entraîner efficacement des réseaux à plusieurs couches.",
+        "answer": false,
+        "explanation": "Faux. La méthode de rétropropagation ne sera popularisée qu'en 1986."
+      },
+      {
+        "type": "match",
+        "id": "q4",
+        "prompt": "Associe chaque date à son événement.",
+        "pairs": [
+          {
+            "left": "1958",
+            "right": "Le perceptron"
+          },
+          {
+            "left": "1969",
+            "right": "Le livre Perceptrons"
+          },
+          {
+            "left": "1986",
+            "right": "La rétropropagation popularisée"
+          },
+          {
+            "left": "2024",
+            "right": "Prix Nobel pour Hinton et Hopfield"
+          }
+        ],
+        "explanation": "Des débuts à la consécration, près de 70 ans d'histoire des réseaux de neurones."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Une étude interne conclut qu'« un modèle d'IA ne marche pas pour ce besoin ». Quelle est la bonne réaction ?",
+        "options": [
+          "Abandonner toute idée d'IA",
+          "Vérifier quel modèle a été testé, sur quelles données et dans quelles conditions",
+          "Ignorer l'étude",
+          "Recommencer exactement la même étude"
+        ],
+        "answer": 1,
+        "explanation": "Comme pour le XOR, l'échec d'une approche précise ne condamne pas toutes les approches."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "outil",
+      "title": "TensorFlow Playground",
+      "description": "Un bac à sable visuel pour voir un réseau de neurones à plusieurs couches résoudre des problèmes comme le XOR. Interface en anglais, mais très visuelle.",
+      "url": "https://playground.tensorflow.org/",
+      "lang": "en"
+    }
+  ]
+}

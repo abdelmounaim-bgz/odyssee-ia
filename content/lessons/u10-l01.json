@@ -1,0 +1,283 @@
+{
+  "id": "u10-l01",
+  "unitId": "u10",
+  "kind": "lesson",
+  "title": "Apprendre par la récompense",
+  "subtitle": "Essayer, se tromper, être récompensé, recommencer",
+  "durationMin": 12,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Comme dresser un chien",
+      "body": "Quand ton chien s'assoit sur commande, il reçoit une friandise. Petit à petit, il apprend quel comportement rapporte.\n\nL'**apprentissage par renforcement** applique ce principe aux machines : pas d'exemples avec la bonne réponse, juste des **récompenses**.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Une friandise pour chaque bonne décision !"
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🐕",
+          "🦴",
+          "🎉"
+        ]
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Quatre éléments",
+      "body": "Un **agent** (le programme) agit dans un **environnement** (un jeu, un entrepôt, un marché). Il choisit une **action**, observe le résultat et reçoit une **récompense**, positive ou négative. Puis il ajuste sa stratégie.",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "👀",
+            "label": "Observer"
+          },
+          {
+            "emoji": "🕹️",
+            "label": "Agir"
+          },
+          {
+            "emoji": "🏆",
+            "label": "Recevoir une récompense"
+          },
+          {
+            "emoji": "🔧",
+            "label": "Ajuster sa stratégie"
+          }
+        ],
+        "cycle": true
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Explorer ou exploiter ?",
+      "body": "Tu retournes dans ton restaurant préféré, ou tu en essaies un nouveau ? L'agent fait face au même dilemme : **exploiter** ce qu'il sait déjà marcher, ou **explorer** pour découvrir mieux.\n\nTrop d'exploration fait perdre du temps, trop peu fait rater de meilleures options.",
+      "mascot": {
+        "mood": "thinking"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Les jeux Atari (2013-2015)",
+      "body": "En 2013, la société britannique **DeepMind** présente un programme qui apprend à jouer à des jeux vidéo Atari en regardant seulement l'écran et le score. En 2015, il dépasse le niveau humain sur une grande partie des 49 jeux testés.",
+      "visual": {
+        "kind": "keyfact",
+        "value": "49",
+        "label": "Jeux Atari appris à partir de l'écran et du score"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Lent et gourmand",
+      "body": "Le revers : il faut souvent des **millions d'essais**. Facile dans un jeu ou une simulation, beaucoup plus compliqué dans le monde réel, où chaque erreur coûte cher.",
+      "mascot": {
+        "mood": "explaining",
+        "line": "Un robot ne peut pas tomber un million de fois dans un vrai escalier !"
+      }
+    }
+  ],
+  "practice": {
+    "type": "slider-explorer",
+    "title": "Regarde l'agent apprendre",
+    "intro": "Un agent apprend à jouer à un jeu de plateforme. Il ne connaît ni les règles ni le but : il voit l'écran et reçoit des points.",
+    "instructions": "Fais avancer l'entraînement et observe son évolution.",
+    "sliderLabel": "Parties jouées",
+    "states": [
+      {
+        "value": "0",
+        "title": "Le chaos",
+        "description": "L'agent appuie sur les boutons au hasard. Il meurt en quelques secondes.",
+        "mood": "bad",
+        "metrics": [
+          {
+            "label": "Score moyen",
+            "value": 2,
+            "max": 100
+          },
+          {
+            "label": "Part de coups au hasard",
+            "value": 100,
+            "max": 100,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "value": "100",
+        "title": "Les premières découvertes",
+        "description": "Il a remarqué que sauter rapporte parfois des points. Il explore encore beaucoup.",
+        "mood": "bad",
+        "metrics": [
+          {
+            "label": "Score moyen",
+            "value": 8,
+            "max": 100
+          },
+          {
+            "label": "Part de coups au hasard",
+            "value": 80,
+            "max": 100,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "value": "1 000",
+        "title": "Une stratégie de base",
+        "description": "Il sait éviter les premiers obstacles et ramasser les pièces faciles. Pas encore un expert, mais il a compris l'essentiel.",
+        "mood": "warning",
+        "metrics": [
+          {
+            "label": "Score moyen",
+            "value": 40,
+            "max": 100
+          },
+          {
+            "label": "Part de coups au hasard",
+            "value": 40,
+            "max": 100,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "value": "10 000",
+        "title": "Un bon joueur",
+        "description": "Il enchaîne les niveaux et exploite surtout ce qu'il a appris, en explorant encore un peu.",
+        "mood": "good",
+        "metrics": [
+          {
+            "label": "Score moyen",
+            "value": 75,
+            "max": 100
+          },
+          {
+            "label": "Part de coups au hasard",
+            "value": 15,
+            "max": 100,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "value": "100 000",
+        "title": "Le niveau expert",
+        "description": "Il dépasse la plupart des humains et a même trouvé des raccourcis auxquels personne n'avait pensé.",
+        "mood": "good",
+        "metrics": [
+          {
+            "label": "Score moyen",
+            "value": 95,
+            "max": 100
+          },
+          {
+            "label": "Part de coups au hasard",
+            "value": 5,
+            "max": 100,
+            "unit": "%"
+          }
+        ]
+      }
+    ],
+    "question": {
+      "prompt": "À quel stade l'agent a-t-il trouvé une stratégie de base, sans être encore expert ?",
+      "correctState": 2,
+      "feedback": "Exact : après 1 000 parties, il a compris l'essentiel. Remarque aussi qu'il explore de moins en moins à mesure qu'il apprend."
+    },
+    "successMessage": "Tu as vu un agent passer du hasard à l'expertise, uniquement grâce aux récompenses.",
+    "pmTakeaway": "L'apprentissage par renforcement convient aux problèmes où l'on peut simuler beaucoup d'essais et définir clairement ce qui est « bien ». Si les essais réels sont coûteux ou risqués, il faut un simulateur fiable, ce qui est un projet en soi."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Le refroidissement des centres de données",
+      "sector": "Énergie",
+      "emoji": "❄️",
+      "story": "En 2016, Google annonce avoir utilisé un système d'IA de DeepMind pour piloter le refroidissement de ses centres de données. L'entreprise rapporte une réduction allant jusqu'à 40 % de l'énergie consacrée au refroidissement, grâce à un agent qui ajuste en continu ventilateurs et systèmes de refroidissement.",
+      "pmAngle": "Les problèmes de pilotage en continu, avec beaucoup de capteurs et un objectif clair (moins d'énergie, même température), sont un bon terrain pour ce type d'approche. Mais une supervision humaine reste indispensable."
+    },
+    {
+      "id": "e2",
+      "title": "Les titres qui s'optimisent tout seuls",
+      "sector": "Médias",
+      "emoji": "📰",
+      "story": "Des sites d'information testent plusieurs titres pour un même article. Un algorithme de la famille du renforcement montre d'abord les titres au hasard, puis privilégie progressivement ceux qui obtiennent le plus de clics, tout en continuant à en tester d'autres.",
+      "pmAngle": "Attention à ce que tu récompenses : optimiser uniquement les clics peut favoriser des titres racoleurs qui nuisent à la crédibilité. On en reparle dans la leçon « Usages et limites »."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Sur quoi repose l'apprentissage par renforcement ?",
+        "options": [
+          "Des exemples avec la bonne réponse",
+          "Des récompenses obtenues après des actions",
+          "Des règles écrites par des experts",
+          "Des groupes de données"
+        ],
+        "answer": 1,
+        "explanation": "L'agent apprend quelles actions rapportent le plus de récompenses."
+      },
+      {
+        "type": "order",
+        "id": "q2",
+        "prompt": "Remets dans l'ordre la boucle de l'apprentissage par renforcement.",
+        "items": [
+          "Observer la situation",
+          "Choisir une action",
+          "Recevoir une récompense",
+          "Ajuster sa stratégie"
+        ],
+        "explanation": "Cette boucle se répète des milliers, voire des millions de fois."
+      },
+      {
+        "type": "mcq",
+        "id": "q3",
+        "prompt": "Qu'est-ce que le dilemme « explorer ou exploiter » ?",
+        "options": [
+          "Choisir entre deux ordinateurs",
+          "Choisir entre utiliser ce qui marche déjà et essayer du nouveau pour peut-être trouver mieux",
+          "Choisir entre deux langages",
+          "Choisir entre jouer et travailler"
+        ],
+        "answer": 1,
+        "explanation": "Comme retourner dans ton restaurant préféré ou en tester un nouveau."
+      },
+      {
+        "type": "truefalse",
+        "id": "q4",
+        "prompt": "L'apprentissage par renforcement demande généralement peu d'essais.",
+        "answer": false,
+        "explanation": "Faux. Il en faut souvent des millions, d'où l'importance des simulations."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Pour quel projet l'apprentissage par renforcement est-il le plus adapté ?",
+        "options": [
+          "Classer des mails à partir d'exemples triés",
+          "Piloter en continu un système qu'on peut simuler, avec un objectif clair",
+          "Regrouper des clients",
+          "Faire un tableau de bord"
+        ],
+        "answer": 1,
+        "explanation": "Un objectif clair et la possibilité de beaucoup d'essais sont les deux conditions clés."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Apprentissage par renforcement — Wikipédia",
+      "description": "Les principes, les algorithmes et les applications.",
+      "url": "https://fr.wikipedia.org/wiki/Apprentissage_par_renforcement",
+      "lang": "fr"
+    }
+  ]
+}

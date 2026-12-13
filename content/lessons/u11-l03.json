@@ -1,0 +1,279 @@
+{
+  "id": "u11-l03",
+  "unitId": "u11",
+  "kind": "lesson",
+  "title": "Du mot au sens",
+  "subtitle": "Pré-entraîner sur tout le texte du monde, puis spécialiser",
+  "durationMin": 12,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Apprendre sans étiquettes",
+      "body": "Étiqueter des millions de textes à la main coûterait une fortune. Astuce géniale : utiliser le texte **lui-même** comme exercice. On cache un mot et le modèle doit le deviner. Aucune étiquette humaine n'est nécessaire : la bonne réponse est dans le texte.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Un texte à trous géant, à l'échelle d'Internet !"
+      },
+      "visual": {
+        "kind": "keyfact",
+        "value": "Le chat dort sur le ___",
+        "label": "Un exercice que le texte fournit tout seul"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Deviner le mot suivant",
+      "body": "« Le chat dort sur le… » : canapé ? toit ? Pour deviner juste des milliards de fois, le modèle doit apprendre la grammaire, le vocabulaire, des faits sur le monde et même des formes de raisonnement.\n\nC'est le **pré-entraînement**.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "BERT et GPT (2018)",
+      "body": "En 2018, deux familles de modèles émergent. **BERT** (Google) devine des mots cachés au milieu des phrases : il excelle à **comprendre** le texte. **GPT** (OpenAI) devine le mot suivant : il excelle à **générer** du texte.",
+      "visual": {
+        "kind": "comparison",
+        "left": {
+          "title": "BERT",
+          "points": [
+            "Devine les mots cachés",
+            "Fort pour comprendre",
+            "Recherche, classement"
+          ]
+        },
+        "right": {
+          "title": "GPT",
+          "points": [
+            "Devine le mot suivant",
+            "Fort pour générer",
+            "Rédaction, dialogue"
+          ]
+        }
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Pré-entraîner, puis spécialiser",
+      "body": "Une fois pré-entraîné sur une montagne de textes, le modèle peut être **affiné** avec quelques milliers d'exemples pour une tâche précise : trier des réclamations, repérer des clauses dans des contrats…\n\nC'est le même principe que le transfert d'apprentissage en vision.",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "🌍",
+            "label": "Pré-entraînement sur d'immenses volumes de texte"
+          },
+          {
+            "emoji": "🎯",
+            "label": "Affinage sur ta tâche"
+          },
+          {
+            "emoji": "✅",
+            "label": "Modèle spécialisé"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Les grandes tâches du langage",
+      "body": "On retrouve quelques grandes familles : **classer** un texte, **extraire** des informations, **traduire**, **résumer**, répondre à des questions et **générer** du contenu. Savoir les nommer aide à cadrer un besoin.",
+      "mascot": {
+        "mood": "thinking"
+      }
+    }
+  ],
+  "practice": {
+    "type": "drag-to-bucket",
+    "title": "Quelle tâche de langage ?",
+    "intro": "Chaque besoin métier correspond à une grande tâche de traitement du langage.",
+    "instructions": "Range chaque besoin dans la bonne tâche.",
+    "layout": "columns",
+    "buckets": [
+      {
+        "id": "classer",
+        "label": "Classer",
+        "emoji": "🏷️"
+      },
+      {
+        "id": "extraire",
+        "label": "Extraire",
+        "emoji": "🔍"
+      },
+      {
+        "id": "traduire",
+        "label": "Traduire",
+        "emoji": "🌍"
+      },
+      {
+        "id": "resumer",
+        "label": "Résumer",
+        "emoji": "📄"
+      },
+      {
+        "id": "generer",
+        "label": "Générer",
+        "emoji": "✍️"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "text": "Dire si un avis client est positif ou négatif",
+        "bucket": "classer",
+        "feedback": "Attribuer une catégorie à un texte : classification."
+      },
+      {
+        "id": "i2",
+        "text": "Envoyer chaque mail entrant vers le bon service",
+        "bucket": "classer",
+        "feedback": "Choisir une catégorie (le service) : classification."
+      },
+      {
+        "id": "i3",
+        "text": "Repérer les montants et les dates dans une facture",
+        "bucket": "extraire",
+        "feedback": "Aller chercher des informations précises : extraction."
+      },
+      {
+        "id": "i4",
+        "text": "Lister les sociétés citées dans un contrat",
+        "bucket": "extraire",
+        "feedback": "Repérer des entités nommées : extraction."
+      },
+      {
+        "id": "i5",
+        "text": "Passer une notice du français à l'arabe",
+        "bucket": "traduire",
+        "feedback": "Traduction."
+      },
+      {
+        "id": "i6",
+        "text": "Adapter une page web en anglais pour un marché étranger",
+        "bucket": "traduire",
+        "feedback": "Traduction, voire adaptation culturelle."
+      },
+      {
+        "id": "i7",
+        "text": "Condenser un rapport de 40 pages en une page",
+        "bucket": "resumer",
+        "feedback": "Résumé."
+      },
+      {
+        "id": "i8",
+        "text": "Faire le compte rendu d'une réunion à partir de sa transcription",
+        "bucket": "resumer",
+        "feedback": "Résumé de l'essentiel : décisions, actions, responsables."
+      },
+      {
+        "id": "i9",
+        "text": "Rédiger un premier jet de mail de relance",
+        "bucket": "generer",
+        "feedback": "Création d'un texte nouveau : génération."
+      },
+      {
+        "id": "i10",
+        "text": "Proposer dix slogans pour un produit",
+        "bucket": "generer",
+        "feedback": "Génération créative."
+      }
+    ],
+    "successMessage": "Parfait ! Tu sais traduire un besoin métier en tâche de langage.",
+    "pmTakeaway": "Nommer précisément la tâche (classer, extraire, résumer…) permet de choisir le bon outil et de définir le bon indicateur de réussite. « Mettre de l'IA dans nos mails » n'est pas un besoin ; « classer les mails entrants par service avec 90 % de justesse » en est un."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "BERT dans la recherche Google",
+      "sector": "Tech",
+      "emoji": "🔍",
+      "story": "En 2019, Google intègre BERT à son moteur de recherche pour mieux comprendre les requêtes, notamment les petits mots qui changent le sens (« pour », « sans », « vers »). L'entreprise annonce que cela concerne environ une recherche sur dix en anglais.",
+      "pmAngle": "Les plus grands gains viennent parfois d'améliorations invisibles pour l'utilisateur, qui trouve simplement de meilleurs résultats. Mesure l'impact par le comportement des utilisateurs, pas par la technologie."
+    },
+    {
+      "id": "e2",
+      "title": "Les verbatims d'enquête enfin exploités",
+      "sector": "Ressources humaines",
+      "emoji": "💬",
+      "story": "Une entreprise reçoit 8 000 commentaires libres dans son enquête annuelle d'engagement. Autrefois, seul un échantillon était lu. Avec un modèle de langage, tous sont classés par thème et par tonalité en quelques heures, et les RH découvrent un problème de charge de travail dans deux services.",
+      "pmAngle": "Garde un humain dans la boucle : faire relire un échantillon des classements par les RH permet de vérifier la qualité et de gagner la confiance des décideurs."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Comment un modèle de langage est-il pré-entraîné sans étiquettes humaines ?",
+        "options": [
+          "Il recopie des dictionnaires",
+          "Il devine des mots cachés ou le mot suivant dans d'immenses quantités de texte",
+          "Il pose des questions à des humains",
+          "Il ne l'est pas"
+        ],
+        "answer": 1,
+        "explanation": "Le texte fournit lui-même la bonne réponse."
+      },
+      {
+        "type": "match",
+        "id": "q2",
+        "prompt": "Associe chaque modèle à sa spécialité.",
+        "pairs": [
+          {
+            "left": "BERT",
+            "right": "Comprendre le texte"
+          },
+          {
+            "left": "GPT",
+            "right": "Générer du texte"
+          }
+        ],
+        "explanation": "Deux familles nées en 2018."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Pour spécialiser un modèle pré-entraîné, il faut toujours des millions d'exemples.",
+        "answer": false,
+        "explanation": "Faux. Quelques milliers, voire quelques centaines, suffisent souvent grâce au pré-entraînement."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Repérer automatiquement les dates d'échéance dans des contrats, c'est…",
+        "options": [
+          "Classer",
+          "Extraire",
+          "Traduire",
+          "Générer"
+        ],
+        "answer": 1,
+        "explanation": "On va chercher une information précise dans le texte."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Lequel de ces besoins est le mieux formulé pour lancer un projet ?",
+        "options": [
+          "« Mettre de l'IA dans nos mails »",
+          "« Classer les mails entrants par service, avec 90 % de justesse »",
+          "« Être plus innovants »",
+          "« Faire comme nos concurrents »"
+        ],
+        "answer": 1,
+        "explanation": "Une tâche précise et un critère de réussite mesurable."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Traitement automatique des langues — Wikipédia",
+      "description": "Un panorama des tâches et techniques du traitement du langage.",
+      "url": "https://fr.wikipedia.org/wiki/Traitement_automatique_des_langues",
+      "lang": "fr"
+    }
+  ]
+}

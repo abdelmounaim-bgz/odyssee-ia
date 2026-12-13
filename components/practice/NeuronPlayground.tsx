@@ -1,5 +1,6 @@
 "use client";
 
+import { InlineMarkdown } from "@/components/ui/Markdown";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import type { NeuronPlayground as NeuronPlaygroundData } from "@/content/schema";
@@ -122,7 +123,7 @@ export function NeuronPlayground({ practice, accent, onSolved, onProgress }: Pra
           Défi {index + 1} / {total}
         </p>
         <h3 className="mt-0.5 text-lg font-extrabold">{challenge.name}</h3>
-        <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{challenge.story}</p>
+        <p className="mt-1 text-[15px] leading-relaxed text-ink-soft"><InlineMarkdown text={challenge.story} /></p>
       </div>
 
       {/* Neuron diagram */}
@@ -205,12 +206,12 @@ export function NeuronPlayground({ practice, accent, onSolved, onProgress }: Pra
           <Feedback key="revealed" correct title="C'était impossible !" action={
             <Button block onClick={nextChallenge}>{isLast ? "Terminer" : "Défi suivant"}</Button>
           }>
-            {challenge.impossibleReveal}
+            <InlineMarkdown text={challenge.impossibleReveal ?? ""} />
           </Feedback>
         )}
         {status === "playing" && lastCheck !== null && (
           <Feedback key={`check-${attempts}`} correct={false} title={`${lastCheck} ligne${lastCheck > 1 ? "s" : ""} sur ${rows} correcte${lastCheck > 1 ? "s" : ""}`}>
-            <span className="font-semibold">Indice :</span> {challenge.hint}
+            <span className="font-semibold">Indice :</span> <InlineMarkdown text={challenge.hint} />
             {challenge.impossible && attempts < 3 && (
               <span className="mt-1 block text-sm text-ink-soft">Essai {attempts} sur 3.</span>
             )}

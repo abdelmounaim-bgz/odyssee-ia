@@ -1,0 +1,296 @@
+{
+  "id": "u07-l04",
+  "unitId": "u07",
+  "kind": "lesson",
+  "title": "Le surapprentissage",
+  "subtitle": "Quand un modèle apprend par cœur au lieu de comprendre",
+  "durationMin": 12,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "L'élève qui apprend par cœur",
+      "body": "Imagine un élève qui mémorise les réponses des annales sans comprendre. Il a 20/20 aux exercices déjà vus… et s'effondre à l'examen, face à des questions nouvelles.\n\nLes modèles peuvent faire exactement la même erreur.",
+      "mascot": {
+        "mood": "thinking",
+        "line": "Apprendre par cœur, ce n'est pas apprendre."
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "📖",
+          "💯",
+          "😱"
+        ],
+        "caption": "Parfait sur les annales, perdu à l'examen"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Le surapprentissage",
+      "body": "Un modèle trop complexe colle parfaitement à ses données d'entraînement, **y compris à leur bruit et à leurs hasards**. Il devient mauvais sur les données nouvelles. C'est le **surapprentissage** (*overfitting*).\n\nÀ l'inverse, un modèle trop simple rate l'essentiel : c'est le **sous-apprentissage**.",
+      "visual": {
+        "kind": "comparison",
+        "left": {
+          "title": "Sous-apprentissage",
+          "points": [
+            "Modèle trop simple",
+            "Mauvais partout"
+          ]
+        },
+        "right": {
+          "title": "Surapprentissage",
+          "points": [
+            "Modèle trop complexe",
+            "Parfait à l'entraînement, mauvais en vrai"
+          ]
+        }
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Le test de vérité",
+      "body": "La parade : mettre de côté une partie des données que le modèle ne verra **jamais** pendant l'entraînement. On l'évalue ensuite sur ces données de test, comme un vrai examen.",
+      "visual": {
+        "kind": "bars",
+        "bars": [
+          {
+            "label": "Données d'entraînement",
+            "value": 80
+          },
+          {
+            "label": "Données de test (jamais vues)",
+            "value": 20,
+            "highlight": true
+          }
+        ],
+        "unit": "%",
+        "caption": "Un découpage courant"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Le juste milieu",
+      "body": "Il existe un niveau de complexité idéal : assez pour capter les vraies tendances, pas trop pour ne pas apprendre le bruit. Trouver cet équilibre est l'un des savoir-faire centraux des data scientists.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Les signaux d'alerte",
+      "body": "Méfie-toi d'un modèle « trop beau pour être vrai » : 99 % de réussite annoncés, mais beaucoup moins une fois en production. Demande toujours : **évalué sur quelles données ?**",
+      "mascot": {
+        "mood": "surprised",
+        "line": "Un score parfait doit t'inquiéter plus que te réjouir !"
+      }
+    }
+  ],
+  "practice": {
+    "type": "slider-explorer",
+    "title": "Trouve le juste milieu",
+    "intro": "Une équipe entraîne un modèle de prévision des ventes. Elle peut le rendre plus ou moins complexe.",
+    "instructions": "Fais varier la complexité et compare les erreurs sur les données d'entraînement et sur des données nouvelles.",
+    "sliderLabel": "Complexité du modèle",
+    "states": [
+      {
+        "value": "Très simple",
+        "title": "Sous-apprentissage",
+        "description": "Le modèle prédit presque la même valeur tous les mois. Il rate les saisons et les tendances.",
+        "mood": "bad",
+        "metrics": [
+          {
+            "label": "Erreur à l'entraînement",
+            "value": 40,
+            "max": 50,
+            "unit": "%"
+          },
+          {
+            "label": "Erreur sur données nouvelles",
+            "value": 42,
+            "max": 50,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "value": "Simple",
+        "title": "Ça s'améliore",
+        "description": "Il capte la tendance générale, mais pas encore les effets saisonniers.",
+        "mood": "warning",
+        "metrics": [
+          {
+            "label": "Erreur à l'entraînement",
+            "value": 25,
+            "max": 50,
+            "unit": "%"
+          },
+          {
+            "label": "Erreur sur données nouvelles",
+            "value": 27,
+            "max": 50,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "value": "Équilibré",
+        "title": "Le juste milieu",
+        "description": "Tendance et saisons sont bien captées. Les erreurs sont faibles, aussi bien à l'entraînement que sur des données nouvelles.",
+        "mood": "good",
+        "metrics": [
+          {
+            "label": "Erreur à l'entraînement",
+            "value": 12,
+            "max": 50,
+            "unit": "%"
+          },
+          {
+            "label": "Erreur sur données nouvelles",
+            "value": 14,
+            "max": 50,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "value": "Complexe",
+        "title": "Début de surapprentissage",
+        "description": "Il apprend aussi les accidents du passé (une grève, une promotion ponctuelle) comme s'ils allaient se répéter.",
+        "mood": "warning",
+        "metrics": [
+          {
+            "label": "Erreur à l'entraînement",
+            "value": 5,
+            "max": 50,
+            "unit": "%"
+          },
+          {
+            "label": "Erreur sur données nouvelles",
+            "value": 25,
+            "max": 50,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "value": "Très complexe",
+        "title": "Surapprentissage total",
+        "description": "Il colle parfaitement à l'historique… et se trompe lourdement sur l'avenir. L'élève qui a appris les annales par cœur.",
+        "mood": "bad",
+        "metrics": [
+          {
+            "label": "Erreur à l'entraînement",
+            "value": 0,
+            "max": 50,
+            "unit": "%"
+          },
+          {
+            "label": "Erreur sur données nouvelles",
+            "value": 45,
+            "max": 50,
+            "unit": "%"
+          }
+        ]
+      }
+    ],
+    "question": {
+      "prompt": "Quel niveau de complexité l'équipe doit-elle retenir ?",
+      "correctState": 2,
+      "feedback": "Exact : c'est l'erreur sur les données nouvelles qui compte, et elle est la plus faible au niveau « équilibré »."
+    },
+    "successMessage": "Tu sais maintenant repérer le surapprentissage d'un coup d'œil.",
+    "pmTakeaway": "Ne juge jamais un modèle sur ses performances à l'entraînement. Demande systématiquement les résultats sur des données de test jamais vues, idéalement les plus récentes."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Le loup, le husky et la neige",
+      "sector": "Recherche",
+      "emoji": "🐺",
+      "story": "Dans une expérience volontairement piégée (2016), des chercheurs ont entraîné un modèle à distinguer loups et huskies. Il semblait performant, mais en analysant ses décisions, on a découvert qu'il regardait surtout… la neige à l'arrière-plan, présente sur la plupart des photos de loups.",
+      "pmAngle": "Un modèle peut avoir de bons scores pour de mauvaises raisons. Demande à l'équipe de montrer sur quoi il s'appuie, et teste-le sur des cas qui cassent les habitudes des données."
+    },
+    {
+      "id": "e2",
+      "title": "La stratégie parfaite… sur le passé",
+      "sector": "Finance",
+      "emoji": "📉",
+      "story": "Un analyste ajuste une stratégie en testant des milliers de combinaisons de paramètres sur dix ans d'historique. Sur le passé, elle est spectaculaire. Appliquée à l'année suivante, elle perd de l'argent : elle avait appris les hasards du passé, pas des tendances durables.",
+      "pmAngle": "Plus on essaie de réglages sur les mêmes données, plus on risque de trouver un faux gagnant. Garde toujours une période de test que personne n'a touchée."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Qu'est-ce que le surapprentissage ?",
+        "options": [
+          "Un modèle qui apprend trop lentement",
+          "Un modèle qui colle si bien aux données d'entraînement qu'il devient mauvais sur des données nouvelles",
+          "Un modèle qui n'a pas assez de données",
+          "Un modèle trop rapide"
+        ],
+        "answer": 1,
+        "explanation": "Il apprend le bruit en plus des vraies tendances."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "À quoi servent les données de test ?",
+        "options": [
+          "À entraîner le modèle plus vite",
+          "À évaluer le modèle sur des données qu'il n'a jamais vues",
+          "À remplacer les données d'entraînement",
+          "À rien"
+        ],
+        "answer": 1,
+        "explanation": "C'est le « vrai examen » du modèle."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Un modèle avec 0 % d'erreur sur ses données d'entraînement est forcément excellent.",
+        "answer": false,
+        "explanation": "Faux. C'est souvent le signe d'un surapprentissage."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Un modèle trop simple, mauvais partout, souffre de…",
+        "options": [
+          "Surapprentissage",
+          "Sous-apprentissage",
+          "Explosion combinatoire",
+          "Biais de confirmation"
+        ],
+        "answer": 1,
+        "explanation": "Il ne capte même pas les tendances principales."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Un prestataire annonce 99 % de réussite. Quelle question poser en premier ?",
+        "options": [
+          "Quel est le prix ?",
+          "Ce score est-il mesuré sur des données jamais vues pendant l'entraînement ?",
+          "Combien de personnes dans l'équipe ?",
+          "Quelle technologie utilisez-vous ?"
+        ],
+        "answer": 1,
+        "explanation": "Sans test sur des données nouvelles, le score ne dit rien de la performance réelle."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Surapprentissage — Wikipédia",
+      "description": "Le phénomène et les techniques pour l'éviter.",
+      "url": "https://fr.wikipedia.org/wiki/Surapprentissage",
+      "lang": "fr"
+    }
+  ]
+}

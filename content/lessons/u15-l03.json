@@ -1,0 +1,285 @@
+{
+  "id": "u15-l03",
+  "unitId": "u15",
+  "kind": "lesson",
+  "title": "ROI et risques",
+  "subtitle": "Chiffrer la valeur, anticiper ce qui peut mal tourner",
+  "durationMin": 14,
+  "xp": 30,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Les coûts visibles… et cachés",
+      "body": "Il y a la **construction** (équipe, licences, prestataires), mais aussi les **données** (collecte, étiquetage, nettoyage), le **fonctionnement** (cloud, tokens, maintenance, surveillance) et la **conduite du changement** (formation, nouveaux processus).",
+      "mascot": {
+        "mood": "thinking",
+        "line": "Le coût d'un projet IA ne s'arrête pas à sa livraison."
+      },
+      "visual": {
+        "kind": "bars",
+        "bars": [
+          {
+            "label": "Construction",
+            "value": 35
+          },
+          {
+            "label": "Données",
+            "value": 25
+          },
+          {
+            "label": "Fonctionnement",
+            "value": 25,
+            "highlight": true
+          },
+          {
+            "label": "Conduite du changement",
+            "value": 15
+          }
+        ],
+        "unit": "%",
+        "caption": "Exemple de répartition des coûts sur trois ans (illustration)"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Les bénéfices",
+      "body": "Temps gagné, erreurs évitées, revenus supplémentaires, meilleure qualité, satisfaction, risques réduits. Attention : du temps gagné ne crée de la valeur que s'il est **réaffecté** à quelque chose d'utile.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Le piège de la preuve de concept",
+      "body": "Beaucoup de projets IA s'arrêtent après la preuve de concept. Le cabinet Gartner prévoyait en 2024 qu'au moins 30 % des projets d'IA générative seraient abandonnés à ce stade d'ici fin 2025 : données insuffisantes, coûts sous-estimés, valeur floue.",
+      "visual": {
+        "kind": "keyfact",
+        "value": "≥ 30 %",
+        "label": "Des projets d'IA générative abandonnés après la preuve de concept (prévision Gartner)"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Le registre des risques IA",
+      "body": "Ajoute à ton registre les risques propres à l'IA : **erreurs et hallucinations**, **biais**, **sécurité** (injection de prompt, fuite de données), **conformité**, **dépendance fournisseur**, **adoption** et **dérive** du modèle dans le temps.",
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "❌",
+          "⚖️",
+          "🔓",
+          "📜",
+          "🔗",
+          "🙅",
+          "📉"
+        ]
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Arrêter est une option",
+      "body": "Fixe à l'avance des critères **go / no-go** chiffrés. Arrêter une preuve de concept qui ne tient pas ses promesses n'est pas un échec : c'est une gouvernance qui fonctionne, et de l'argent économisé.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Savoir dire stop, c'est aussi du pilotage !"
+      }
+    }
+  ],
+  "practice": {
+    "type": "slider-explorer",
+    "title": "Le point mort du projet",
+    "intro": "Un assistant traite automatiquement des demandes clients. Coûts fixes : 8 000 € par mois (licences, fonctionnement, maintenance), plus 0,10 € par demande. Chaque demande traitée automatiquement économise 2 € de temps de conseiller. (Chiffres fictifs.)",
+    "instructions": "Fais varier le volume mensuel de demandes traitées et observe la rentabilité.",
+    "sliderLabel": "Demandes traitées par mois",
+    "states": [
+      {
+        "value": "1 000",
+        "title": "Perte de 6 100 € par mois",
+        "description": "Gain de 2 000 € pour un coût de 8 100 €. Le volume est bien trop faible pour couvrir les coûts fixes.",
+        "mood": "bad",
+        "metrics": [
+          {
+            "label": "Gain mensuel (k€)",
+            "value": 2,
+            "max": 60
+          },
+          {
+            "label": "Coût mensuel (k€)",
+            "value": 8.1,
+            "max": 60
+          }
+        ]
+      },
+      {
+        "value": "3 000",
+        "title": "Perte de 2 300 € par mois",
+        "description": "Gain de 6 000 € pour un coût de 8 300 €. On se rapproche, mais le projet perd encore de l'argent.",
+        "mood": "bad",
+        "metrics": [
+          {
+            "label": "Gain mensuel (k€)",
+            "value": 6,
+            "max": 60
+          },
+          {
+            "label": "Coût mensuel (k€)",
+            "value": 8.3,
+            "max": 60
+          }
+        ]
+      },
+      {
+        "value": "5 000",
+        "title": "Gain net de 1 500 € par mois",
+        "description": "Gain de 10 000 € pour un coût de 8 500 €. Le point mort est dépassé : le projet devient rentable.",
+        "mood": "good",
+        "metrics": [
+          {
+            "label": "Gain mensuel (k€)",
+            "value": 10,
+            "max": 60
+          },
+          {
+            "label": "Coût mensuel (k€)",
+            "value": 8.5,
+            "max": 60
+          }
+        ]
+      },
+      {
+        "value": "10 000",
+        "title": "Gain net de 11 000 € par mois",
+        "description": "Gain de 20 000 € pour un coût de 9 000 €. Les coûts fixes sont largement amortis.",
+        "mood": "good",
+        "metrics": [
+          {
+            "label": "Gain mensuel (k€)",
+            "value": 20,
+            "max": 60
+          },
+          {
+            "label": "Coût mensuel (k€)",
+            "value": 9,
+            "max": 60
+          }
+        ]
+      },
+      {
+        "value": "30 000",
+        "title": "Gain net de 49 000 € par mois",
+        "description": "Gain de 60 000 € pour un coût de 11 000 €. À grande échelle, le projet est très rentable… à condition que la qualité tienne.",
+        "mood": "good",
+        "metrics": [
+          {
+            "label": "Gain mensuel (k€)",
+            "value": 60,
+            "max": 60
+          },
+          {
+            "label": "Coût mensuel (k€)",
+            "value": 11,
+            "max": 60
+          }
+        ]
+      }
+    ],
+    "question": {
+      "prompt": "À partir de quel volume le projet devient-il rentable ?",
+      "correctState": 2,
+      "feedback": "Exact : vers 5 000 demandes par mois, les gains dépassent les coûts. Le volume réel attendu est donc une hypothèse clé à vérifier dès le cadrage."
+    },
+    "successMessage": "Bravo ! Tu sais raisonner en point mort, l'un des outils les plus utiles pour défendre un projet.",
+    "pmTakeaway": "Les projets IA ont souvent des coûts fixes importants : leur rentabilité dépend du volume. Vérifie le volume réel avec des données, pas avec des estimations optimistes, et présente toujours un scénario prudent."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Le temps gagné qui ne se voit pas",
+      "sector": "Organisation",
+      "emoji": "⏳",
+      "story": "Un assistant IA fait gagner en moyenne 30 minutes par jour à chaque gestionnaire. Un an plus tard, la direction financière ne voit aucun gain : rien n'a été prévu pour utiliser ce temps libéré. Le projet est jugé « sans valeur », alors que le temps a bien été gagné.",
+      "pmAngle": "Prévois dès le départ ce que deviendra le temps gagné : absorber la croissance sans recruter, traiter un arriéré, améliorer la qualité. Sinon, le gain restera invisible."
+    },
+    {
+      "id": "e2",
+      "title": "La preuve de concept arrêtée au bon moment",
+      "sector": "Industrie",
+      "emoji": "🛑",
+      "story": "Une entreprise fixe un critère avant sa preuve de concept : le modèle doit détecter au moins 80 % des défauts. Après deux mois, il plafonne à 60 %, faute de données suffisantes. Le projet est arrêté, et une campagne de collecte de données est lancée pour une seconde tentative l'année suivante.",
+      "pmAngle": "Des critères fixés à l'avance rendent la décision d'arrêter objective et assumée. Ce qu'on a appris prépare la prochaine tentative."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Quel coût est le plus souvent oublié dans un projet IA ?",
+        "options": [
+          "Le coût de la réunion de lancement",
+          "Les coûts de fonctionnement (cloud, maintenance, surveillance) après la livraison",
+          "Le prix des ordinateurs portables",
+          "Le coût du logo"
+        ],
+        "answer": 1,
+        "explanation": "Un projet IA continue de coûter après sa mise en production."
+      },
+      {
+        "type": "truefalse",
+        "id": "q2",
+        "prompt": "Du temps gagné grâce à l'IA crée automatiquement de la valeur pour l'entreprise.",
+        "answer": false,
+        "explanation": "Faux. Il faut prévoir comment ce temps sera réaffecté."
+      },
+      {
+        "type": "mcq",
+        "id": "q3",
+        "prompt": "Lequel de ces risques est propre aux projets d'IA générative ?",
+        "options": [
+          "Le retard de livraison",
+          "Les hallucinations",
+          "Le changement de sponsor",
+          "La grève"
+        ],
+        "answer": 1,
+        "explanation": "Il s'ajoute aux risques projet classiques."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Qu'est-ce que le point mort d'un projet ?",
+        "options": [
+          "Le moment où le projet s'arrête",
+          "Le niveau d'activité à partir duquel les gains couvrent les coûts",
+          "La date de fin du budget",
+          "Le jour du lancement"
+        ],
+        "answer": 1,
+        "explanation": "En dessous, le projet perd de l'argent ; au-dessus, il en rapporte."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Ta preuve de concept n'atteint pas le critère de succès fixé à l'avance. Que fais-tu ?",
+        "options": [
+          "Tu changes le critère pour qu'il soit atteint",
+          "Tu arrêtes ou réorientes le projet, en capitalisant sur ce que tu as appris",
+          "Tu passes en production quand même",
+          "Tu caches les résultats"
+        ],
+        "answer": 1,
+        "explanation": "C'est exactement le rôle des critères go / no-go."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "cours",
+      "title": "AI for Everyone — Andrew Ng",
+      "description": "Un module aborde la stratégie IA en entreprise et la façon de prioriser les projets. En anglais, avec sous-titres.",
+      "url": "https://www.coursera.org/learn/ai-for-everyone",
+      "lang": "en"
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "id": "u04-l02",
+  "unitId": "u04",
+  "kind": "lesson",
+  "title": "L'ingénierie de la connaissance",
+  "subtitle": "Faire parler les experts : un métier, un défi",
+  "durationMin": 13,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Un nouveau métier",
+      "body": "Pour construire un système expert, il faut extraire le savoir des spécialistes. C'est le rôle de l'**ingénieur de la connaissance** : il interroge les experts, observe leur travail et traduit tout cela en règles.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Un métier qui ressemble beaucoup au tien, en fait !"
+      },
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "🧑‍⚕️",
+            "label": "Expert"
+          },
+          {
+            "emoji": "🎤",
+            "label": "Entretiens et observation"
+          },
+          {
+            "emoji": "📜",
+            "label": "Règles formalisées"
+          },
+          {
+            "emoji": "💻",
+            "label": "Système expert"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Le goulot d'étranglement",
+      "body": "Très vite, cette étape devient le frein principal. Les experts sont rares, occupés, et extraire leur savoir prend des mois. Edward Feigenbaum, pionnier du domaine, parle du **goulot d'étranglement de l'acquisition des connaissances**.",
+      "mascot": {
+        "mood": "thinking"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Le savoir tacite",
+      "body": "Le philosophe Michael Polanyi l'a résumé ainsi : nous savons plus de choses que nous ne pouvons en dire.\n\nUn mécanicien « entend » qu'un moteur va mal, une infirmière « sent » qu'un patient décline. Ce **savoir tacite** est presque impossible à écrire en règles.",
+      "visual": {
+        "kind": "comparison",
+        "left": {
+          "title": "Savoir explicite",
+          "points": [
+            "Procédures écrites",
+            "Règles et barèmes",
+            "Facile à formaliser"
+          ]
+        },
+        "right": {
+          "title": "Savoir tacite",
+          "points": [
+            "Intuition, coup d'œil",
+            "Expérience vécue",
+            "Difficile à formaliser"
+          ]
+        }
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Des experts qui se contredisent",
+      "body": "Autre surprise : deux experts ne raisonnent pas toujours de la même façon. Lequel croire ? Il faut arbitrer, documenter, et faire valider par le métier.",
+      "mascot": {
+        "mood": "surprised"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Ce qui en reste aujourd'hui",
+      "body": "Avec le machine learning, on n'interroge plus seulement les experts : on apprend à partir de **leurs décisions passées**, enregistrées dans les données. Mais leur regard reste indispensable pour définir le problème, étiqueter les données et valider les résultats.",
+      "mascot": {
+        "mood": "explaining",
+        "line": "L'expert métier reste ton meilleur allié dans un projet IA."
+      }
+    }
+  ],
+  "practice": {
+    "type": "scenario",
+    "title": "Interviewer un expert",
+    "context": "Tu pilotes la création d'un outil d'aide au diagnostic des pannes pour des ascenseurs. Ta source principale : Karim, technicien expérimenté depuis 25 ans.",
+    "intro": "L'ingénierie de la connaissance, c'est un peu de la gestion des exigences. Voyons comment tu t'y prends.",
+    "instructions": "Pour chaque situation, choisis la meilleure approche.",
+    "steps": [
+      {
+        "id": "s1",
+        "situation": "Premier entretien avec Karim. Comment commences-tu ?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Lui demander la liste complète de ses règles de diagnostic",
+            "quality": "ok",
+            "consequence": "Il te donne quelques règles générales, mais l'essentiel de son savoir reste caché : il ne pense pas en listes."
+          },
+          {
+            "id": "b",
+            "text": "Lui demander de raconter des pannes réelles récentes, étape par étape",
+            "quality": "best",
+            "consequence": "Excellent. Les cas concrets font émerger le vrai raisonnement, y compris ce qu'il ne pensait pas à dire."
+          },
+          {
+            "id": "c",
+            "text": "Lire le manuel technique à sa place et deviner ses méthodes",
+            "quality": "bad",
+            "consequence": "Le manuel décrit la théorie, pas l'expérience de terrain qui fait la valeur de Karim."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "situation": "Karim te dit : « Celle-là, je l'entends au bruit dès que j'arrive. »",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Ignorer cet indice, trop subjectif",
+            "quality": "bad",
+            "consequence": "Tu passes à côté d'un savoir précieux. C'est souvent là que se cache la vraie expertise."
+          },
+          {
+            "id": "b",
+            "text": "Lui demander de décrire le bruit le plus précisément possible",
+            "quality": "ok",
+            "consequence": "Utile, mais les mots ont leurs limites pour décrire un son."
+          },
+          {
+            "id": "c",
+            "text": "L'accompagner en intervention et enregistrer des exemples de bruits associés aux pannes",
+            "quality": "best",
+            "consequence": "Bravo ! Ces exemples pourront même servir plus tard à entraîner un modèle d'apprentissage."
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "situation": "Sophie, une autre technicienne, diagnostique une même panne d'une façon différente de Karim.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Choisir la méthode du plus ancien, sans discussion",
+            "quality": "bad",
+            "consequence": "L'ancienneté n'est pas une preuve. Tu risques de perdre une meilleure méthode, et de vexer Sophie."
+          },
+          {
+            "id": "b",
+            "text": "Organiser une session commune pour comparer, puis faire valider la règle retenue par le responsable métier",
+            "quality": "best",
+            "consequence": "Parfait : la décision est argumentée, partagée et documentée."
+          },
+          {
+            "id": "c",
+            "text": "Garder les deux méthodes en parallèle dans l'outil",
+            "quality": "ok",
+            "consequence": "Ça évite le conflit, mais l'outil risque de donner des conseils contradictoires."
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "situation": "Six mois après la mise en service, le fabricant change une pièce et certaines règles deviennent fausses.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Laisser l'outil tel quel, il marche globalement",
+            "quality": "bad",
+            "consequence": "Un outil qui donne des conseils faux perd vite la confiance des techniciens… qui arrêtent de l'utiliser."
+          },
+          {
+            "id": "b",
+            "text": "S'appuyer sur le propriétaire des règles et le processus de mise à jour prévus dès le départ",
+            "quality": "best",
+            "consequence": "C'est la bonne pratique : la maintenance de la connaissance se prévoit dès la conception."
+          },
+          {
+            "id": "c",
+            "text": "Relancer des entretiens au cas par cas",
+            "quality": "ok",
+            "consequence": "Ça dépanne, mais sans processus, chaque changement deviendra un mini-projet."
+          }
+        ]
+      }
+    ],
+    "successMessage": "Tu as tous les réflexes d'un bon ingénieur de la connaissance… et d'un bon chef de projet.",
+    "pmTakeaway": "Recueillir le savoir métier, c'est comme recueillir des exigences : partir de cas concrets, observer le terrain, arbitrer les désaccords, et prévoir dès le début qui maintiendra ce savoir."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Le départ à la retraite des experts",
+      "sector": "Industrie",
+      "emoji": "👴",
+      "story": "De nombreuses entreprises industrielles voient partir à la retraite des techniciens qui détiennent un savoir unique. Certaines lancent des programmes de capture de connaissance : entretiens filmés, fiches de cas, outils d'aide au diagnostic, et aujourd'hui assistants IA alimentés par ces contenus.",
+      "pmAngle": "La capture du savoir est souvent un projet urgent mais jamais prioritaire. Chiffrer le risque (temps de diagnostic, arrêts de production) aide à le faire financer."
+    },
+    {
+      "id": "e2",
+      "title": "Des décisions passées comme source de savoir",
+      "sector": "Assurance",
+      "emoji": "📂",
+      "story": "Plutôt que d'interroger ses gestionnaires pendant des mois, un assureur entraîne un modèle sur 50 000 dossiers de sinistres déjà traités. Les experts interviennent ensuite pour vérifier les cas où le modèle hésite et corriger ses erreurs.",
+      "pmAngle": "Les données historiques capturent une partie du savoir tacite. Mais elles capturent aussi les erreurs et les biais passés : prévois toujours une validation par les experts."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Quel est le rôle d'un ingénieur de la connaissance ?",
+        "options": [
+          "Réparer les ordinateurs",
+          "Extraire le savoir des experts et le traduire en règles",
+          "Vendre des systèmes experts",
+          "Former les médecins"
+        ],
+        "answer": 1,
+        "explanation": "Il fait le pont entre les experts métier et le système informatique."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Qu'est-ce que le savoir tacite ?",
+        "options": [
+          "Un savoir secret protégé par contrat",
+          "Un savoir issu de l'expérience, difficile à exprimer en mots ou en règles",
+          "Un savoir écrit dans les manuels",
+          "Un savoir faux"
+        ],
+        "answer": 1,
+        "explanation": "Comme le mécanicien qui « entend » une panne."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "L'extraction des connaissances était rapide et facile, ce qui explique le succès des systèmes experts.",
+        "answer": false,
+        "explanation": "Faux. C'était au contraire le principal goulot d'étranglement."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Deux experts sont en désaccord sur une règle. Que fais-tu ?",
+        "options": [
+          "Tu tires au sort",
+          "Tu organises une comparaison et fais valider la décision par le métier",
+          "Tu choisis le plus ancien",
+          "Tu gardes les deux sans rien dire"
+        ],
+        "answer": 1,
+        "explanation": "Une décision argumentée et documentée évite les contradictions et renforce l'adhésion."
+      },
+      {
+        "type": "truefalse",
+        "id": "q5",
+        "prompt": "Avec le machine learning, les experts métier deviennent inutiles dans un projet IA.",
+        "answer": false,
+        "explanation": "Faux. Ils définissent le problème, étiquettent les données et valident les résultats."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "livre",
+      "title": "Quand la machine apprend — Yann LeCun",
+      "description": "Un chapitre revient sur les systèmes experts et sur la façon dont l'apprentissage les a dépassés.",
+      "lang": "fr"
+    }
+  ]
+}

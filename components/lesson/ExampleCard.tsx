@@ -1,5 +1,6 @@
 "use client";
 
+import { InlineMarkdown } from "@/components/ui/Markdown";
 import { motion } from "motion/react";
 import type { Example } from "@/content/schema";
 
@@ -27,16 +28,16 @@ export function ExampleCard({ example, index, accent }: { example: Example; inde
             >
               {example.sector}
             </span>
-            <h3 className="mt-1 text-lg font-extrabold leading-snug">{example.title}</h3>
+            <h3 className="mt-1 text-lg font-extrabold leading-snug"><InlineMarkdown text={example.title} /></h3>
           </div>
         </div>
-        <p className="mt-3 text-[15.5px] leading-relaxed text-ink-soft">{example.story}</p>
+        <p className="mt-3 text-[15.5px] leading-relaxed text-ink-soft"><InlineMarkdown text={example.story} /></p>
       </div>
       <div className="border-t border-line bg-[#FFF6EC] px-5 py-4 sm:px-6">
         <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-coral-dark">
           <span aria-hidden>👁️</span> L&apos;œil du chef de projet
         </p>
-        <p className="mt-1.5 text-[15px] leading-relaxed text-ink">{example.pmAngle}</p>
+        <p className="mt-1.5 text-[15px] leading-relaxed text-ink"><InlineMarkdown text={example.pmAngle} /></p>
       </div>
     </motion.article>
   );

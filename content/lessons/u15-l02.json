@@ -1,0 +1,261 @@
+{
+  "id": "u15-l02",
+  "unitId": "u15",
+  "kind": "lesson",
+  "title": "Construire, acheter ou prompter ?",
+  "subtitle": "Choisir la bonne stratégie de mise en œuvre",
+  "durationMin": 13,
+  "xp": 30,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Trois grandes options",
+      "body": "Pour répondre à un besoin, tu peux **prompter** un assistant généraliste déjà disponible, **acheter** une solution spécialisée du marché, ou **construire** une solution sur mesure (en interne ou avec un intégrateur).",
+      "mascot": {
+        "mood": "happy"
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "💬",
+          "🛒",
+          "🏗️"
+        ],
+        "caption": "Prompter · Acheter · Construire"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Les critères de choix",
+      "body": "Le besoin est-il **différenciant** pour ton entreprise ? Les données sont-elles **sensibles** ? Quels sont le **délai**, le **budget**, les **compétences** internes ? Qui assurera la **maintenance** ? Peut-on **changer de fournisseur** facilement ?",
+      "visual": {
+        "kind": "table",
+        "columns": [
+          "Critère",
+          "Prompter",
+          "Acheter",
+          "Construire"
+        ],
+        "rows": [
+          [
+            "Délai",
+            "Jours",
+            "Semaines",
+            "Mois"
+          ],
+          [
+            "Coût initial",
+            "Faible",
+            "Moyen",
+            "Élevé"
+          ],
+          [
+            "Personnalisation",
+            "Faible",
+            "Moyenne",
+            "Forte"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Prompter d'abord",
+      "body": "Tester un besoin avec un assistant généraliste prend quelques jours et coûte peu. C'est souvent la meilleure façon de **prouver la valeur** avant d'investir, et parfois, cela suffit.",
+      "mascot": {
+        "mood": "explaining",
+        "line": "Un prototype en trois jours vaut mieux qu'une étude de trois mois !"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Acheter",
+      "body": "Pour les besoins **courants** (transcription, lecture de factures, recrutement…), des solutions spécialisées existent. Vérifie : où sont les données ? la solution est-elle conforme ? s'intègre-t-elle à tes outils ? peut-on la quitter facilement ?",
+      "mascot": {
+        "mood": "thinking"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Construire",
+      "body": "Le sur-mesure se justifie quand le besoin est **au cœur de ton avantage concurrentiel** ou repose sur des **données très spécifiques**. Il demande une équipe, un budget de fonctionnement durable et une vraie gouvernance.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    }
+  ],
+  "practice": {
+    "type": "drag-to-bucket",
+    "title": "Quelle stratégie ?",
+    "intro": "Pour chaque besoin, choisis la stratégie la plus adaptée.",
+    "instructions": "Range chaque besoin dans la bonne stratégie.",
+    "layout": "columns",
+    "buckets": [
+      {
+        "id": "prompter",
+        "label": "Prompter un outil généraliste",
+        "emoji": "💬"
+      },
+      {
+        "id": "acheter",
+        "label": "Acheter une solution",
+        "emoji": "🛒"
+      },
+      {
+        "id": "construire",
+        "label": "Construire sur mesure",
+        "emoji": "🏗️"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "text": "Aider l'équipe à rédiger plus vite ses mails et comptes rendus",
+        "bucket": "prompter",
+        "feedback": "Un besoin général, parfaitement couvert par un assistant validé par l'entreprise."
+      },
+      {
+        "id": "i2",
+        "text": "Tester en une semaine si l'IA peut aider à analyser des retours clients",
+        "bucket": "prompter",
+        "feedback": "Prouver la valeur rapidement : prompter d'abord."
+      },
+      {
+        "id": "i3",
+        "text": "Transcrire et résumer automatiquement les réunions",
+        "bucket": "acheter",
+        "feedback": "Un besoin courant, couvert par de nombreuses solutions du marché."
+      },
+      {
+        "id": "i4",
+        "text": "Lire automatiquement les factures fournisseurs",
+        "bucket": "acheter",
+        "feedback": "Des solutions spécialisées et éprouvées existent."
+      },
+      {
+        "id": "i5",
+        "text": "Présélectionner des candidats avec une solution conforme et documentée",
+        "bucket": "acheter",
+        "feedback": "Plutôt acheter une solution qui fournit sa documentation de conformité, en assurant ta propre supervision."
+      },
+      {
+        "id": "i6",
+        "text": "Prédire les pannes de tes machines spécifiques à partir de tes capteurs",
+        "bucket": "construire",
+        "feedback": "Des données et un contexte très spécifiques : le sur-mesure se justifie."
+      },
+      {
+        "id": "i7",
+        "text": "Un moteur de tarification au cœur de ton avantage concurrentiel",
+        "bucket": "construire",
+        "feedback": "Ce qui te différencie ne s'achète pas sur étagère."
+      },
+      {
+        "id": "i8",
+        "text": "Un assistant qui répond à partir de 20 ans de documentation technique interne, intégré à tes outils métier",
+        "bucket": "construire",
+        "feedback": "Un projet RAG sur mesure, souvent construit sur une plateforme existante. La frontière avec « acheter » est fine : l'essentiel est la qualité documentaire et l'intégration."
+      }
+    ],
+    "successMessage": "Parfait ! Tu sais choisir la stratégie adaptée à chaque besoin.",
+    "pmTakeaway": "Règle simple : prompter pour tester, acheter pour les besoins courants, construire pour ce qui te différencie. Et dans tous les cas, prévois une clause de réversibilité pour ne pas te retrouver prisonnier d'un fournisseur."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Le prototype en trois jours",
+      "sector": "Services",
+      "emoji": "⚡",
+      "story": "Une équipe juridique veut savoir si l'IA peut repérer les clauses à risque dans ses contrats. Plutôt qu'un appel d'offres, une cheffe de projet teste pendant trois jours un assistant validé avec vingt contrats anonymisés. Les résultats sont prometteurs sur certaines clauses, décevants sur d'autres : le cahier des charges du vrai projet s'écrit sur cette base.",
+      "pmAngle": "Un prototype rapide transforme une discussion théorique en décision informée, et affine ton cahier des charges."
+    },
+    {
+      "id": "e2",
+      "title": "Prisonnier de son fournisseur",
+      "sector": "Distribution",
+      "emoji": "🔒",
+      "story": "Une entreprise construit tous ses processus autour de la solution d'IA d'un fournisseur. Deux ans plus tard, celui-ci double ses prix. Faute de pouvoir récupérer facilement ses données et ses paramétrages, l'entreprise n'a d'autre choix que d'accepter.",
+      "pmAngle": "Négocie dès le départ la récupération de tes données, la documentation des paramétrages et une sortie possible. La réversibilité se prépare avant la signature."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Quelle stratégie est la plus rapide pour tester la valeur d'une idée ?",
+        "options": [
+          "Construire sur mesure",
+          "Prompter un outil généraliste validé",
+          "Lancer un appel d'offres",
+          "Recruter une équipe"
+        ],
+        "answer": 1,
+        "explanation": "Quelques jours suffisent pour un premier test."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Quand le sur-mesure se justifie-t-il le plus ?",
+        "options": [
+          "Pour tous les besoins",
+          "Quand le besoin est au cœur de l'avantage concurrentiel ou repose sur des données très spécifiques",
+          "Quand le budget est faible",
+          "Quand le délai est très court"
+        ],
+        "answer": 1,
+        "explanation": "Ce qui différencie l'entreprise mérite un investissement dédié."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Acheter une solution d'IA dispense l'entreprise de toute responsabilité sur son usage.",
+        "answer": false,
+        "explanation": "Faux. L'entreprise utilisatrice garde des obligations, notamment de supervision."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Qu'est-ce que la réversibilité dans un contrat ?",
+        "options": [
+          "Le droit d'annuler sans raison",
+          "La possibilité de récupérer ses données et de changer de fournisseur",
+          "Une garantie de remboursement",
+          "Une option de couleur"
+        ],
+        "answer": 1,
+        "explanation": "Elle évite d'être prisonnier d'un fournisseur."
+      },
+      {
+        "type": "match",
+        "id": "q5",
+        "prompt": "Associe chaque besoin à la stratégie la plus adaptée.",
+        "pairs": [
+          {
+            "left": "Rédiger plus vite des mails",
+            "right": "Prompter"
+          },
+          {
+            "left": "Transcrire des réunions",
+            "right": "Acheter"
+          },
+          {
+            "left": "Prédire les pannes de machines spécifiques",
+            "right": "Construire"
+          }
+        ],
+        "explanation": "Prompter pour le général, acheter pour le courant, construire pour le spécifique."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "cours",
+      "title": "Generative AI for Everyone — Andrew Ng",
+      "description": "Le cours détaille les options pour intégrer l'IA générative dans une organisation. En anglais, avec sous-titres.",
+      "url": "https://www.coursera.org/learn/generative-ai-for-everyone",
+      "lang": "en"
+    }
+  ]
+}

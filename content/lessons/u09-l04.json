@@ -1,0 +1,291 @@
+{
+  "id": "u09-l04",
+  "unitId": "u09",
+  "kind": "lesson",
+  "title": "Quand le deep learning vaut le coup",
+  "subtitle": "Choisir la bonne technique pour le bon problème",
+  "durationMin": 13,
+  "xp": 30,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Puissant mais exigeant",
+      "body": "Le deep learning a révolutionné l'IA. Mais il a un prix : beaucoup de **données**, beaucoup de **calcul**, des **compétences** pointues, et des décisions difficiles à **expliquer**.",
+      "mascot": {
+        "mood": "thinking",
+        "line": "Un marteau-piqueur, c'est génial… mais pas pour planter un clou."
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🗂️",
+          "⚡",
+          "🎓",
+          "❓"
+        ],
+        "caption": "Données · Calcul · Compétences · Explicabilité"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Quand il brille",
+      "body": "Le deep learning excelle sur les **données non structurées** (images, sons, textes, vidéos), avec de **grands volumes** et des motifs **complexes** que personne ne saurait décrire en règles.",
+      "visual": {
+        "kind": "comparison",
+        "left": {
+          "title": "Deep learning idéal",
+          "points": [
+            "Images, sons, textes",
+            "Gros volumes",
+            "Motifs complexes"
+          ]
+        },
+        "right": {
+          "title": "Méthodes classiques idéales",
+          "points": [
+            "Données en tableau",
+            "Volumes modestes",
+            "Besoin d'explication"
+          ]
+        }
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Quand il est de trop",
+      "body": "Sur des **données en tableau** de taille modeste, quand il faut **expliquer** chaque décision ou que le budget est serré, une régression ou des arbres font souvent aussi bien, plus vite et pour moins cher.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Le transfert d'apprentissage",
+      "body": "Bonne nouvelle : on n'entraîne presque plus de modèle à partir de zéro. On part d'un modèle **déjà entraîné** sur des millions d'exemples, et on l'**affine** avec quelques centaines d'exemples de son propre problème.\n\nC'est le **transfert d'apprentissage**.",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "🌍",
+            "label": "Modèle pré-entraîné sur des millions d'images"
+          },
+          {
+            "emoji": "🎯",
+            "label": "Affinage sur tes 500 images"
+          },
+          {
+            "emoji": "✅",
+            "label": "Modèle spécialisé"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Acheter plutôt que construire",
+      "body": "Pour beaucoup de besoins courants (transcription, traduction, lecture de documents, reconnaissance d'objets), des services prêts à l'emploi existent. Les construire soi-même n'a de sens que si c'est vraiment différenciant.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Ne réinvente pas la roue !"
+      }
+    }
+  ],
+  "practice": {
+    "type": "scenario",
+    "title": "Le bon outil pour le bon problème",
+    "context": "Tu es responsable du portefeuille de projets IA d'un groupe industriel. Quatre demandes arrivent.",
+    "intro": "Pour chacune, choisis l'approche la plus adaptée.",
+    "instructions": "Choisis la meilleure option à chaque étape.",
+    "steps": [
+      {
+        "id": "s1",
+        "situation": "Prévoir les ventes mensuelles de 30 magasins à partir de trois ans d'historique en tableau.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Une régression ou des arbres sur les données en tableau",
+            "quality": "best",
+            "consequence": "Idéal : des données tabulaires de taille modeste, des méthodes rapides, peu coûteuses et explicables."
+          },
+          {
+            "id": "b",
+            "text": "Un petit réseau de neurones",
+            "quality": "ok",
+            "consequence": "Possible, mais probablement pas meilleur, et plus difficile à expliquer aux directeurs de magasin."
+          },
+          {
+            "id": "c",
+            "text": "Entraîner un grand réseau profond à partir de zéro",
+            "quality": "bad",
+            "consequence": "Disproportionné : beaucoup de coûts pour très peu de données. Le modèle risque même le surapprentissage."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "situation": "Détecter des défauts sur des photos de pièces. Tu disposes de 300 photos de pièces défectueuses.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Écrire des règles à la main pour chaque type de défaut",
+            "quality": "bad",
+            "consequence": "Les défauts visuels sont trop variés pour des règles : souviens-toi du paradoxe de Moravec."
+          },
+          {
+            "id": "b",
+            "text": "Partir d'un modèle de vision pré-entraîné et l'affiner avec tes photos",
+            "quality": "best",
+            "consequence": "Parfait : le transfert d'apprentissage donne de bons résultats avec peu d'exemples."
+          },
+          {
+            "id": "c",
+            "text": "Attendre d'avoir collecté un an de photos",
+            "quality": "ok",
+            "consequence": "Plus de données aidera, mais tu peux déjà démarrer un premier modèle utile."
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "situation": "Décider de l'octroi de crédits fournisseurs. Chaque refus doit pouvoir être justifié.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Un modèle explicable (arbres ou régression) et une documentation des critères",
+            "quality": "best",
+            "consequence": "Le bon choix quand la justification est indispensable : chaque décision peut être expliquée."
+          },
+          {
+            "id": "b",
+            "text": "Un réseau profond accompagné d'un outil d'explication a posteriori",
+            "quality": "ok",
+            "consequence": "Possible, mais les explications a posteriori sont des approximations, plus fragiles face à un contrôle."
+          },
+          {
+            "id": "c",
+            "text": "Un réseau profond, sans explication",
+            "quality": "bad",
+            "consequence": "Inacceptable ici : impossible de justifier un refus."
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "situation": "Transcrire automatiquement les appels du service client.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Utiliser un service de transcription existant",
+            "quality": "best",
+            "consequence": "La transcription est un besoin courant, très bien couvert par des services existants. Rapide et économique."
+          },
+          {
+            "id": "b",
+            "text": "Affiner un modèle open source sur tes appels",
+            "quality": "ok",
+            "consequence": "Intéressant si ton vocabulaire est très spécifique ou si les données ne peuvent pas sortir de l'entreprise."
+          },
+          {
+            "id": "c",
+            "text": "Construire un modèle de reconnaissance vocale à partir de zéro",
+            "quality": "bad",
+            "consequence": "Des années de travail et des millions d'heures d'audio pour refaire ce qui existe déjà."
+          }
+        ]
+      }
+    ],
+    "successMessage": "Excellent ! Tu as choisi la bonne technique à chaque fois.",
+    "pmTakeaway": "Avant tout projet IA, demande une « baseline » : la solution la plus simple possible (règles, régression, service existant). Le deep learning ne se justifie que s'il fait nettement mieux, pour un coût acceptable."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Diagnostiquer les maladies des plantes",
+      "sector": "Agriculture",
+      "emoji": "🌱",
+      "story": "Des applications permettent aux agriculteurs de photographier une feuille malade avec leur smartphone pour identifier la maladie. Elles s'appuient sur des modèles de vision pré-entraînés, affinés avec des dizaines de milliers de photos de feuilles annotées par des agronomes.",
+      "pmAngle": "Le transfert d'apprentissage rend l'IA accessible à des organisations sans moyens géants. Ta vraie ressource rare, ce sont les données annotées par des experts de ton domaine."
+    },
+    {
+      "id": "e2",
+      "title": "Le réseau de neurones battu par un tableur",
+      "sector": "Services",
+      "emoji": "📉",
+      "story": "Une équipe passe six mois à construire un réseau profond pour prévoir la charge de son centre d'appels. À la fin, quelqu'un teste une simple régression : elle fait presque aussi bien, et se met à jour en deux minutes. Six mois auraient pu être économisés.",
+      "pmAngle": "Exige une baseline simple dès le premier mois. Elle sert d'étalon pour juger si la complexité supplémentaire en vaut la peine."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Sur quel type de données le deep learning excelle-t-il le plus ?",
+        "options": [
+          "Les petits tableaux",
+          "Les données non structurées comme les images, les sons et les textes",
+          "Les listes de prix",
+          "Les données en papier"
+        ],
+        "answer": 1,
+        "explanation": "Il découvre lui-même les bons indices dans les données brutes."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Qu'est-ce que le transfert d'apprentissage ?",
+        "options": [
+          "Copier un modèle concurrent",
+          "Partir d'un modèle pré-entraîné et l'affiner avec peu d'exemples de son problème",
+          "Transférer des données vers le cloud",
+          "Former une équipe"
+        ],
+        "answer": 1,
+        "explanation": "Il permet d'obtenir de bons résultats sans des millions d'exemples."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Le deep learning est toujours le meilleur choix, quel que soit le problème.",
+        "answer": false,
+        "explanation": "Faux. Sur des données en tableau modestes ou quand l'explicabilité est cruciale, les méthodes classiques sont souvent préférables."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Qu'est-ce qu'une « baseline » dans un projet IA ?",
+        "options": [
+          "Le budget maximal",
+          "La solution la plus simple possible, qui sert de point de comparaison",
+          "La date de fin",
+          "Le nom du modèle"
+        ],
+        "answer": 1,
+        "explanation": "Elle permet de juger si une solution plus complexe apporte vraiment quelque chose."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Ton entreprise veut traduire ses documents techniques. Quelle approche privilégier en premier ?",
+        "options": [
+          "Construire un modèle de traduction de zéro",
+          "Tester des services de traduction existants sur un échantillon de documents",
+          "Recruter dix chercheurs",
+          "Abandonner l'idée"
+        ],
+        "answer": 1,
+        "explanation": "Un besoin courant : commence par l'existant, et n'envisage du sur-mesure que si c'est insuffisant."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "cours",
+      "title": "AI for Everyone — Andrew Ng",
+      "description": "Un cours en ligne pensé pour les non-techniciens et les managers, sur la façon de choisir et piloter des projets IA. En anglais, avec sous-titres.",
+      "url": "https://www.coursera.org/learn/ai-for-everyone",
+      "lang": "en"
+    }
+  ]
+}

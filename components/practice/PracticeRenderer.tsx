@@ -1,5 +1,6 @@
 "use client";
 
+import { InlineMarkdown } from "@/components/ui/Markdown";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { Practice } from "@/content/schema";
@@ -10,6 +11,8 @@ import { Markdown } from "@/components/ui/Markdown";
 import { ChatJudge } from "./ChatJudge";
 import { DragToBucket } from "./DragToBucket";
 import { NeuronPlayground } from "./NeuronPlayground";
+import { Scenario } from "./Scenario";
+import { SliderExplorer } from "./SliderExplorer";
 import { SwipeSort } from "./SwipeSort";
 import { TimelineOrder } from "./TimelineOrder";
 
@@ -49,7 +52,7 @@ export function PracticeRenderer({ practice, seed, accent, onComplete, onProgres
         <p className="text-xs font-bold uppercase tracking-widest" style={{ color: accent }}>
           À toi de jouer
         </p>
-        <h2 className="text-2xl font-extrabold leading-tight sm:text-[26px]">{practice.title}</h2>
+        <h2 className="text-2xl font-extrabold leading-tight sm:text-[26px]"><InlineMarkdown text={practice.title} /></h2>
         <Markdown text={practice.intro} className="text-[16px] leading-relaxed text-ink-soft" />
         <div className="flex items-start gap-2 rounded-2xl border-2 border-dashed px-4 py-3 text-[15px] font-medium" style={{ borderColor: `color-mix(in srgb, ${accent} 40%, white)` }}>
           <span aria-hidden>👉</span>
@@ -62,6 +65,8 @@ export function PracticeRenderer({ practice, seed, accent, onComplete, onProgres
       {practice.type === "timeline-order" && <TimelineOrder practice={practice} {...common} />}
       {practice.type === "neuron-playground" && <NeuronPlayground practice={practice} {...common} />}
       {practice.type === "chat-judge" && <ChatJudge practice={practice} {...common} />}
+      {practice.type === "scenario" && <Scenario practice={practice} {...common} />}
+      {practice.type === "slider-explorer" && <SliderExplorer practice={practice} {...common} />}
 
       <AnimatePresence>
         {solved && (
@@ -78,7 +83,7 @@ export function PracticeRenderer({ practice, seed, accent, onComplete, onProgres
               <p className="flex items-center gap-2 font-display text-sm font-extrabold uppercase tracking-wider text-coral-dark">
                 <span aria-hidden>📌</span> À retenir pour ton projet
               </p>
-              <p className="mt-2 text-[16px] leading-relaxed text-ink">{practice.pmTakeaway}</p>
+              <p className="mt-2 text-[16px] leading-relaxed text-ink"><InlineMarkdown text={practice.pmTakeaway} /></p>
             </div>
             <Button block size="lg" onClick={onComplete} colors={{ face: accent, edge: `color-mix(in srgb, ${accent} 65%, #1D1B33)` }}>
               Continuer vers les exemples

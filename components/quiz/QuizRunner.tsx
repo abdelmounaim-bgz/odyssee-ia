@@ -1,5 +1,6 @@
 "use client";
 
+import { InlineMarkdown } from "@/components/ui/Markdown";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { Question, Quiz } from "@/content/schema";
@@ -181,7 +182,7 @@ export function QuizRunner({ quiz, seed, accent, onPass, onReviewTheory, onProgr
             }
             transition={{ duration: 0.45 }}
           >
-            <h2 className="text-xl font-extrabold leading-snug">{question.prompt}</h2>
+            <h2 className="text-xl font-extrabold leading-snug"><InlineMarkdown text={question.prompt} /></h2>
             {question.type === "mcq" && <Mcq question={question} {...common} />}
             {question.type === "truefalse" && <TrueFalse question={question} {...common} />}
             {question.type === "match" && <Match question={question} {...common} />}
@@ -203,7 +204,7 @@ export function QuizRunner({ quiz, seed, accent, onPass, onReviewTheory, onProgr
                 </Button>
               }
             >
-              {question.explanation}
+              <InlineMarkdown text={question.explanation} />
             </Feedback>
           ) : (
             <motion.div key="check" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>

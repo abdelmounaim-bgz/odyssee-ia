@@ -1,0 +1,218 @@
+{
+  "id": "u02-l04",
+  "unitId": "u02",
+  "kind": "checkpoint",
+  "title": "Checkpoint : l'IA symbolique",
+  "subtitle": "Fais le point sur l'âge d'or des règles",
+  "durationMin": 10,
+  "xp": 40,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "On fait le point !",
+      "body": "Tu viens de traverser l'âge d'or de l'IA symbolique. Récapitulons avant d'affronter… le premier hiver.",
+      "mascot": {
+        "mood": "celebrating",
+        "line": "Bravo, logicien·ne !"
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "📜",
+          "🧩",
+          "🏆"
+        ]
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Trois idées clés",
+      "body": "1️⃣ L'intelligence peut être simulée par des **symboles et des règles**.\n\n2️⃣ Résoudre un problème, c'est **chercher** dans un arbre de possibilités, guidé par des heuristiques.\n\n3️⃣ Paraître intelligent ne veut pas dire comprendre : c'est l'**effet ELIZA**."
+    },
+    {
+      "id": "t3",
+      "title": "Les limites qui arrivent",
+      "body": "Les règles marchent dans des mondes bien définis (jeux, logique, calculs). Mais le monde réel est flou, ambigu, infini. Et les promesses des années 1960 commencent à coûter cher…",
+      "mascot": {
+        "mood": "thinking"
+      },
+      "visual": {
+        "kind": "comparison",
+        "left": {
+          "title": "Ce qui marche",
+          "points": [
+            "Jeux",
+            "Logique",
+            "Calculs et grilles"
+          ]
+        },
+        "right": {
+          "title": "Ce qui coince",
+          "points": [
+            "Perception",
+            "Langage réel",
+            "Bon sens"
+          ]
+        }
+      }
+    }
+  ],
+  "practice": {
+    "type": "timeline-order",
+    "title": "La chronologie des règles",
+    "intro": "Six moments de l'IA symbolique se sont mélangés.",
+    "instructions": "Classe-les du plus ancien au plus récent, puis vérifie.",
+    "events": [
+      {
+        "id": "ev1",
+        "year": 1957,
+        "title": "General Problem Solver",
+        "description": "Newell et Simon veulent un programme capable de résoudre tout problème bien formulé."
+      },
+      {
+        "id": "ev2",
+        "year": 1958,
+        "title": "LISP",
+        "description": "John McCarthy crée le langage qui dominera l'IA pendant des décennies."
+      },
+      {
+        "id": "ev3",
+        "year": 1959,
+        "title": "« Machine learning »",
+        "description": "Arthur Samuel popularise l'expression avec son programme de dames."
+      },
+      {
+        "id": "ev4",
+        "year": 1966,
+        "title": "ELIZA",
+        "description": "Joseph Weizenbaum présente son chatbot psychothérapeute."
+      },
+      {
+        "id": "ev5",
+        "year": 1972,
+        "title": "Prolog",
+        "description": "Alain Colmerauer crée à Marseille un langage de programmation logique."
+      },
+      {
+        "id": "ev6",
+        "year": 1997,
+        "title": "Deep Blue",
+        "description": "La machine d'IBM bat Garry Kasparov aux échecs."
+      }
+    ],
+    "successMessage": "Parfait ! Tu maîtrises la chronologie de l'IA symbolique.",
+    "pmTakeaway": "L'IA symbolique n'a pas disparu : elle vit dans les moteurs de règles, les algorithmes de planification et de recherche. Dans un projet, c'est souvent la brique la plus fiable et la plus simple à auditer."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Règles + apprentissage : le meilleur des deux mondes",
+      "sector": "Industrie",
+      "emoji": "🏭",
+      "story": "Dans une usine, un modèle d'IA prédit les pannes des machines à partir des capteurs. Mais des règles strictes encadrent ses décisions : « SI la température dépasse 90 °C, ALORS arrêt immédiat, quoi que dise le modèle ». Les règles garantissent la sécurité, le modèle apporte la finesse.",
+      "pmAngle": "Les règles sont parfaites pour poser des garde-fous autour d'un modèle d'IA. Identifie dès le cadrage les « lignes rouges » qui ne doivent jamais dépendre d'une prédiction."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "order",
+        "id": "q1",
+        "prompt": "Remets ces événements dans l'ordre.",
+        "items": [
+          "LISP",
+          "ELIZA",
+          "Prolog",
+          "Deep Blue bat Kasparov"
+        ],
+        "explanation": "1958, 1966, 1972, 1997."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Quel est le principe d'un système à base de règles ?",
+        "options": [
+          "Apprendre à partir d'exemples",
+          "Appliquer des règles « SI… ALORS… » à des faits",
+          "Imiter le cerveau",
+          "Tirer des réponses au hasard"
+        ],
+        "answer": 1,
+        "explanation": "Faits + règles → conclusion."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "ELIZA comprenait le sens des phrases de ses utilisateurs.",
+        "answer": false,
+        "explanation": "Faux. Elle repérait des mots-clés et reformulait."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Qu'est-ce que l'explosion combinatoire ?",
+        "options": [
+          "Une panne d'ordinateur",
+          "La croissance vertigineuse du nombre de possibilités à explorer",
+          "Un type de bug",
+          "Une méthode de calcul rapide"
+        ],
+        "answer": 1,
+        "explanation": "Chaque choix multiplie les possibilités : on ne peut plus tout explorer."
+      },
+      {
+        "type": "match",
+        "id": "q5",
+        "prompt": "Associe chaque personne à sa contribution.",
+        "pairs": [
+          {
+            "left": "Joseph Weizenbaum",
+            "right": "ELIZA"
+          },
+          {
+            "left": "Arthur Samuel",
+            "right": "Programme de dames qui apprend"
+          },
+          {
+            "left": "Alain Colmerauer",
+            "right": "Prolog"
+          },
+          {
+            "left": "Newell et Simon",
+            "right": "General Problem Solver"
+          }
+        ],
+        "explanation": "Quatre contributions de l'âge d'or symbolique."
+      },
+      {
+        "type": "mcq",
+        "id": "q6",
+        "prompt": "Pour quel type de tâche les règles sont-elles le plus adaptées ?",
+        "options": [
+          "Reconnaître des émotions sur un visage",
+          "Appliquer une politique tarifaire précise",
+          "Comprendre l'humour",
+          "Reconnaître des chansons"
+        ],
+        "answer": 1,
+        "explanation": "Une politique claire et stable se traduit très bien en règles explicables."
+      },
+      {
+        "type": "truefalse",
+        "id": "q7",
+        "prompt": "Des règles peuvent servir de garde-fous autour d'un modèle d'IA qui apprend.",
+        "answer": true,
+        "explanation": "Vrai. C'est une pratique courante pour garantir la sécurité et la conformité."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "livre",
+      "title": "L'intelligence artificielle n'existe pas — Luc Julia",
+      "description": "Pour prendre du recul sur les promesses de l'IA, d'hier comme d'aujourd'hui.",
+      "lang": "fr"
+    }
+  ]
+}

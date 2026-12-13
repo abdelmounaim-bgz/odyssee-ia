@@ -1,5 +1,6 @@
 "use client";
 
+import { InlineMarkdown } from "@/components/ui/Markdown";
 import { motion } from "motion/react";
 import { useEffect, useId } from "react";
 import type { MascotMood } from "@/content/schema";
@@ -314,7 +315,7 @@ export function NovaSays({
             side === "left" ? "rounded-bl-md" : "rounded-br-md"
           } ${speaking ? "border-primary/40" : "border-line"}`}
         >
-          {line}
+          <InlineMarkdown text={line} />
           {voiceId && canSpeak && (
             <button
               type="button"

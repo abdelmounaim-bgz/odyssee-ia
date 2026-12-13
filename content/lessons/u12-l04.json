@@ -1,0 +1,246 @@
+{
+  "id": "u12-l04",
+  "unitId": "u12",
+  "kind": "lesson",
+  "title": "Les hallucinations",
+  "subtitle": "Quand l'IA invente avec aplomb",
+  "durationMin": 13,
+  "xp": 30,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Plausible, mais faux",
+      "body": "Un LLM peut inventer une référence, un chiffre, une citation ou une loi, et l'énoncer avec la même assurance qu'un fait exact. On appelle ça une **hallucination**.",
+      "mascot": {
+        "mood": "surprised",
+        "line": "Le plus dangereux : ça a l'air parfaitement crédible."
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🤖",
+          "📚",
+          "❌"
+        ],
+        "caption": "Une source qui n'existe pas, citée avec assurance"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Pourquoi ça arrive",
+      "body": "Le modèle génère le texte **le plus plausible**, pas le texte vérifié. Quand il ne « sait » pas, il ne se tait pas toujours : il complète avec quelque chose qui ressemble à une bonne réponse.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "L'avocat et les fausses jurisprudences",
+      "body": "En 2023, à New York, un avocat dépose un mémoire citant plusieurs décisions de justice… inventées par ChatGPT. Le juge découvre la supercherie, et les avocats sont sanctionnés d'une amende de 5 000 dollars.",
+      "visual": {
+        "kind": "keyfact",
+        "value": "2023",
+        "label": "Des jurisprudences inventées citées devant un tribunal"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Les zones à risque",
+      "body": "Les hallucinations sont plus fréquentes sur les **chiffres précis**, les **références et sources**, les **événements récents**, les **sujets pointus** ou locaux, et certains **calculs**. Elles sont plus rares quand le modèle travaille sur un texte que tu lui fournis.",
+      "visual": {
+        "kind": "comparison",
+        "left": {
+          "title": "Risque plus élevé",
+          "points": [
+            "Chiffres et dates précis",
+            "Références, citations",
+            "Actualité récente"
+          ]
+        },
+        "right": {
+          "title": "Risque plus faible",
+          "points": [
+            "Reformuler ton texte",
+            "Résumer un document fourni",
+            "Brainstormer des idées"
+          ]
+        }
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Les parades",
+      "body": "Fournis les **sources** au modèle plutôt que de lui demander de s'en souvenir. Demande-lui de **citer** les passages utilisés. Autorise-le à répondre « je ne sais pas ». Et surtout : **vérifie** tout ce qui compte.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Fais-moi confiance… mais vérifie !"
+      }
+    }
+  ],
+  "practice": {
+    "type": "swipe-sort",
+    "title": "Risque d'hallucination ?",
+    "intro": "Toutes les demandes ne présentent pas le même risque d'hallucination.",
+    "instructions": "Glisse à droite si le risque est élevé, à gauche s'il est faible.",
+    "leftLabel": "Risque faible",
+    "rightLabel": "Risque élevé",
+    "cards": [
+      {
+        "id": "c1",
+        "emoji": "✏️",
+        "text": "Reformuler un paragraphe que tu as fourni",
+        "answer": "left",
+        "feedback": "Faible : le modèle travaille sur ton texte, sans rien inventer de factuel."
+      },
+      {
+        "id": "c2",
+        "emoji": "⚖️",
+        "text": "Lister les décisions de justice sur un point de droit précis",
+        "answer": "right",
+        "feedback": "Élevé : c'est exactement le piège de l'avocat new-yorkais."
+      },
+      {
+        "id": "c3",
+        "emoji": "📄",
+        "text": "Résumer un document que tu as joint",
+        "answer": "left",
+        "feedback": "Plutôt faible : la source est fournie. Relis quand même les points clés."
+      },
+      {
+        "id": "c4",
+        "emoji": "💰",
+        "text": "Donner le chiffre d'affaires exact d'une PME locale en 2024",
+        "answer": "right",
+        "feedback": "Élevé : chiffre précis sur une entreprise peu connue. Le modèle risque d'inventer."
+      },
+      {
+        "id": "c5",
+        "emoji": "💡",
+        "text": "Proposer des idées de titres pour une présentation",
+        "answer": "left",
+        "feedback": "Faible : il n'y a pas de « bonne réponse » factuelle à inventer."
+      },
+      {
+        "id": "c6",
+        "emoji": "🔬",
+        "text": "Fournir les références d'articles scientifiques sur un sujet",
+        "answer": "right",
+        "feedback": "Élevé : les fausses références bibliographiques sont un grand classique."
+      },
+      {
+        "id": "c7",
+        "emoji": "🔤",
+        "text": "Corriger l'orthographe d'un mail",
+        "answer": "left",
+        "feedback": "Faible : une tâche de forme sur ton propre texte."
+      },
+      {
+        "id": "c8",
+        "emoji": "🗞️",
+        "text": "Raconter l'actualité d'hier, sans accès au web",
+        "answer": "right",
+        "feedback": "Élevé : ses connaissances s'arrêtent à une date. Sans recherche web, il risque d'inventer."
+      },
+      {
+        "id": "c9",
+        "emoji": "🌍",
+        "text": "Traduire un texte que tu as fourni",
+        "answer": "left",
+        "feedback": "Faible : la source est là. Fais relire les documents importants par un natif."
+      }
+    ],
+    "successMessage": "Bravo ! Tu sais repérer les situations où il faut redoubler de vigilance.",
+    "pmTakeaway": "Dans tes projets, classe les usages selon leur risque d'hallucination et leur impact en cas d'erreur. Plus les deux sont élevés, plus il faut de sources fournies et de vérification humaine."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "L'affaire des fausses jurisprudences",
+      "sector": "Juridique",
+      "emoji": "⚖️",
+      "story": "Dans un litige contre une compagnie aérienne, un avocat new-yorkais utilise ChatGPT pour ses recherches. Le mémoire cite des décisions avec des noms, des dates et des extraits… qui n'existent pas. Interrogé, l'outil avait même assuré que les décisions étaient réelles. Le tribunal sanctionne les avocats.",
+      "pmAngle": "La responsabilité reste toujours humaine. Pour tout usage à fort enjeu, définis clairement qui vérifie quoi avant qu'un contenu généré ne soit utilisé."
+    },
+    {
+      "id": "e2",
+      "title": "Le chatbot qui inventait une politique",
+      "sector": "Transport aérien",
+      "emoji": "✈️",
+      "story": "Au Canada, le chatbot d'une compagnie aérienne explique à un client qu'il peut demander après coup un tarif réduit pour deuil. C'est faux. En 2024, un tribunal donne raison au client : la compagnie est responsable des informations données par son chatbot, comme de celles de son site.",
+      "pmAngle": "Ce que dit ton chatbot engage ton entreprise. Limite-le aux informations issues de sources validées et prévois une escalade vers un humain pour les cas sensibles."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Qu'est-ce qu'une hallucination d'IA ?",
+        "options": [
+          "Un bug qui fait planter le logiciel",
+          "Une information inventée mais présentée de façon plausible",
+          "Une image floue",
+          "Un modèle trop lent"
+        ],
+        "answer": 1,
+        "explanation": "Le modèle génère du plausible, pas forcément du vrai."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Pourquoi les LLM hallucinent-ils ?",
+        "options": [
+          "Ils mentent volontairement",
+          "Ils génèrent le texte le plus plausible, sans vérification interne des faits",
+          "Ils sont mal branchés",
+          "Ils manquent d'électricité"
+        ],
+        "answer": 1,
+        "explanation": "Plausible ne veut pas dire vérifié."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Une entreprise peut être tenue responsable de fausses informations données par son chatbot.",
+        "answer": true,
+        "explanation": "Vrai, comme l'a montré la décision canadienne de 2024."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Laquelle de ces demandes présente le plus grand risque d'hallucination ?",
+        "options": [
+          "Reformuler ton propre texte",
+          "Fournir des références bibliographiques précises",
+          "Proposer des idées de slogans",
+          "Corriger l'orthographe"
+        ],
+        "answer": 1,
+        "explanation": "Références et chiffres précis sont les zones à plus haut risque."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Quelle est la meilleure parade contre les hallucinations ?",
+        "options": [
+          "Poser la question plus fort",
+          "Fournir les sources au modèle, lui demander de les citer, et vérifier",
+          "Utiliser une température très élevée",
+          "Ne jamais utiliser l'IA"
+        ],
+        "answer": 1,
+        "explanation": "Sources fournies, citations et vérification humaine."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Hallucination (intelligence artificielle) — Wikipédia",
+      "description": "Les causes, exemples et parades.",
+      "url": "https://fr.wikipedia.org/wiki/Hallucination_(intelligence_artificielle)",
+      "lang": "fr"
+    }
+  ]
+}

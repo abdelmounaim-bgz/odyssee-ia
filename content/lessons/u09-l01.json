@@ -1,0 +1,252 @@
+{
+  "id": "u09-l01",
+  "unitId": "u09",
+  "kind": "lesson",
+  "title": "Les réseaux de neurones profonds",
+  "subtitle": "Empiler les couches pour apprendre des choses complexes",
+  "durationMin": 13,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Le retour des neurones",
+      "body": "Grâce à la rétropropagation (1986), on sait enfin entraîner des réseaux à **plusieurs couches**. Quand il y en a beaucoup, on parle de réseau **profond**, d'où le nom de **deep learning**.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Les neurones de 1943 font leur grand retour, en version XXL !"
+      },
+      "visual": {
+        "kind": "diagram",
+        "diagram": "neural-network"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Des couches qui se spécialisent",
+      "body": "Dans un réseau qui reconnaît des visages, les premières couches détectent des **bords**, les suivantes des **formes**, puis des **parties** (yeux, nez), et la dernière reconnaît le **visage**.\n\nPersonne ne le leur a demandé : cette organisation émerge de l'apprentissage.",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "🟦",
+            "label": "Pixels"
+          },
+          {
+            "emoji": "📐",
+            "label": "Bords"
+          },
+          {
+            "emoji": "⭕",
+            "label": "Formes"
+          },
+          {
+            "emoji": "👁️",
+            "label": "Parties"
+          },
+          {
+            "emoji": "🙂",
+            "label": "Visage"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t3",
+      "title": "La rétropropagation, en image",
+      "body": "Quand le réseau se trompe, l'erreur est renvoyée de la sortie vers l'entrée, couche par couche. Chaque poids reçoit sa part de responsabilité et s'ajuste un peu.\n\nComme un débrief d'équipe où chacun comprend ce qu'il aurait pu faire mieux.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Yann LeCun et les chèques",
+      "body": "À la fin des années 1980, le Français **Yann LeCun**, aux laboratoires Bell, conçoit des réseaux **convolutifs** capables de lire des chiffres manuscrits. Dans les années 1990, ils lisent une part importante des chèques aux États-Unis.",
+      "visual": {
+        "kind": "keyfact",
+        "value": "1989",
+        "label": "Les réseaux convolutifs lisent les chiffres manuscrits"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Les trois obstinés",
+      "body": "Pendant des années, peu de gens croient aux réseaux profonds. Trois chercheurs persévèrent : **Geoffrey Hinton**, **Yann LeCun** et **Yoshua Bengio**. Ils recevront ensemble le prix Turing 2018, l'équivalent du Nobel en informatique.",
+      "mascot": {
+        "mood": "thinking",
+        "line": "La persévérance paie… parfois au bout de trente ans."
+      }
+    }
+  ],
+  "practice": {
+    "type": "slider-explorer",
+    "title": "À l'intérieur du réseau",
+    "intro": "Un réseau profond reconnaît des visages. Explore ce que « voit » chaque couche.",
+    "instructions": "Avance couche par couche, de l'entrée vers la sortie.",
+    "sliderLabel": "Couche du réseau",
+    "states": [
+      {
+        "value": "Entrée",
+        "title": "Les pixels bruts",
+        "description": "Pour le réseau, l'image n'est qu'une grille de nombres : la luminosité et la couleur de chaque pixel.",
+        "mood": "warning",
+        "metrics": [
+          {
+            "label": "Niveau d'abstraction",
+            "value": 5,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "value": "Couche 1",
+        "title": "Les bords",
+        "description": "Les neurones réagissent aux contours : lignes horizontales, verticales, diagonales, changements de contraste.",
+        "mood": "warning",
+        "metrics": [
+          {
+            "label": "Niveau d'abstraction",
+            "value": 25,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "value": "Couche 2",
+        "title": "Les formes",
+        "description": "En combinant les bords, le réseau repère des courbes, des coins, des cercles, des textures.",
+        "mood": "warning",
+        "metrics": [
+          {
+            "label": "Niveau d'abstraction",
+            "value": 50,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "value": "Couche 3",
+        "title": "Les parties du visage",
+        "description": "Les formes s'assemblent : des neurones s'activent pour des yeux, un nez, une bouche, une oreille.",
+        "mood": "good",
+        "metrics": [
+          {
+            "label": "Niveau d'abstraction",
+            "value": 75,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "value": "Sortie",
+        "title": "Le visage reconnu",
+        "description": "La dernière couche combine les parties : « c'est un visage », voire « c'est le visage d'Amina ».",
+        "mood": "good",
+        "metrics": [
+          {
+            "label": "Niveau d'abstraction",
+            "value": 100,
+            "max": 100
+          }
+        ]
+      }
+    ],
+    "question": {
+      "prompt": "Quelle couche reconnaît des parties du visage comme les yeux ou le nez ?",
+      "correctState": 3,
+      "feedback": "Exact : la couche 3 assemble les formes en parties du visage. Chaque couche construit sur la précédente, du plus simple au plus abstrait."
+    },
+    "successMessage": "Tu as voyagé à l'intérieur d'un réseau de neurones profond !",
+    "pmTakeaway": "La force du deep learning : il découvre lui-même les bons indices dans des données brutes (images, sons, textes), là où le machine learning classique demande qu'on les lui prépare. Sa faiblesse : il faut beaucoup de données, et ses décisions sont difficiles à expliquer."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "La lecture automatique des chèques",
+      "sector": "Banque",
+      "emoji": "🧾",
+      "story": "Dans les années 1990, un système fondé sur les réseaux convolutifs de LeCun est déployé pour lire les montants des chèques. Pendant des années, il traite une part importante des chèques émis aux États-Unis, bien avant que le deep learning ne devienne célèbre.",
+      "pmAngle": "Une technologie peut être utile et rentable dans un usage précis bien avant de devenir à la mode. Cherche les usages ciblés où elle est déjà mature."
+    },
+    {
+      "id": "e2",
+      "title": "La reconnaissance vocale fait un bond",
+      "sector": "Tech",
+      "emoji": "🎙️",
+      "story": "Vers 2010-2012, les grands groupes technologiques remplacent les anciens systèmes de reconnaissance vocale par des réseaux profonds. Les taux d'erreur chutent nettement, ouvrant la voie aux assistants vocaux et aux sous-titres automatiques.",
+      "pmAngle": "Quand une nouvelle approche fait chuter les erreurs de façon spectaculaire, des usages jusque-là impossibles deviennent viables. Garde une veille sur les cas d'usage que tu avais écartés."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Pourquoi parle-t-on de deep learning ?",
+        "options": [
+          "Parce qu'il est très difficile",
+          "Parce que les réseaux ont de nombreuses couches",
+          "Parce qu'il fonctionne sous l'eau",
+          "Parce qu'il est très ancien"
+        ],
+        "answer": 1,
+        "explanation": "« Profond » fait référence au nombre de couches."
+      },
+      {
+        "type": "order",
+        "id": "q2",
+        "prompt": "Dans un réseau qui reconnaît des visages, remets dans l'ordre ce que détectent les couches.",
+        "items": [
+          "Bords",
+          "Formes",
+          "Parties du visage",
+          "Visage complet"
+        ],
+        "explanation": "Du plus simple au plus abstrait."
+      },
+      {
+        "type": "mcq",
+        "id": "q3",
+        "prompt": "Qu'a permis la rétropropagation ?",
+        "options": [
+          "D'entraîner des réseaux à plusieurs couches",
+          "De stocker plus de données",
+          "De rendre les ordinateurs plus rapides",
+          "De traduire des textes"
+        ],
+        "answer": 0,
+        "explanation": "Elle répartit l'erreur entre toutes les couches pour ajuster chaque poids."
+      },
+      {
+        "type": "truefalse",
+        "id": "q4",
+        "prompt": "Yann LeCun, Geoffrey Hinton et Yoshua Bengio ont reçu ensemble le prix Turing.",
+        "answer": true,
+        "explanation": "Vrai, le prix Turing 2018, pour leurs travaux sur le deep learning."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Quelle est une limite importante du deep learning pour un projet ?",
+        "options": [
+          "Il ne marche pas sur les images",
+          "Il demande beaucoup de données et ses décisions sont difficiles à expliquer",
+          "Il est interdit en Europe",
+          "Il ne fonctionne qu'en anglais"
+        ],
+        "answer": 1,
+        "explanation": "Données, calcul et explicabilité sont les trois points à anticiper."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "vidéo",
+      "title": "Neural Networks — 3Blue1Brown",
+      "description": "Une série de vidéos animées, magnifiques et très claires, sur le fonctionnement des réseaux de neurones. En anglais.",
+      "url": "https://www.3blue1brown.com/topics/neural-networks",
+      "lang": "en"
+    }
+  ]
+}

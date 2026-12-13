@@ -1,5 +1,6 @@
 "use client";
 
+import { InlineMarkdown } from "@/components/ui/Markdown";
 import { AnimatePresence, motion, useMotionValue, useTransform, type PanInfo } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { SwipeSort as SwipeSortData } from "@/content/schema";
@@ -111,7 +112,7 @@ export function SwipeSort({ practice, seed, accent, onSolved, onProgress }: Prac
                 Réponse : {feedback.card.answer === "left" ? practice.leftLabel : practice.rightLabel}. La carte reviendra à la fin.
               </p>
             )}
-            {feedback.card.feedback}
+            <InlineMarkdown text={feedback.card.feedback} />
           </Feedback>
         ) : (
           <motion.div key="buttons" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="grid grid-cols-2 gap-3">
@@ -174,7 +175,7 @@ function SwipeCard({
       aria-hidden={!isTop}
     >
       {card.emoji && <span className="text-5xl" aria-hidden>{card.emoji}</span>}
-      <p className="font-display text-xl font-bold leading-snug">{card.text}</p>
+      <p className="font-display text-xl font-bold leading-snug"><InlineMarkdown text={card.text} /></p>
       {isTop && (
         <>
           <motion.span

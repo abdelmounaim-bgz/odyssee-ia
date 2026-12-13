@@ -1,5 +1,6 @@
 "use client";
 
+import { InlineMarkdown } from "@/components/ui/Markdown";
 import { useState } from "react";
 import { CheckIcon, CloseIcon } from "@/components/ui/Icons";
 import type { QuestionOf, QuestionProps } from "./types";
@@ -80,7 +81,9 @@ export function OptionButton({
       >
         {state === "correct" ? <CheckIcon size={16} strokeWidth={3} /> : state === "wrong" ? <CloseIcon size={14} strokeWidth={3} /> : label}
       </span>
-      <span className="flex-1">{text}</span>
+      <span className="flex-1">
+        <InlineMarkdown text={text} />
+      </span>
       {state === "correct" && <span className="sr-only">(bonne réponse)</span>}
       {state === "wrong" && <span className="sr-only">(ta réponse, incorrecte)</span>}
     </button>

@@ -1,0 +1,269 @@
+{
+  "id": "u04-l01",
+  "unitId": "u04",
+  "kind": "lesson",
+  "title": "MYCIN et les experts en boîte",
+  "subtitle": "Mettre le savoir d'un spécialiste dans un ordinateur",
+  "durationMin": 13,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Changer d'ambition",
+      "body": "Après le premier hiver, les chercheurs changent de cap. Fini l'intelligence générale : on vise un **domaine précis**, et on y met tout le savoir d'un **expert humain**.\n\nC'est l'ère des **systèmes experts**.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Petit domaine, grande expertise : c'est la nouvelle stratégie."
+      },
+      "visual": {
+        "kind": "comparison",
+        "left": {
+          "title": "Avant",
+          "points": [
+            "Intelligence générale",
+            "Résoudre tout problème"
+          ]
+        },
+        "right": {
+          "title": "Systèmes experts",
+          "points": [
+            "Un domaine précis",
+            "Le savoir d'un spécialiste"
+          ]
+        }
+      }
+    },
+    {
+      "id": "t2",
+      "title": "MYCIN, le médecin numérique",
+      "body": "Au début des années 1970, à Stanford, **MYCIN** aide à identifier les bactéries responsables d'infections graves et à recommander des antibiotiques. Il repose sur environ **600 règles** rédigées avec des médecins infectiologues.",
+      "visual": {
+        "kind": "keyfact",
+        "value": "≈ 600",
+        "label": "Règles médicales dans MYCIN"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Raisonner avec l'incertitude",
+      "body": "La médecine est rarement certaine. MYCIN attribue donc à ses conclusions des **facteurs de certitude** : « infection probable à 70 % ».\n\nEt il sait **expliquer** son raisonnement : quelles règles l'ont mené à cette recommandation.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Comment c'est construit",
+      "body": "Un système expert a trois briques : une **base de connaissances** (faits et règles), un **moteur d'inférence** qui enchaîne les règles, et une **interface** qui pose des questions et explique les réponses.",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "🗣️",
+            "label": "Interface : questions"
+          },
+          {
+            "emoji": "⚙️",
+            "label": "Moteur d'inférence"
+          },
+          {
+            "emoji": "📚",
+            "label": "Base de connaissances"
+          },
+          {
+            "emoji": "💡",
+            "label": "Recommandation expliquée"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Bon… mais jamais utilisé",
+      "body": "Lors d'une évaluation en 1979, les recommandations de MYCIN sont jugées aussi bonnes, voire meilleures, que celles de plusieurs spécialistes. Pourtant, il ne sera jamais utilisé en routine à l'hôpital : questions de responsabilité, d'intégration dans le travail des médecins, d'informatique de l'époque.",
+      "mascot": {
+        "mood": "surprised",
+        "line": "Une bonne technologie ne suffit pas : il faut qu'elle s'intègre dans le travail réel."
+      }
+    }
+  ],
+  "practice": {
+    "type": "drag-to-bucket",
+    "title": "Démonte un système expert",
+    "intro": "Voici des éléments d'un système expert médical, mélangés. À toi de les remettre à leur place.",
+    "instructions": "Range chaque élément dans la bonne brique du système.",
+    "layout": "columns",
+    "buckets": [
+      {
+        "id": "faits",
+        "label": "Base de faits",
+        "emoji": "📋"
+      },
+      {
+        "id": "regles",
+        "label": "Base de règles",
+        "emoji": "📜"
+      },
+      {
+        "id": "moteur",
+        "label": "Moteur d'inférence",
+        "emoji": "⚙️"
+      },
+      {
+        "id": "interface",
+        "label": "Interface",
+        "emoji": "🗣️"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "text": "Le patient a 39 °C de fièvre",
+        "bucket": "faits",
+        "feedback": "Une information sur le cas étudié : c'est un fait."
+      },
+      {
+        "id": "i2",
+        "text": "Le patient est allergique à la pénicilline",
+        "bucket": "faits",
+        "feedback": "Un fait propre à ce patient."
+      },
+      {
+        "id": "i3",
+        "text": "SI fièvre ET raideur de la nuque ALORS suspicion de méningite",
+        "bucket": "regles",
+        "feedback": "Un savoir général, valable pour tous les patients : c'est une règle."
+      },
+      {
+        "id": "i4",
+        "text": "SI allergie à la pénicilline ALORS exclure la pénicilline",
+        "bucket": "regles",
+        "feedback": "Une règle de prudence issue de l'expertise médicale."
+      },
+      {
+        "id": "i5",
+        "text": "Enchaîne les règles pour aboutir à une recommandation",
+        "bucket": "moteur",
+        "feedback": "C'est le rôle du moteur d'inférence : raisonner avec les faits et les règles."
+      },
+      {
+        "id": "i6",
+        "text": "Choisit quelle règle appliquer en premier",
+        "bucket": "moteur",
+        "feedback": "Le moteur organise le raisonnement."
+      },
+      {
+        "id": "i7",
+        "text": "Pose des questions au médecin à l'écran",
+        "bucket": "interface",
+        "feedback": "L'interface fait le lien avec l'utilisateur."
+      },
+      {
+        "id": "i8",
+        "text": "Explique pourquoi tel antibiotique est recommandé",
+        "bucket": "interface",
+        "feedback": "Le module d'explication rend le raisonnement compréhensible pour l'utilisateur."
+      }
+    ],
+    "successMessage": "Parfait ! Tu connais l'architecture d'un système expert.",
+    "pmTakeaway": "Séparer le savoir (les règles) de la mécanique (le moteur) permet de faire évoluer l'un sans toucher à l'autre. C'est toujours un bon principe d'architecture pour tes projets."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "XCON, le système expert rentable",
+      "sector": "Informatique",
+      "emoji": "🖥️",
+      "story": "En 1980, le constructeur DEC déploie XCON pour configurer les commandes de ses ordinateurs : quels câbles, quelles cartes, quels composants. Les erreurs de configuration chutent et l'entreprise estime économiser des dizaines de millions de dollars par an. C'est l'un des premiers grands succès commerciaux de l'IA.",
+      "pmAngle": "XCON a réussi parce qu'il ciblait un problème précis, coûteux et bien délimité, avec un gain facile à mesurer. Un excellent modèle pour choisir un premier cas d'usage IA."
+    },
+    {
+      "id": "e2",
+      "title": "DENDRAL, le chimiste",
+      "sector": "Chimie",
+      "emoji": "🧪",
+      "story": "Dès 1965, à Stanford, DENDRAL aide les chimistes à identifier la structure de molécules à partir de leurs mesures. Considéré comme le premier système expert, il a montré que capturer le savoir d'experts dans un domaine étroit pouvait donner des résultats de haut niveau.",
+      "pmAngle": "Un domaine étroit, des experts disponibles et des données fiables : ce trio reste la recette d'un projet IA à fort taux de réussite."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Quelle est l'idée centrale d'un système expert ?",
+        "options": [
+          "Créer une intelligence générale",
+          "Capturer le savoir d'un expert humain dans un domaine précis",
+          "Apprendre à partir d'images",
+          "Remplacer tous les médecins"
+        ],
+        "answer": 1,
+        "explanation": "Un domaine étroit et le savoir d'un spécialiste, formalisé en règles."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Que faisait MYCIN ?",
+        "options": [
+          "Il jouait aux échecs",
+          "Il aidait à identifier des bactéries et à recommander des antibiotiques",
+          "Il traduisait des textes",
+          "Il configurait des ordinateurs"
+        ],
+        "answer": 1,
+        "explanation": "MYCIN était spécialisé dans les infections graves."
+      },
+      {
+        "type": "match",
+        "id": "q3",
+        "prompt": "Associe chaque brique à son rôle.",
+        "pairs": [
+          {
+            "left": "Base de connaissances",
+            "right": "Contient les faits et les règles"
+          },
+          {
+            "left": "Moteur d'inférence",
+            "right": "Enchaîne les règles pour raisonner"
+          },
+          {
+            "left": "Interface",
+            "right": "Pose les questions et explique les réponses"
+          }
+        ],
+        "explanation": "Ces trois briques composent tout système expert."
+      },
+      {
+        "type": "truefalse",
+        "id": "q4",
+        "prompt": "MYCIN a été largement utilisé dans les hôpitaux grâce à ses bons résultats.",
+        "answer": false,
+        "explanation": "Faux. Malgré de bonnes performances, il n'a jamais été utilisé en routine : responsabilité, intégration, informatique de l'époque."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Pourquoi XCON est-il un bon modèle de premier projet IA ?",
+        "options": [
+          "Il était très bon marché",
+          "Il ciblait un problème précis, coûteux et facile à mesurer",
+          "Il utilisait le deep learning",
+          "Il remplaçait toute l'entreprise"
+        ],
+        "answer": 1,
+        "explanation": "Un problème bien délimité avec un gain mesurable maximise les chances de succès."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Système expert — Wikipédia",
+      "description": "Le fonctionnement et l'histoire des systèmes experts.",
+      "url": "https://fr.wikipedia.org/wiki/Syst%C3%A8me_expert",
+      "lang": "fr"
+    }
+  ]
+}

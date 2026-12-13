@@ -1,5 +1,6 @@
 "use client";
 
+import { InlineMarkdown } from "@/components/ui/Markdown";
 import { useMemo, useState } from "react";
 import { seededShuffle } from "@/lib/shuffle";
 import type { QuestionOf, QuestionProps } from "./types";
@@ -71,7 +72,7 @@ export function Match({ question, seed, accent, revealed, onAnswerChange }: Ques
                 style={tileStyle({ active: activeLeft === i, paired, ok, color: PAIR_COLORS[i % PAIR_COLORS.length], accent })}
               >
                 {paired && <PairBadge n={i + 1} color={PAIR_COLORS[i % PAIR_COLORS.length]} />}
-                <span>{p.left}</span>
+                <span><InlineMarkdown text={p.left} /></span>
               </button>
             );
           })}
@@ -90,7 +91,7 @@ export function Match({ question, seed, accent, revealed, onAnswerChange }: Ques
                 style={tileStyle({ active: false, paired: l !== null, ok, color: l !== null ? PAIR_COLORS[l % PAIR_COLORS.length] : accent, accent, armed: activeLeft !== null })}
               >
                 {l !== null && <PairBadge n={l + 1} color={PAIR_COLORS[l % PAIR_COLORS.length]} />}
-                <span>{r.text}</span>
+                <span><InlineMarkdown text={r.text} /></span>
               </button>
             );
           })}
@@ -102,7 +103,7 @@ export function Match({ question, seed, accent, revealed, onAnswerChange }: Ques
           <ul className="space-y-1">
             {question.pairs.map((p, i) => (
               <li key={i}>
-                <span className="font-semibold">{p.left}</span> → {p.right}
+                <span className="font-semibold"><InlineMarkdown text={p.left} /></span> → <InlineMarkdown text={p.right} />
               </li>
             ))}
           </ul>

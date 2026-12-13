@@ -1,0 +1,301 @@
+{
+  "id": "u03-l04",
+  "unitId": "u03",
+  "kind": "lesson",
+  "title": "Le premier hiver : gérer la hype",
+  "subtitle": "Quand les promesses dépassent les résultats",
+  "durationMin": 14,
+  "xp": 30,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Des promesses vertigineuses",
+      "body": "Dans les années 1960, les pionniers sont très optimistes. Herbert Simon prédit qu'en vingt ans, les machines pourront faire tout travail humain. Minsky annonce que le problème de l'IA sera largement résolu en une génération.",
+      "mascot": {
+        "mood": "surprised"
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🚀",
+          "🌈",
+          "💰"
+        ],
+        "caption": "L'euphorie des années 1960"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Le retour du réel",
+      "body": "Les résultats ne suivent pas. En 1966, un rapport américain (ALPAC) juge la traduction automatique décevante : les financements sont coupés. En 1973, le rapport **Lighthill** au Royaume-Uni critique sévèrement l'IA, qui perd ses crédits dans les universités britanniques.",
+      "visual": {
+        "kind": "timeline",
+        "events": [
+          {
+            "year": "1966",
+            "label": "Rapport ALPAC (traduction)"
+          },
+          {
+            "year": "1969",
+            "label": "Livre Perceptrons"
+          },
+          {
+            "year": "1973",
+            "label": "Rapport Lighthill",
+            "highlight": true
+          },
+          {
+            "year": "1974",
+            "label": "Coupes de financements aux États-Unis"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t3",
+      "title": "L'hiver de l'IA",
+      "body": "Au milieu des années 1970, les crédits fondent aussi aux États-Unis, où les financeurs militaires exigent des applications concrètes. C'est le **premier hiver de l'IA** : moins d'argent, moins de chercheurs, une mauvaise réputation.",
+      "mascot": {
+        "mood": "thinking",
+        "line": "Brrr… on se couvre !"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Le cycle de la hype",
+      "body": "Ce schéma se répète avec beaucoup de technologies. Le cabinet Gartner l'a modélisé dans les années 1990 : le **cycle de la hype**.\n\nUn pic d'attentes démesurées, un creux de désillusion, puis une remontée lente vers une productivité réelle.",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "✨",
+            "label": "Déclencheur"
+          },
+          {
+            "emoji": "🎢",
+            "label": "Pic des attentes"
+          },
+          {
+            "emoji": "🕳️",
+            "label": "Creux de la désillusion"
+          },
+          {
+            "emoji": "📈",
+            "label": "Remontée"
+          },
+          {
+            "emoji": "🏭",
+            "label": "Productivité"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Ton rôle face à la hype",
+      "body": "Le chef de projet est souvent pris entre une direction enthousiaste et une équipe technique prudente. Ton travail : **transformer l'enthousiasme en objectifs réalistes**, et protéger le projet de promesses impossibles.",
+      "mascot": {
+        "mood": "explaining",
+        "line": "Gérer les attentes, c'est la moitié du succès d'un projet IA."
+      }
+    }
+  ],
+  "practice": {
+    "type": "scenario",
+    "title": "Survivre à la hype",
+    "context": "Tu es chef·fe de projet dans une entreprise de services. La direction vient de découvrir l'IA et l'enthousiasme est à son comble. À toi de piloter la suite.",
+    "intro": "Mets en pratique ce que l'histoire t'a appris : chaque choix a des conséquences.",
+    "instructions": "Pour chaque situation, choisis la meilleure réaction.",
+    "steps": [
+      {
+        "id": "s1",
+        "situation": "Le PDG revient d'un salon : « Il nous faut de l'IA dans tous les services d'ici trois mois ! »",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Accepter et promettre une IA dans chaque service en trois mois",
+            "quality": "bad",
+            "consequence": "Tu viens de créer un pic d'attentes impossible à tenir. Dans trois mois, la déception sera à la hauteur de la promesse."
+          },
+          {
+            "id": "b",
+            "text": "Proposer d'identifier deux ou trois cas d'usage à fort impact et de lancer un pilote mesurable",
+            "quality": "best",
+            "consequence": "Excellent. Tu canalises l'enthousiasme vers des résultats concrets et visibles rapidement."
+          },
+          {
+            "id": "c",
+            "text": "Lancer un audit complet de six mois avant toute action",
+            "quality": "ok",
+            "consequence": "Prudent, mais tu risques de perdre l'élan de la direction. Un pilote ciblé aurait montré de la valeur plus vite."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "situation": "Un fournisseur affirme : « Notre IA automatise 100 % de votre service client. »",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Signer vite pour profiter de la remise de fin de mois",
+            "quality": "bad",
+            "consequence": "Tu achètes une promesse, pas un résultat. Les « 100 % » n'existent quasiment jamais."
+          },
+          {
+            "id": "b",
+            "text": "Demander une démo plus détaillée",
+            "quality": "ok",
+            "consequence": "Mieux, mais une démo reste un scénario préparé."
+          },
+          {
+            "id": "c",
+            "text": "Demander des références clients et un test sur tes propres données",
+            "quality": "best",
+            "consequence": "Parfait. Seuls tes cas réels diront ce que l'outil vaut vraiment chez toi."
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "situation": "Le pilote automatise 70 % des demandes simples. La direction espérait 95 %.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Arrondir les chiffres pour ne pas décevoir",
+            "quality": "bad",
+            "consequence": "La vérité finira par sortir, et ta crédibilité avec elle."
+          },
+          {
+            "id": "b",
+            "text": "Présenter honnêtement les résultats, le gain réel en temps et en coûts, et un plan d'amélioration",
+            "quality": "best",
+            "consequence": "Bravo. 70 % de demandes automatisées, c'est un vrai gain : tu le rends visible et tu réajustes les attentes."
+          },
+          {
+            "id": "c",
+            "text": "Prolonger discrètement le pilote en espérant mieux",
+            "quality": "ok",
+            "consequence": "Tu gagnes du temps, mais la direction attend une réponse. Mieux vaut partager les résultats maintenant."
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "situation": "Déçu, un membre du comité de direction veut arrêter tous les projets IA.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Changer de fournisseur et promettre encore plus",
+            "quality": "bad",
+            "consequence": "Tu relances le cycle de la hype… et le prochain creux sera plus profond."
+          },
+          {
+            "id": "b",
+            "text": "Mettre tous les projets en pause",
+            "quality": "ok",
+            "consequence": "Tu évites le conflit, mais tu perds les gains déjà obtenus."
+          },
+          {
+            "id": "c",
+            "text": "Recentrer sur ce qui fonctionne, chiffrer la valeur créée et fixer des objectifs réalistes",
+            "quality": "best",
+            "consequence": "C'est ainsi qu'on traverse le creux de la désillusion : par des résultats concrets et des attentes justes."
+          }
+        ]
+      }
+    ],
+    "successMessage": "Tu as piloté ton projet à travers tout le cycle de la hype. Les pionniers des années 1960 auraient eu besoin de toi !",
+    "pmTakeaway": "Ton meilleur outil contre la hype : des objectifs mesurables, un pilote rapide sur de vraies données, et une communication honnête des résultats, même quand ils sont inférieurs aux attentes."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "La traduction automatique, de l'hiver au printemps",
+      "sector": "Langues",
+      "emoji": "🌍",
+      "story": "Après le rapport ALPAC de 1966, la traduction automatique est presque abandonnée aux États-Unis. Il faudra attendre les approches statistiques des années 1990-2000, puis les réseaux de neurones vers 2016, pour obtenir des traductions de qualité. L'objectif était juste, le calendrier non.",
+      "pmAngle": "Un échec ne condamne pas un besoin. Garde une veille sur les besoins abandonnés : une nouvelle technologie peut les rendre réalisables quelques années plus tard."
+    },
+    {
+      "id": "e2",
+      "title": "Les vagues de hype récentes",
+      "sector": "Tech",
+      "emoji": "🎢",
+      "story": "Voitures autonomes annoncées « pour l'an prochain » pendant des années, chatbots censés remplacer tous les conseillers, IA générative promise comme solution à tout : chaque vague suit plus ou moins le même cycle, avec des promesses rapides et des usages réels qui s'installent plus lentement.",
+      "pmAngle": "Quand tout le monde parle d'une technologie, demande-toi où elle se situe dans le cycle de la hype. Ça t'aide à calibrer tes promesses et ton budget."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Qu'est-ce qu'un « hiver de l'IA » ?",
+        "options": [
+          "Une panne générale des ordinateurs",
+          "Une période de désillusion avec forte baisse des financements et de l'intérêt",
+          "Un projet de recherche sur le climat",
+          "Une saison de conférences"
+        ],
+        "answer": 1,
+        "explanation": "Les promesses non tenues entraînent une chute des crédits et de la confiance."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Quel rapport a sévèrement critiqué l'IA au Royaume-Uni en 1973 ?",
+        "options": [
+          "Le rapport Lighthill",
+          "Le rapport Turing",
+          "Le rapport ALPAC",
+          "Le rapport Dartmouth"
+        ],
+        "answer": 0,
+        "explanation": "Le rapport Lighthill a entraîné l'arrêt de nombreux financements britanniques."
+      },
+      {
+        "type": "order",
+        "id": "q3",
+        "prompt": "Remets dans l'ordre les phases du cycle de la hype.",
+        "items": [
+          "Déclencheur",
+          "Pic des attentes",
+          "Creux de la désillusion",
+          "Remontée",
+          "Productivité"
+        ],
+        "explanation": "Ce cycle s'applique à l'IA comme à beaucoup d'autres technologies."
+      },
+      {
+        "type": "truefalse",
+        "id": "q4",
+        "prompt": "Le premier hiver de l'IA s'explique surtout par des promesses très supérieures aux résultats obtenus.",
+        "answer": true,
+        "explanation": "Vrai. L'écart entre attentes et réalité a provoqué la désillusion."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Ton pilote atteint 70 % de l'objectif annoncé. Que fais-tu ?",
+        "options": [
+          "Tu arrondis à 90 %",
+          "Tu présentes les vrais chiffres, la valeur réelle et un plan d'amélioration",
+          "Tu arrêtes le projet",
+          "Tu attends que personne ne demande"
+        ],
+        "answer": 1,
+        "explanation": "La transparence protège ta crédibilité, et un gain partiel reste souvent un vrai gain."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Hiver de l'IA — Wikipédia",
+      "description": "Les différentes périodes de désillusion de l'histoire de l'IA.",
+      "url": "https://fr.wikipedia.org/wiki/Hiver_de_l%27IA",
+      "lang": "fr"
+    }
+  ]
+}

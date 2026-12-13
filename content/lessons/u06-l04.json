@@ -1,0 +1,309 @@
+{
+  "id": "u06-l04",
+  "unitId": "u06",
+  "kind": "lesson",
+  "title": "CRISP-DM : la méthode projet de la data",
+  "subtitle": "La méthode que tout chef de projet data devrait connaître",
+  "durationMin": 14,
+  "xp": 30,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Une méthode pour les projets data",
+      "body": "À la fin des années 1990, un consortium d'entreprises (dont DaimlerChrysler, SPSS et NCR) formalise une méthode pour mener les projets de data mining : **CRISP-DM**.\n\nPlus de vingt-cinq ans après, elle reste l'une des méthodes les plus utilisées.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Ta future meilleure amie pour piloter un projet data !"
+      },
+      "visual": {
+        "kind": "keyfact",
+        "value": "CRISP-DM",
+        "label": "Cross-Industry Standard Process for Data Mining"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Six phases",
+      "body": "**1.** Comprendre le métier. **2.** Comprendre les données. **3.** Préparer les données. **4.** Modéliser. **5.** Évaluer. **6.** Déployer.\n\nLa première et la cinquième phase sont celles où le chef de projet est le plus attendu.",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "💼",
+            "label": "Métier"
+          },
+          {
+            "emoji": "🔍",
+            "label": "Données"
+          },
+          {
+            "emoji": "🧹",
+            "label": "Préparation"
+          },
+          {
+            "emoji": "🤖",
+            "label": "Modélisation"
+          },
+          {
+            "emoji": "✅",
+            "label": "Évaluation"
+          },
+          {
+            "emoji": "🚀",
+            "label": "Déploiement"
+          }
+        ],
+        "cycle": true
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Un cycle, pas une ligne droite",
+      "body": "CRISP-DM n'est pas une cascade. On revient souvent en arrière : l'exploration des données révèle qu'il faut reformuler le besoin, l'évaluation montre qu'il faut d'autres données…\n\nC'est une méthode **itérative**, proche de l'esprit agile.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Où passe le temps ?",
+      "body": "Dans la plupart des projets, la préparation des données occupe la plus grande part du temps. La modélisation, celle dont on parle le plus, est souvent une étape relativement courte.",
+      "visual": {
+        "kind": "bars",
+        "bars": [
+          {
+            "label": "Métier",
+            "value": 10
+          },
+          {
+            "label": "Données",
+            "value": 15
+          },
+          {
+            "label": "Préparation",
+            "value": 45,
+            "highlight": true
+          },
+          {
+            "label": "Modélisation",
+            "value": 12
+          },
+          {
+            "label": "Évaluation",
+            "value": 10
+          },
+          {
+            "label": "Déploiement",
+            "value": 8
+          }
+        ],
+        "unit": "%",
+        "caption": "Répartition typique du temps (illustration)"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Le déploiement n'est pas la fin",
+      "body": "Une fois en production, un modèle doit être **surveillé** : les données changent, les comportements évoluent, et ses performances peuvent baisser. Un projet data réussi prévoit qui surveille, comment, et quand réentraîner.",
+      "mascot": {
+        "mood": "thinking",
+        "line": "Un modèle, c'est comme un jardin : ça s'entretient."
+      }
+    }
+  ],
+  "practice": {
+    "type": "drag-to-bucket",
+    "title": "Les phases de CRISP-DM",
+    "intro": "Une banque lance un projet pour prédire quels clients risquent de partir à la concurrence. Voici ses tâches, mélangées.",
+    "instructions": "Range chaque tâche dans la bonne phase de CRISP-DM.",
+    "layout": "columns",
+    "buckets": [
+      {
+        "id": "metier",
+        "label": "Métier",
+        "emoji": "💼"
+      },
+      {
+        "id": "donnees",
+        "label": "Données",
+        "emoji": "🔍"
+      },
+      {
+        "id": "prep",
+        "label": "Préparation",
+        "emoji": "🧹"
+      },
+      {
+        "id": "modele",
+        "label": "Modélisation",
+        "emoji": "🤖"
+      },
+      {
+        "id": "eval",
+        "label": "Évaluation",
+        "emoji": "✅"
+      },
+      {
+        "id": "deploi",
+        "label": "Déploiement",
+        "emoji": "🚀"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "text": "Définir avec le métier ce qu'est un « client qui part »",
+        "bucket": "metier",
+        "feedback": "Sans définition claire du problème, impossible d'avancer."
+      },
+      {
+        "id": "i2",
+        "text": "Estimer le gain si l'on retenait 10 % de ces clients",
+        "bucket": "metier",
+        "feedback": "Le critère de succès métier se fixe dès la première phase."
+      },
+      {
+        "id": "i3",
+        "text": "Inventorier les sources de données disponibles",
+        "bucket": "donnees",
+        "feedback": "On découvre ce qu'on a, avant de le transformer."
+      },
+      {
+        "id": "i4",
+        "text": "Repérer les valeurs manquantes et les incohérences",
+        "bucket": "donnees",
+        "feedback": "On évalue la qualité des données disponibles."
+      },
+      {
+        "id": "i5",
+        "text": "Fusionner les fichiers clients et transactions",
+        "bucket": "prep",
+        "feedback": "On construit le jeu de données de travail."
+      },
+      {
+        "id": "i6",
+        "text": "Créer une variable « ancienneté du client »",
+        "bucket": "prep",
+        "feedback": "On fabrique des indicateurs utiles à partir des données brutes."
+      },
+      {
+        "id": "i7",
+        "text": "Tester plusieurs algorithmes et comparer leurs résultats",
+        "bucket": "modele",
+        "feedback": "C'est le cœur de la modélisation."
+      },
+      {
+        "id": "i8",
+        "text": "Vérifier avec le métier si le modèle répond au besoin initial",
+        "bucket": "eval",
+        "feedback": "On évalue la valeur métier, pas seulement le score technique."
+      },
+      {
+        "id": "i9",
+        "text": "Intégrer les prédictions dans l'outil des conseillers",
+        "bucket": "deploi",
+        "feedback": "Le modèle arrive entre les mains des utilisateurs."
+      },
+      {
+        "id": "i10",
+        "text": "Surveiller les performances du modèle mois après mois",
+        "bucket": "deploi",
+        "feedback": "Le suivi en production fait partie du déploiement."
+      }
+    ],
+    "successMessage": "Parfait ! Tu sais structurer un projet data de bout en bout.",
+    "pmTakeaway": "Utilise les six phases de CRISP-DM comme ossature de ton planning et de tes comités. Et garde en tête que la phase « Métier » au début et la phase « Évaluation » à la fin sont les tiennes avant tout."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "La prévision des ventes, phase par phase",
+      "sector": "Distribution",
+      "emoji": "📦",
+      "story": "Une enseigne veut prévoir ses ventes pour réduire le gaspillage. Phase métier : objectif « 15 % d'invendus en moins ». Données : trois ans de ventes, la météo, le calendrier. Préparation : deux mois. Modélisation : trois semaines. Évaluation : test sur dix magasins pilotes. Déploiement : progressif, avec un suivi hebdomadaire.",
+      "pmAngle": "Un objectif métier chiffré dès la phase 1 permet de décider objectivement en phase 5 : on déploie, on améliore ou on arrête."
+    },
+    {
+      "id": "e2",
+      "title": "Le modèle resté dans un tiroir",
+      "sector": "Assurance",
+      "emoji": "🗄️",
+      "story": "Une équipe data construit un excellent modèle de détection des dossiers à risque. Mais personne n'a prévu comment l'intégrer dans l'outil des gestionnaires, ni qui le maintiendrait. Un an plus tard, le modèle n'a jamais servi.",
+      "pmAngle": "Pense au déploiement dès la phase 1 : qui utilisera les résultats, dans quel outil, avec quel budget de maintenance ? Un modèle non déployé ne vaut rien."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "order",
+        "id": "q1",
+        "prompt": "Remets les six phases de CRISP-DM dans l'ordre.",
+        "items": [
+          "Compréhension du métier",
+          "Compréhension des données",
+          "Préparation des données",
+          "Modélisation",
+          "Évaluation",
+          "Déploiement"
+        ],
+        "explanation": "Et souvent, on revient en arrière : c'est un cycle."
+      },
+      {
+        "type": "truefalse",
+        "id": "q2",
+        "prompt": "CRISP-DM est une méthode strictement linéaire, sans retour en arrière.",
+        "answer": false,
+        "explanation": "Faux. C'est une méthode itérative : on revient souvent sur les phases précédentes."
+      },
+      {
+        "type": "mcq",
+        "id": "q3",
+        "prompt": "Quelle phase prend généralement le plus de temps ?",
+        "options": [
+          "La modélisation",
+          "La préparation des données",
+          "Le déploiement",
+          "La présentation"
+        ],
+        "answer": 1,
+        "explanation": "Nettoyer, fusionner, transformer : c'est souvent la plus grosse part du projet."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Lors de la phase d'évaluation, que vérifie-t-on en priorité ?",
+        "options": [
+          "Que le code est joli",
+          "Que le modèle répond au besoin métier défini au départ",
+          "Que l'ordinateur est rapide",
+          "Que le modèle utilise la technique la plus récente"
+        ],
+        "answer": 1,
+        "explanation": "Un bon score technique ne suffit pas : il faut une valeur métier réelle."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Pourquoi faut-il surveiller un modèle après son déploiement ?",
+        "options": [
+          "Par obligation légale uniquement",
+          "Parce que les données et les comportements évoluent, et ses performances peuvent baisser",
+          "Pour occuper l'équipe",
+          "Ce n'est pas nécessaire"
+        ],
+        "answer": 1,
+        "explanation": "Le monde change : un modèle non surveillé se dégrade silencieusement."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "CRISP-DM — Wikipédia",
+      "description": "La méthode et ses six phases en détail.",
+      "url": "https://fr.wikipedia.org/wiki/Cross_Industry_Standard_Process_for_Data_Mining",
+      "lang": "fr"
+    }
+  ]
+}

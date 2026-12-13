@@ -1,0 +1,427 @@
+{
+  "id": "u15-l04",
+  "unitId": "u15",
+  "kind": "capstone",
+  "title": "Ta mission finale",
+  "subtitle": "Pilote un projet IA de bout en bout",
+  "durationMin": 20,
+  "xp": 100,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Ta mission",
+      "body": "Tu as traversé 80 ans d'histoire de l'IA, des neurones de 1943 aux agents d'aujourd'hui. Place à la pratique : tu vas piloter un projet IA de A à Z, en mobilisant tout ce que tu as appris.",
+      "mascot": {
+        "mood": "celebrating",
+        "line": "C'est le grand jour ! Je suis fière de toi."
+      },
+      "visual": {
+        "kind": "timeline",
+        "events": [
+          {
+            "year": "1943",
+            "label": "Neurone formel"
+          },
+          {
+            "year": "1956",
+            "label": "Dartmouth"
+          },
+          {
+            "year": "2012",
+            "label": "Deep learning"
+          },
+          {
+            "year": "2022",
+            "label": "ChatGPT"
+          },
+          {
+            "year": "Aujourd'hui",
+            "label": "Ta mission",
+            "highlight": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Ta boîte à outils",
+      "body": "Les **sept questions du cadrage**. La méthode **CRISP-DM**. La **baseline** la plus simple d'abord. **Précision et rappel** pour évaluer. Les **niveaux de risque** de l'AI Act. L'**humain dans la boucle**. Et une communication **honnête** face à la hype.",
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "❓",
+          "🔄",
+          "📏",
+          "⚖️",
+          "🧑",
+          "📣"
+        ]
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Le brief",
+      "body": "**MaisonPlus** (entreprise fictive) vend de l'électroménager en ligne et en magasin. Son service après-vente compte 120 conseillers et reçoit 50 000 demandes par mois. Les délais explosent, la satisfaction baisse.\n\nLa directrice générale te confie la mission : « Utilisez l'IA pour sauver notre SAV. »",
+      "mascot": {
+        "mood": "explaining",
+        "line": "À toi de jouer, chef·fe de projet !"
+      }
+    }
+  ],
+  "practice": {
+    "type": "scenario",
+    "title": "Mission MaisonPlus",
+    "context": "MaisonPlus, 50 000 demandes SAV par mois, 120 conseillers débordés, des délais qui explosent. La directrice générale compte sur toi.",
+    "intro": "Huit décisions, de la première réunion à la mise en production. Mobilise tout ce que tu as appris.",
+    "instructions": "Choisis la meilleure option à chaque étape.",
+    "steps": [
+      {
+        "id": "s1",
+        "situation": "Première réunion avec la directrice générale. Elle veut « de l'IA partout dans le SAV, d'ici l'été ».",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Accepter le défi et promettre un SAV entièrement automatisé pour l'été",
+            "quality": "bad",
+            "consequence": "Tu crées un pic d'attentes intenable. Souviens-toi des hivers de l'IA !"
+          },
+          {
+            "id": "b",
+            "text": "Proposer d'analyser les demandes pour cibler un premier cas d'usage à fort impact, avec un objectif mesurable",
+            "quality": "best",
+            "consequence": "Tu transformes l'enthousiasme en démarche concrète. Elle accepte, à condition de voir un premier résultat en trois mois."
+          },
+          {
+            "id": "c",
+            "text": "Demander six mois d'étude avant toute décision",
+            "quality": "ok",
+            "consequence": "Prudent, mais la direction perd patience. Un premier résultat rapide serait plus convaincant."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "situation": "L'analyse des demandes montre : 35 % « où en est ma réparation ? », 25 % questions d'utilisation des appareils, 15 % réclamations, le reste divers. Quel premier cas d'usage ?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Les réclamations, parce que ce sont les plus pénibles pour les conseillers",
+            "quality": "bad",
+            "consequence": "Cas sensibles, émotionnels, à fort enjeu : le pire choix pour une première version."
+          },
+          {
+            "id": "b",
+            "text": "Le suivi des réparations, fréquent, simple et facile à mesurer",
+            "quality": "best",
+            "consequence": "Le cas d'usage idéal : 35 % du volume, une réponse factuelle, un gain facile à mesurer."
+          },
+          {
+            "id": "c",
+            "text": "Tous les motifs à la fois",
+            "quality": "ok",
+            "consequence": "Trop large pour une première version : long, risqué et difficile à évaluer."
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "situation": "Côté données, l'équipe découvre que l'outil de suivi des réparations n'est mis à jour qu'une fois par jour, et que 20 % des dossiers ont un statut incohérent.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Ignorer : l'IA saura se débrouiller",
+            "quality": "bad",
+            "consequence": "Garbage in, garbage out : l'assistant donnera des informations fausses à des milliers de clients."
+          },
+          {
+            "id": "b",
+            "text": "Intégrer au planning un chantier de fiabilisation des statuts et une mise à jour plus fréquente",
+            "quality": "best",
+            "consequence": "La qualité des données est la fondation du projet. Le planning bouge un peu, mais le projet est solide."
+          },
+          {
+            "id": "c",
+            "text": "Lancer quand même en avertissant les clients que les infos peuvent être fausses",
+            "quality": "ok",
+            "consequence": "Honnête, mais les clients risquent de perdre confiance dès les premières erreurs."
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "situation": "Quelle stratégie de mise en œuvre pour l'assistant de suivi des réparations ?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Construire un modèle de langage maison à partir de zéro",
+            "quality": "bad",
+            "consequence": "Des années de travail et des millions d'euros pour refaire ce qui existe déjà."
+          },
+          {
+            "id": "b",
+            "text": "Prototyper vite avec un assistant existant connecté à l'outil de suivi, puis choisir une solution du marché ou une intégration sur mesure",
+            "quality": "best",
+            "consequence": "Tu prouves la valeur en quelques semaines, puis tu décides en connaissance de cause."
+          },
+          {
+            "id": "c",
+            "text": "Acheter la première solution venue sans test",
+            "quality": "ok",
+            "consequence": "Rapide, mais sans test sur tes vraies données, tu achètes une promesse."
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "situation": "Conformité et éthique : que prévois-tu ?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Rien de spécial : c'est un simple chatbot",
+            "quality": "bad",
+            "consequence": "Même un chatbot a des obligations : transparence, protection des données personnelles, et MaisonPlus est responsable de ce qu'il dit."
+          },
+          {
+            "id": "b",
+            "text": "Indiquer clairement qu'il s'agit d'une IA, impliquer le DPO, limiter les données traitées et prévoir un transfert simple vers un conseiller",
+            "quality": "best",
+            "consequence": "Transparence, protection des données et humain dans la boucle : tout y est."
+          },
+          {
+            "id": "c",
+            "text": "Ajouter une mention légale en bas de page",
+            "quality": "ok",
+            "consequence": "Un début, mais insuffisant sans transfert vers un humain ni réflexion sur les données."
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "situation": "Le pilote tourne sur 10 % des clients. Comment l'évaluer ?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Taux de demandes résolues sans conseiller, satisfaction, transferts vers un humain, et relecture d'un échantillon de conversations",
+            "quality": "best",
+            "consequence": "Performance, valeur, qualité et regard humain : une évaluation complète."
+          },
+          {
+            "id": "b",
+            "text": "Seulement le nombre de conversations",
+            "quality": "ok",
+            "consequence": "Ça mesure l'usage, pas la valeur ni la qualité."
+          },
+          {
+            "id": "c",
+            "text": "L'avis enthousiaste du fournisseur",
+            "quality": "bad",
+            "consequence": "Le fournisseur n'est pas le mieux placé pour juger objectivement son propre produit."
+          }
+        ]
+      },
+      {
+        "id": "s7",
+        "situation": "Résultats : 65 % des demandes de suivi sont résolues sans conseiller, la satisfaction augmente légèrement. La directrice générale espérait 90 %.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Présenter honnêtement les résultats, le temps libéré pour les conseillers et un plan d'amélioration",
+            "quality": "best",
+            "consequence": "65 % de 35 % du volume, c'est des milliers de demandes en moins chaque mois. Tu rends la valeur visible et tu recalibres les attentes."
+          },
+          {
+            "id": "b",
+            "text": "Arrondir à 80 % pour ne pas décevoir",
+            "quality": "bad",
+            "consequence": "La vérité finira par sortir, et ta crédibilité avec elle."
+          },
+          {
+            "id": "c",
+            "text": "Demander quelques semaines de plus avant de présenter",
+            "quality": "ok",
+            "consequence": "Compréhensible, mais la direction attend des réponses : mieux vaut partager maintenant avec un plan."
+          }
+        ]
+      },
+      {
+        "id": "s8",
+        "situation": "Le projet passe en production pour tous les clients. Que mets-tu en place pour la suite ?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Rien, le projet est terminé",
+            "quality": "bad",
+            "consequence": "Sans surveillance, les performances se dégraderont silencieusement à chaque changement de processus ou de produit."
+          },
+          {
+            "id": "b",
+            "text": "Un responsable produit, des indicateurs suivis chaque mois, une boucle de retours des clients et des conseillers, et la préparation du cas d'usage suivant",
+            "quality": "best",
+            "consequence": "Le projet devient un produit vivant, et la réussite ouvre la voie à la suite."
+          },
+          {
+            "id": "c",
+            "text": "Un point de suivi une fois par an",
+            "quality": "ok",
+            "consequence": "Trop espacé : une dérive peut durer des mois avant d'être détectée."
+          }
+        ]
+      }
+    ],
+    "successMessage": "Mission accomplie ! Tu as piloté un projet IA de bout en bout, avec méthode, lucidité et responsabilité.",
+    "pmTakeaway": "Un projet IA réussi ressemble rarement à la promesse initiale : il est plus ciblé, plus progressif et plus humain. Problème clair, données solides, approche la plus simple, évaluation honnête, humain dans la boucle et amélioration continue : c'est ta recette."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Ton plan de projet en une page",
+      "sector": "Méthode",
+      "emoji": "📄",
+      "story": "Voici la trame que tu peux réutiliser pour tes vrais projets : **Problème** (quoi, pour qui, combien ça coûte aujourd'hui). **Objectif** (indicateurs de performance, de valeur et d'adoption). **Données** (sources, qualité, responsables). **Approche** (prompter, acheter ou construire, et pourquoi). **Risques** (erreurs, biais, conformité, sécurité, adoption). **Étapes** (preuve de concept, pilote, production, avec critères go / no-go). **Après** (qui maintient, comment on surveille).",
+      "pmAngle": "Si tu sais remplir cette page, tu sais piloter un projet IA. Garde-la sous la main : c'est le meilleur résumé de tout ce parcours."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Quelle est la première chose à faire quand la direction demande « de l'IA partout » ?",
+        "options": [
+          "Choisir un fournisseur",
+          "Identifier un problème précis et un premier cas d'usage mesurable",
+          "Recruter dix data scientists",
+          "Promettre des résultats rapides"
+        ],
+        "answer": 1,
+        "explanation": "Le problème d'abord, la technologie ensuite."
+      },
+      {
+        "type": "order",
+        "id": "q2",
+        "prompt": "Remets dans l'ordre les grandes étapes d'un projet IA.",
+        "items": [
+          "Cadrage du problème",
+          "Vérification des données",
+          "Preuve de concept",
+          "Pilote",
+          "Production et surveillance"
+        ],
+        "explanation": "Avec des décisions go / no-go entre les étapes."
+      },
+      {
+        "type": "mcq",
+        "id": "q3",
+        "prompt": "Un modèle annonce 99 % d'exactitude pour détecter une fraude rare. Quelle question poser ?",
+        "options": [
+          "Aucune, c'est excellent",
+          "Quels sont la précision et le rappel, mesurés sur des données jamais vues ?",
+          "Quelle est la couleur de l'interface ?",
+          "Qui a écrit le code ?"
+        ],
+        "answer": 1,
+        "explanation": "Le piège du 99 % et le surapprentissage, deux leçons clés du parcours."
+      },
+      {
+        "type": "truefalse",
+        "id": "q4",
+        "prompt": "Un chatbot de service client n'a aucune obligation de transparence en Europe.",
+        "answer": false,
+        "explanation": "Faux. L'utilisateur doit savoir qu'il échange avec une IA."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Les résultats du pilote sont inférieurs aux attentes. Quelle est la meilleure attitude ?",
+        "options": [
+          "Arrondir les chiffres",
+          "Présenter honnêtement la valeur réelle et un plan d'amélioration",
+          "Abandonner immédiatement",
+          "Changer de fournisseur et promettre plus"
+        ],
+        "answer": 1,
+        "explanation": "La transparence protège la crédibilité et permet de traverser le creux de la désillusion."
+      },
+      {
+        "type": "match",
+        "id": "q6",
+        "prompt": "Associe chaque concept à sa leçon.",
+        "pairs": [
+          {
+            "left": "Garbage in, garbage out",
+            "right": "Qualité des données"
+          },
+          {
+            "left": "Corrélation n'est pas causalité",
+            "right": "Data mining"
+          },
+          {
+            "left": "L'IA propose, l'humain dispose",
+            "right": "Humain dans la boucle"
+          },
+          {
+            "left": "Approche par les risques",
+            "right": "AI Act"
+          }
+        ],
+        "explanation": "Quatre principes à garder en tête pour tous tes projets."
+      },
+      {
+        "type": "mcq",
+        "id": "q7",
+        "prompt": "Pourquoi un modèle en production doit-il être surveillé ?",
+        "options": [
+          "Par habitude",
+          "Parce que les données et les usages évoluent, et ses performances peuvent se dégrader",
+          "Pour occuper l'équipe",
+          "Ce n'est pas nécessaire"
+        ],
+        "answer": 1,
+        "explanation": "Un modèle non surveillé dérive silencieusement."
+      },
+      {
+        "type": "mcq",
+        "id": "q8",
+        "prompt": "Quelle est la meilleure façon de commencer un projet d'IA générative ?",
+        "options": [
+          "Construire son propre modèle",
+          "Prototyper rapidement avec un outil existant pour prouver la valeur",
+          "Attendre la prochaine génération de modèles",
+          "Acheter la solution la plus chère"
+        ],
+        "answer": 1,
+        "explanation": "Prompter pour tester, puis acheter ou construire en connaissance de cause."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "cours",
+      "title": "Elements of AI",
+      "description": "Pour consolider les fondamentaux en français, à ton rythme.",
+      "url": "https://www.elementsofai.com/",
+      "lang": "fr"
+    },
+    {
+      "type": "cours",
+      "title": "AI for Everyone — Andrew Ng",
+      "description": "Pour approfondir la stratégie et le pilotage de projets IA. En anglais, avec sous-titres.",
+      "url": "https://www.coursera.org/learn/ai-for-everyone",
+      "lang": "en"
+    },
+    {
+      "type": "cours",
+      "title": "Generative AI for Everyone — Andrew Ng",
+      "description": "Pour aller plus loin sur l'IA générative en entreprise. En anglais, avec sous-titres.",
+      "url": "https://www.coursera.org/learn/generative-ai-for-everyone",
+      "lang": "en"
+    },
+    {
+      "type": "livre",
+      "title": "Quand la machine apprend — Yann LeCun",
+      "description": "Pour revivre toute l'histoire que tu viens de parcourir, racontée par l'un de ses acteurs.",
+      "lang": "fr"
+    }
+  ]
+}

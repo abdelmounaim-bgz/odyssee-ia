@@ -1,0 +1,294 @@
+{
+  "id": "u07-l03",
+  "unitId": "u07",
+  "kind": "lesson",
+  "title": "Arbres de décision et forêts",
+  "subtitle": "Des modèles qui posent les bonnes questions",
+  "durationMin": 13,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Le jeu des questions",
+      "body": "Tu connais le jeu « Qui est-ce ? » : « Il porte des lunettes ? Il a les cheveux blonds ? » À chaque question, tu élimines des possibilités.\n\nUn **arbre de décision** fonctionne exactement ainsi.",
+      "mascot": {
+        "mood": "happy",
+        "line": "L'algorithme le plus facile à expliquer à ton comité de direction !"
+      },
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "❓",
+            "label": "Question 1"
+          },
+          {
+            "emoji": "🔀",
+            "label": "Oui / Non"
+          },
+          {
+            "emoji": "❓",
+            "label": "Question 2"
+          },
+          {
+            "emoji": "🏁",
+            "label": "Décision"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Un arbre qui s'apprend",
+      "body": "L'algorithme choisit lui-même les questions : à chaque étape, il retient celle qui **sépare le mieux** les cas. Les méthodes de référence datent des années 1980 (CART en 1984, ID3 en 1986).",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Lisible par un humain",
+      "body": "Grand avantage : on peut **lire** l'arbre et comprendre chaque décision. « Crédit refusé, car revenus inférieurs à X et plus de trois crédits en cours. »\n\nDans les domaines réglementés, cette explicabilité est précieuse.",
+      "visual": {
+        "kind": "comparison",
+        "left": {
+          "title": "Arbre de décision",
+          "points": [
+            "Lisible",
+            "Facile à expliquer",
+            "Parfois moins précis"
+          ]
+        },
+        "right": {
+          "title": "Modèle « boîte noire »",
+          "points": [
+            "Souvent plus précis",
+            "Difficile à expliquer"
+          ]
+        }
+      }
+    },
+    {
+      "id": "t4",
+      "title": "La sagesse des foules",
+      "body": "En 2001, **Leo Breiman** propose les **forêts aléatoires** : on entraîne des centaines d'arbres légèrement différents, puis on les fait **voter**. Ensemble, ils se trompent beaucoup moins qu'un arbre seul.",
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🌳",
+          "🌳",
+          "🌳",
+          "🗳️"
+        ],
+        "caption": "Des centaines d'arbres qui votent"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Les champions des tableaux",
+      "body": "Pour des données en tableau (clients, transactions, produits), les méthodes à base d'arbres, forêts et leurs cousines dites de *boosting*, restent souvent parmi les plus performantes, même face au deep learning.",
+      "mascot": {
+        "mood": "thinking",
+        "line": "Pas besoin de deep learning pour tout !"
+      }
+    }
+  ],
+  "practice": {
+    "type": "scenario",
+    "title": "Construis ton arbre",
+    "context": "Un service de streaming veut prédire quels abonnés risquent de résilier le mois prochain. Avec l'équipe data, tu construis un arbre de décision.",
+    "intro": "À chaque étape, choisis la question la plus utile pour séparer les abonnés fidèles de ceux qui vont partir.",
+    "instructions": "Choisis la meilleure option à chaque étape.",
+    "steps": [
+      {
+        "id": "s1",
+        "situation": "Quelle première question l'arbre doit-il poser ?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "« Son prénom commence-t-il par A ? »",
+            "quality": "bad",
+            "consequence": "Aucun lien avec la résiliation : les deux groupes obtenus sont aussi mélangés qu'avant."
+          },
+          {
+            "id": "b",
+            "text": "« A-t-il regardé moins de 2 heures de contenu ce mois-ci ? »",
+            "quality": "best",
+            "consequence": "Excellente question : les abonnés inactifs résilient beaucoup plus souvent. Les deux groupes sont bien séparés."
+          },
+          {
+            "id": "c",
+            "text": "« Son abonnement a-t-il plus de deux ans ? »",
+            "quality": "ok",
+            "consequence": "Utile : les anciens abonnés partent un peu moins. Mais la séparation reste modeste."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "situation": "Pour le groupe des abonnés peu actifs, quelle question ajouter ?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "« A-t-il contacté le support pour un problème non résolu ? »",
+            "quality": "best",
+            "consequence": "Très parlant : inactif et mécontent, c'est le profil type du départ imminent."
+          },
+          {
+            "id": "b",
+            "text": "« Quel est son âge ? »",
+            "quality": "ok",
+            "consequence": "Un léger effet, mais bien moins net que l'insatisfaction."
+          },
+          {
+            "id": "c",
+            "text": "« Quelle est sa couleur préférée ? »",
+            "quality": "bad",
+            "consequence": "Aucun lien avec la résiliation, et en plus vous n'avez pas cette donnée !"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "situation": "L'équipe propose d'agrandir l'arbre. Jusqu'où aller ?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Continuer jusqu'à ce que chaque feuille ne contienne qu'un seul abonné",
+            "quality": "bad",
+            "consequence": "L'arbre apprend chaque abonné par cœur et sera mauvais sur de nouveaux abonnés. C'est le surapprentissage, sujet de la prochaine leçon !"
+          },
+          {
+            "id": "b",
+            "text": "Ajouter encore deux niveaux de questions",
+            "quality": "ok",
+            "consequence": "Possible, mais sans test sur des données nouvelles, impossible de savoir si ça aide vraiment."
+          },
+          {
+            "id": "c",
+            "text": "Limiter la profondeur et tester l'arbre sur des abonnés qu'il n'a jamais vus",
+            "quality": "best",
+            "consequence": "La bonne pratique : on vérifie que l'arbre généralise au lieu d'apprendre par cœur."
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "situation": "La direction marketing demande pourquoi tel abonné est jugé à risque.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Montrer le chemin de questions qui a mené à la décision",
+            "quality": "best",
+            "consequence": "Parfait : c'est la grande force des arbres. Le marketing comprend et peut adapter ses actions."
+          },
+          {
+            "id": "b",
+            "text": "Donner seulement le taux de réussite global du modèle",
+            "quality": "ok",
+            "consequence": "Rassurant, mais ça n'explique pas le cas particulier demandé."
+          },
+          {
+            "id": "c",
+            "text": "Répondre que c'est trop technique à expliquer",
+            "quality": "bad",
+            "consequence": "Tu perds la confiance des utilisateurs, alors que l'arbre est justement explicable."
+          }
+        ]
+      }
+    ],
+    "successMessage": "Bravo ! Tu as construit un arbre utile, raisonnable et explicable.",
+    "pmTakeaway": "Les meilleures questions d'un arbre viennent souvent de l'intuition métier : implique les équipes terrain pour suggérer les variables à tester. Et utilise l'explicabilité des arbres pour embarquer les utilisateurs."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Le prix Netflix à un million de dollars",
+      "sector": "Médias",
+      "emoji": "🏆",
+      "story": "En 2006, Netflix offre un million de dollars à qui améliorera de 10 % son système de recommandation. En 2009, l'équipe gagnante combine des centaines de modèles qui « votent », comme une forêt. Pourtant, Netflix n'a jamais déployé la solution complète : le gain ne justifiait pas sa complexité d'ingénierie.",
+      "pmAngle": "Le meilleur modèle sur le papier n'est pas forcément le meilleur choix en production. Compare toujours le gain de performance avec le coût de mise en œuvre et de maintenance."
+    },
+    {
+      "id": "e2",
+      "title": "Un crédit qu'on peut expliquer",
+      "sector": "Banque",
+      "emoji": "🏦",
+      "story": "Une banque hésite entre un modèle très précis mais opaque, et un modèle à base d'arbres un peu moins performant mais explicable. Les clients refusés ont le droit de comprendre la décision, et le régulateur demande des justifications. Elle choisit le modèle explicable.",
+      "pmAngle": "La précision n'est pas le seul critère. Explicabilité, conformité et confiance des utilisateurs doivent faire partie des critères de choix dès le cadrage."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Comment fonctionne un arbre de décision ?",
+        "options": [
+          "Par une série de questions successives qui séparent les cas",
+          "En imitant le cerveau",
+          "En tirant au sort",
+          "En comparant des images"
+        ],
+        "answer": 0,
+        "explanation": "Comme le jeu « Qui est-ce ? »."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Quel est le principal avantage d'un arbre de décision ?",
+        "options": [
+          "Il est toujours le plus précis",
+          "On peut lire et expliquer ses décisions",
+          "Il ne demande aucune donnée",
+          "Il fonctionne sans ordinateur"
+        ],
+        "answer": 1,
+        "explanation": "L'explicabilité est sa grande force."
+      },
+      {
+        "type": "mcq",
+        "id": "q3",
+        "prompt": "Qu'est-ce qu'une forêt aléatoire ?",
+        "options": [
+          "Un arbre très grand",
+          "Un ensemble d'arbres qui votent pour décider",
+          "Un algorithme de clustering",
+          "Un logiciel de jardinage"
+        ],
+        "answer": 1,
+        "explanation": "Proposée par Leo Breiman en 2001."
+      },
+      {
+        "type": "truefalse",
+        "id": "q4",
+        "prompt": "Pour des données en tableau, les méthodes à base d'arbres sont souvent parmi les plus performantes.",
+        "answer": true,
+        "explanation": "Vrai. Le deep learning n'est pas toujours le meilleur choix."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Pourquoi Netflix n'a-t-il pas déployé la solution gagnante complète de son concours ?",
+        "options": [
+          "Elle ne fonctionnait pas",
+          "Son gain ne justifiait pas sa complexité d'ingénierie",
+          "Elle était illégale",
+          "L'équipe gagnante a refusé"
+        ],
+        "answer": 1,
+        "explanation": "Performance et coût de mise en œuvre doivent toujours être mis en balance."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Arbre de décision (apprentissage) — Wikipédia",
+      "description": "Le fonctionnement des arbres et des forêts.",
+      "url": "https://fr.wikipedia.org/wiki/Arbre_de_d%C3%A9cision_(apprentissage)",
+      "lang": "fr"
+    }
+  ]
+}

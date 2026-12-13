@@ -1,0 +1,239 @@
+{
+  "id": "u10-l02",
+  "unitId": "u10",
+  "kind": "lesson",
+  "title": "AlphaGo (2016)",
+  "subtitle": "Le jour où une machine a battu le champion du jeu de go",
+  "durationMin": 13,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Le jeu de go",
+      "body": "Né en Chine il y a plus de 2 500 ans, le go se joue sur un plateau de 19 × 19 intersections. Le nombre de parties possibles est si gigantesque qu'il dépasse de loin le nombre d'atomes dans l'univers observable.\n\nImpossible de tout calculer, comme le faisait Deep Blue aux échecs.",
+      "mascot": {
+        "mood": "surprised",
+        "line": "Beaucoup d'experts pensaient qu'il faudrait encore au moins dix ans."
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "⚫",
+          "⚪",
+          "⚫",
+          "⚪"
+        ],
+        "caption": "Un plateau de 19 × 19"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "La recette d'AlphaGo",
+      "body": "DeepMind combine trois ingrédients : des **réseaux profonds** qui évaluent les positions et suggèrent des coups, une **recherche** ciblée parmi les coups prometteurs, et le **renforcement** : AlphaGo joue des millions de parties contre lui-même pour s'améliorer.",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "📚",
+            "label": "Parties humaines"
+          },
+          {
+            "emoji": "🧠",
+            "label": "Réseaux profonds"
+          },
+          {
+            "emoji": "🔁",
+            "label": "Millions de parties contre lui-même"
+          },
+          {
+            "emoji": "🏆",
+            "label": "Niveau champion"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Séoul, mars 2016",
+      "body": "AlphaGo affronte **Lee Sedol**, l'un des meilleurs joueurs du monde, en cinq parties. Il gagne **4 à 1**. Le match, suivi par des millions de personnes en Asie, marque les esprits bien au-delà du monde du go.",
+      "visual": {
+        "kind": "keyfact",
+        "value": "4 – 1",
+        "label": "AlphaGo contre Lee Sedol, mars 2016"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Le coup 37",
+      "body": "Dans la deuxième partie, AlphaGo joue un coup qu'aucun humain n'aurait joué. Les commentateurs pensent à une erreur… avant de comprendre qu'il est brillant.\n\nDans la quatrième partie, c'est Lee Sedol qui trouve un coup inattendu, son 78e, et remporte sa seule victoire.",
+      "mascot": {
+        "mood": "thinking",
+        "line": "La machine a montré une forme de créativité… et l'humain aussi !"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Sans l'aide des humains",
+      "body": "En 2017, **AlphaGo Zero** apprend à jouer **sans aucune partie humaine**, seulement en jouant contre lui-même. En quelques jours, il dépasse toutes les versions précédentes.\n\nLes mêmes équipes s'attaquent ensuite à la science, avec AlphaFold.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    }
+  ],
+  "practice": {
+    "type": "timeline-order",
+    "title": "Les machines et les jeux",
+    "intro": "Les jeux ont été le grand terrain d'entraînement de l'IA. Sept étapes se sont mélangées.",
+    "instructions": "Classe-les de la plus ancienne à la plus récente.",
+    "events": [
+      {
+        "id": "ev1",
+        "year": 1992,
+        "title": "TD-Gammon",
+        "description": "Un programme d'IBM apprend le backgammon par renforcement et atteint le niveau des meilleurs joueurs."
+      },
+      {
+        "id": "ev2",
+        "year": 1997,
+        "title": "Deep Blue",
+        "description": "La machine d'IBM bat Garry Kasparov aux échecs, grâce à la recherche massive."
+      },
+      {
+        "id": "ev3",
+        "year": 2013,
+        "title": "Les jeux Atari",
+        "description": "DeepMind présente un agent qui apprend à jouer à des jeux vidéo à partir de l'écran."
+      },
+      {
+        "id": "ev4",
+        "year": 2016,
+        "title": "AlphaGo contre Lee Sedol",
+        "description": "Victoire 4 à 1 de la machine à Séoul."
+      },
+      {
+        "id": "ev5",
+        "year": 2017,
+        "title": "AlphaGo Zero",
+        "description": "Une version qui apprend sans aucune partie humaine."
+      },
+      {
+        "id": "ev6",
+        "year": 2019,
+        "title": "AlphaStar",
+        "description": "Un agent atteint le plus haut niveau de classement sur le jeu vidéo de stratégie StarCraft II."
+      },
+      {
+        "id": "ev7",
+        "year": 2020,
+        "title": "AlphaFold 2",
+        "description": "Un modèle prédit la forme 3D des protéines avec une précision inédite."
+      }
+    ],
+    "successMessage": "Parfait ! Des dames au repliement des protéines, tu connais l'épopée des jeux.",
+    "pmTakeaway": "Les jeux ont servi de « bac à sable » pour développer des techniques ensuite appliquées à des problèmes réels. Dans ton organisation aussi, un pilote dans un environnement contrôlé permet de maîtriser une technologie avant de l'appliquer à un enjeu critique."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Les champions apprennent des machines",
+      "sector": "Jeux",
+      "emoji": "⚫",
+      "story": "Après AlphaGo, les joueurs professionnels ont étudié les coups des IA. Des chercheurs ont montré que la qualité des décisions des joueurs humains s'est nettement améliorée après l'arrivée de ces programmes, et pas seulement en les imitant : ils ont aussi trouvé des coups nouveaux.",
+      "pmAngle": "L'IA peut augmenter les compétences des équipes plutôt que les remplacer. Pense tes projets comme des outils d'apprentissage pour les collaborateurs, pas seulement d'automatisation."
+    },
+    {
+      "id": "e2",
+      "title": "AlphaFold, du jeu à la science",
+      "sector": "Recherche",
+      "emoji": "🧬",
+      "story": "Prédire la forme 3D d'une protéine à partir de sa composition était un défi de biologie vieux de cinquante ans. AlphaFold 2 y parvient en 2020 avec une précision inédite. Des centaines de millions de structures sont ensuite mises à disposition gratuitement des chercheurs. Ses créateurs, Demis Hassabis et John Jumper, reçoivent le prix Nobel de chimie 2024.",
+      "pmAngle": "Une compétence développée dans un domaine (les jeux) peut créer une valeur énorme dans un autre. Les meilleurs cas d'usage viennent parfois d'un transfert inattendu."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Pourquoi le go était-il considéré comme beaucoup plus difficile que les échecs pour une machine ?",
+        "options": [
+          "Les règles sont secrètes",
+          "Le nombre de parties possibles est si gigantesque qu'on ne peut pas tout calculer",
+          "Les pièces sont plus petites",
+          "Il n'y a pas de champion"
+        ],
+        "answer": 1,
+        "explanation": "La recherche massive à la Deep Blue ne suffisait plus."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Quel a été le score du match AlphaGo contre Lee Sedol en 2016 ?",
+        "options": [
+          "5 à 0",
+          "4 à 1",
+          "3 à 2",
+          "1 à 4"
+        ],
+        "answer": 1,
+        "explanation": "Lee Sedol a remporté la quatrième partie."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "AlphaGo Zero a appris à jouer sans aucune partie humaine.",
+        "answer": true,
+        "explanation": "Vrai. Uniquement en jouant contre lui-même."
+      },
+      {
+        "type": "match",
+        "id": "q4",
+        "prompt": "Associe chaque système à son domaine.",
+        "pairs": [
+          {
+            "left": "Deep Blue",
+            "right": "Échecs"
+          },
+          {
+            "left": "AlphaGo",
+            "right": "Go"
+          },
+          {
+            "left": "AlphaFold",
+            "right": "Forme des protéines"
+          }
+        ],
+        "explanation": "Des jeux à la science."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Qu'est-ce que le fameux « coup 37 » ?",
+        "options": [
+          "Une erreur d'AlphaGo",
+          "Un coup inattendu et brillant qu'aucun humain n'aurait joué",
+          "Le coup gagnant de Lee Sedol",
+          "Une règle du go"
+        ],
+        "answer": 1,
+        "explanation": "Il a d'abord été pris pour une erreur avant d'être reconnu comme brillant."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "film",
+      "title": "AlphaGo (documentaire, 2017)",
+      "description": "Le documentaire qui suit l'équipe de DeepMind et Lee Sedol pendant le match historique. Passionnant même sans connaître le go.",
+      "lang": "en"
+    },
+    {
+      "type": "article",
+      "title": "AlphaGo — Wikipédia",
+      "description": "Le programme, le match et ses suites.",
+      "url": "https://fr.wikipedia.org/wiki/AlphaGo",
+      "lang": "fr"
+    }
+  ]
+}

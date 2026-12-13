@@ -80,6 +80,12 @@ Tip: if it's too much at once, ask for one component per prompt, starting with s
 
 ---
 
+## Phase 9 — New exercise types and visuals (for Units 2–15)
+
+> content/schema.ts and CLAUDE.md now define two new practice types (scenario, slider-explorer), three new visual kinds (flow, bars, table) and a new diagram (neural-network). Build them following the conventions of the existing components and the behaviour described in CLAUDE.md. Then make sure every lesson in content/lessons loads and plays, and run the build.
+
+Then run `python3 scripts/validate-content.py .` to check all lesson files.
+
 ## Adding the next units
 
 When I send you new lesson files:

@@ -1,5 +1,6 @@
 "use client";
 
+import { InlineMarkdown } from "@/components/ui/Markdown";
 import { Reorder, useDragControls } from "motion/react";
 import { useState } from "react";
 import { ChevronDownIcon, ChevronUpIcon, GripIcon } from "@/components/ui/Icons";
@@ -106,7 +107,7 @@ function OrderItem({
         {pos + 1}
       </span>
       <span className="flex-1 py-1.5 text-[15px] font-medium leading-snug">
-        {text}
+        <InlineMarkdown text={text} />
         {status === "correct" && <span className="sr-only"> (bien placé)</span>}
         {status === "wrong" && <span className="sr-only"> (mal placé)</span>}
       </span>

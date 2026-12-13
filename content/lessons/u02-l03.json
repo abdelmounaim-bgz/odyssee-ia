@@ -1,0 +1,274 @@
+{
+  "id": "u02-l03",
+  "unitId": "u02",
+  "kind": "lesson",
+  "title": "Chercher la solution : jeux et arbres de recherche",
+  "subtitle": "Comment une machine choisit le meilleur coup",
+  "durationMin": 13,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Penser, c'est chercher",
+      "body": "Pour l'IA symbolique, résoudre un problème revient souvent à **explorer des possibilités** : chaque choix ouvre de nouvelles branches, comme un arbre.\n\nLes jeux, avec leurs règles claires, deviennent le terrain d'entraînement idéal.",
+      "mascot": {
+        "mood": "happy"
+      },
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "🎯",
+            "label": "Situation"
+          },
+          {
+            "emoji": "🌿",
+            "label": "Coups possibles"
+          },
+          {
+            "emoji": "🌳",
+            "label": "Réponses de l'adversaire"
+          },
+          {
+            "emoji": "🏆",
+            "label": "Meilleur coup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Les dames d'Arthur Samuel",
+      "body": "Dans les années 1950, **Arthur Samuel**, chez IBM, crée un programme de dames qui s'améliore en jouant contre lui-même.\n\nEn 1959, il popularise l'expression **machine learning** : donner aux ordinateurs la capacité d'apprendre sans être explicitement programmés.",
+      "visual": {
+        "kind": "keyfact",
+        "value": "1959",
+        "label": "L'expression « machine learning » se répand"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "L'explosion combinatoire",
+      "body": "Problème : le nombre de possibilités explose. Aux échecs, il y a en moyenne une trentaine de coups possibles à chaque tour.\n\nRegarder 2 coups à l'avance, c'est environ mille positions. 6 coups, près de deux milliards. Impossible de tout explorer.",
+      "mascot": {
+        "mood": "surprised",
+        "line": "Les chiffres donnent le tournis !"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "La solution : les heuristiques",
+      "body": "Plutôt que tout explorer, on utilise des **heuristiques** : des règles empiriques pour évaluer une position et ignorer les branches peu prometteuses.\n\nComme un joueur humain qui ne regarde que les coups « raisonnables ».",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Deep Blue bat Kasparov (1997)",
+      "body": "En 1997, l'ordinateur **Deep Blue** d'IBM bat le champion du monde d'échecs **Garry Kasparov**. Sa force : explorer environ 200 millions de positions par seconde, guidé par des heuristiques écrites avec des grands maîtres.\n\nUne victoire de la recherche et de la puissance de calcul, pas de l'apprentissage.",
+      "visual": {
+        "kind": "keyfact",
+        "value": "1997",
+        "label": "Deep Blue bat le champion du monde d'échecs"
+      }
+    }
+  ],
+  "practice": {
+    "type": "slider-explorer",
+    "title": "L'explosion combinatoire",
+    "intro": "Une machine joue aux échecs. Plus elle regarde loin, mieux elle joue… mais le nombre de positions à examiner explose.",
+    "instructions": "Déplace le curseur pour changer la profondeur de recherche et observe ce qui se passe.",
+    "sliderLabel": "Nombre de coups regardés à l'avance",
+    "states": [
+      {
+        "value": "1",
+        "title": "Un coup à l'avance",
+        "description": "Environ 35 positions. Instantané, mais la machine joue comme un débutant qui ne voit pas les pièges.",
+        "mood": "bad",
+        "metrics": [
+          {
+            "label": "Niveau de jeu",
+            "value": 1,
+            "max": 10
+          },
+          {
+            "label": "Temps de calcul",
+            "value": 0.5,
+            "max": 10
+          }
+        ]
+      },
+      {
+        "value": "2",
+        "title": "Deux coups à l'avance",
+        "description": "Environ 1 200 positions. Elle voit tes réponses immédiates : déjà mieux.",
+        "mood": "bad",
+        "metrics": [
+          {
+            "label": "Niveau de jeu",
+            "value": 3,
+            "max": 10
+          },
+          {
+            "label": "Temps de calcul",
+            "value": 1,
+            "max": 10
+          }
+        ]
+      },
+      {
+        "value": "4",
+        "title": "Quatre coups à l'avance",
+        "description": "Environ 1,5 million de positions. Un bon joueur de club, en quelques secondes sur une machine moderne.",
+        "mood": "warning",
+        "metrics": [
+          {
+            "label": "Niveau de jeu",
+            "value": 5,
+            "max": 10
+          },
+          {
+            "label": "Temps de calcul",
+            "value": 3,
+            "max": 10
+          }
+        ]
+      },
+      {
+        "value": "6",
+        "title": "Six coups à l'avance",
+        "description": "Environ 1,8 milliard de positions. Un niveau sérieux, mais le temps de calcul grimpe en flèche.",
+        "mood": "warning",
+        "metrics": [
+          {
+            "label": "Niveau de jeu",
+            "value": 7,
+            "max": 10
+          },
+          {
+            "label": "Temps de calcul",
+            "value": 6,
+            "max": 10
+          }
+        ]
+      },
+      {
+        "value": "10",
+        "title": "Dix coups à l'avance",
+        "description": "Des millions de milliards de positions. Sans heuristiques pour élaguer, même un superordinateur n'en verrait jamais la fin.",
+        "mood": "bad",
+        "metrics": [
+          {
+            "label": "Niveau de jeu",
+            "value": 9,
+            "max": 10
+          },
+          {
+            "label": "Temps de calcul",
+            "value": 10,
+            "max": 10
+          }
+        ]
+      }
+    ],
+    "question": {
+      "prompt": "À partir de quelle profondeur l'exploration complète devient-elle irréaliste sans heuristiques ?",
+      "correctState": 4,
+      "feedback": "Exact : à 10 coups, le nombre de positions dépasse toute puissance de calcul. C'est pourquoi les programmes d'échecs élaguent l'arbre avec des heuristiques."
+    },
+    "successMessage": "Tu as vu l'explosion combinatoire en action : c'est l'un des grands murs de l'IA symbolique.",
+    "pmTakeaway": "Quand un problème a trop de combinaisons, on ne cherche pas la solution parfaite : on cherche une bonne solution, assez vite. En projet aussi, « suffisamment bon et livré » vaut souvent mieux que « parfait et jamais livré »."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Deep Blue contre Kasparov",
+      "sector": "Jeux",
+      "emoji": "♟️",
+      "story": "En 1996, Kasparov bat Deep Blue. IBM améliore la machine et organise une revanche en 1997, que Deep Blue remporte 3,5 à 2,5. L'événement fait le tour du monde. IBM retire ensuite la machine : l'objectif était autant une vitrine technologique qu'une avancée scientifique.",
+      "pmAngle": "Un « grand défi » public peut être un formidable outil de communication et de mobilisation. Mais définis à l'avance ce que tu feras de la technologie après la démonstration."
+    },
+    {
+      "id": "e2",
+      "title": "La planification des tournées",
+      "sector": "Logistique",
+      "emoji": "🚚",
+      "story": "Organiser les tournées de livraison de 50 camions pour 2 000 clients est un problème à explosion combinatoire, comme les échecs. Les logiciels d'optimisation utilisent des heuristiques pour trouver de très bonnes tournées en quelques minutes, sans garantie d'avoir la meilleure possible.",
+      "pmAngle": "Fixe un critère de succès réaliste : « 10 % de kilomètres en moins que les tournées actuelles » est mesurable et atteignable ; « la tournée optimale » ne l'est pas."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Pourquoi les jeux étaient-ils un terrain idéal pour l'IA symbolique ?",
+        "options": [
+          "Parce qu'ils ont des règles claires et un objectif précis",
+          "Parce qu'ils sont faciles pour les humains",
+          "Parce qu'ils ne demandent aucun calcul",
+          "Parce qu'ils rapportaient de l'argent"
+        ],
+        "answer": 0,
+        "explanation": "Des règles claires et un but mesurable : exactement ce dont l'IA symbolique avait besoin."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Qui a popularisé l'expression « machine learning » en 1959 ?",
+        "options": [
+          "Arthur Samuel",
+          "Joseph Weizenbaum",
+          "Herbert Simon",
+          "Garry Kasparov"
+        ],
+        "answer": 0,
+        "explanation": "Arthur Samuel, avec son programme de dames qui s'améliorait en jouant."
+      },
+      {
+        "type": "mcq",
+        "id": "q3",
+        "prompt": "Qu'est-ce qu'une heuristique ?",
+        "options": [
+          "Une erreur de programmation",
+          "Une règle empirique qui aide à trouver une bonne solution sans tout explorer",
+          "Un type d'ordinateur",
+          "Une base de données"
+        ],
+        "answer": 1,
+        "explanation": "Les heuristiques permettent d'ignorer les pistes peu prometteuses."
+      },
+      {
+        "type": "truefalse",
+        "id": "q4",
+        "prompt": "Deep Blue a battu Kasparov grâce au deep learning.",
+        "answer": false,
+        "explanation": "Faux. Deep Blue reposait sur la recherche massive et des heuristiques écrites avec des experts, pas sur l'apprentissage."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Ton équipe veut l'« optimum absolu » pour la planification de 500 techniciens. Que proposes-tu ?",
+        "options": [
+          "Attendre d'avoir un ordinateur assez puissant",
+          "Fixer un objectif mesurable d'amélioration par rapport à la situation actuelle",
+          "Abandonner l'optimisation",
+          "Planifier à la main"
+        ],
+        "answer": 1,
+        "explanation": "Avec l'explosion combinatoire, l'optimum est souvent hors d'atteinte. Un gain mesurable et réaliste est un bien meilleur objectif."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Deep Blue — Wikipédia",
+      "description": "Le match historique de 1997 en détail.",
+      "url": "https://fr.wikipedia.org/wiki/Deep_Blue",
+      "lang": "fr"
+    }
+  ]
+}

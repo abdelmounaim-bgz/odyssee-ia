@@ -1,0 +1,242 @@
+{
+  "id": "u02-l02",
+  "unitId": "u02",
+  "kind": "lesson",
+  "title": "ELIZA, le premier chatbot (1966)",
+  "subtitle": "Le programme qui trompait ses utilisateurs… sans rien comprendre",
+  "durationMin": 12,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Un psy dans l'ordinateur",
+      "body": "En 1966, au MIT, **Joseph Weizenbaum** présente **ELIZA**, un programme qui converse en langage naturel. Son script le plus célèbre, DOCTOR, imite un psychothérapeute qui renvoie les questions au patient.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Mon arrière-arrière-grand-mère des chatbots !"
+      },
+      "visual": {
+        "kind": "keyfact",
+        "value": "1966",
+        "label": "ELIZA, l'un des tout premiers chatbots"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Le truc : des mots-clés",
+      "body": "ELIZA ne comprend rien. Elle cherche des **mots-clés** dans ta phrase et applique une règle de reformulation.\n\nTu écris « Je suis triste » ? Elle répond « Depuis combien de temps êtes-vous triste ? ». Aucun mot-clé ? « Continuez, je vous écoute. »",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "💬",
+            "label": "Ta phrase"
+          },
+          {
+            "emoji": "🔍",
+            "label": "Mot-clé repéré"
+          },
+          {
+            "emoji": "📜",
+            "label": "Règle de réponse"
+          },
+          {
+            "emoji": "🗨️",
+            "label": "Reformulation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t3",
+      "title": "L'effet ELIZA",
+      "body": "Surprise : des utilisateurs s'attachent au programme et lui confient des choses intimes. Weizenbaum raconte que sa propre secrétaire lui a demandé de quitter la pièce pour parler seule avec ELIZA.\n\nOn appelle **effet ELIZA** notre tendance à prêter de la compréhension à une machine qui n'en a pas.",
+      "mascot": {
+        "mood": "surprised"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Un créateur inquiet",
+      "body": "Choqué, Weizenbaum devient l'un des premiers critiques de l'IA. Dans son livre *Computer Power and Human Reason* (1976), il défend l'idée que certaines décisions humaines ne devraient jamais être confiées à des machines.",
+      "mascot": {
+        "mood": "thinking"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "60 ans plus tard",
+      "body": "Les chatbots modernes sont infiniment plus capables qu'ELIZA. Mais l'effet ELIZA, lui, est plus fort que jamais : une réponse fluide et chaleureuse nous donne l'impression d'être compris.\n\nRetiens cette leçon : **la fluidité n'est pas la compréhension**.",
+      "mascot": {
+        "mood": "explaining",
+        "line": "Garde toujours un œil critique, même face à moi !"
+      }
+    }
+  ],
+  "practice": {
+    "type": "drag-to-bucket",
+    "title": "Programme ELIZA",
+    "intro": "À toi de jouer le moteur d'ELIZA ! Chaque phrase de l'utilisateur déclenche une règle selon le mot-clé qu'elle contient.",
+    "instructions": "Range chaque phrase sous la règle qu'ELIZA appliquerait.",
+    "layout": "columns",
+    "buckets": [
+      {
+        "id": "famille",
+        "label": "Mot-clé « mère/père » → « Parlez-moi de votre famille. »",
+        "emoji": "👪"
+      },
+      {
+        "id": "jesuis",
+        "label": "« Je suis… » → « Depuis combien de temps êtes-vous… ? »",
+        "emoji": "⏳"
+      },
+      {
+        "id": "toujours",
+        "label": "« toujours » → « Pouvez-vous donner un exemple précis ? »",
+        "emoji": "🔁"
+      },
+      {
+        "id": "aucun",
+        "label": "Aucun mot-clé → « Continuez, je vous écoute. »",
+        "emoji": "👂"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "text": "Ma mère m'appelle tous les soirs.",
+        "bucket": "famille",
+        "feedback": "Le mot « mère » déclenche la règle sur la famille."
+      },
+      {
+        "id": "i2",
+        "text": "Je suis épuisé par mon travail.",
+        "bucket": "jesuis",
+        "feedback": "« Je suis » → ELIZA reformule : « Depuis combien de temps êtes-vous épuisé par votre travail ? »"
+      },
+      {
+        "id": "i3",
+        "text": "Mon chef me critique toujours en réunion.",
+        "bucket": "toujours",
+        "feedback": "« toujours » → ELIZA demande un exemple précis, comme un vrai thérapeute."
+      },
+      {
+        "id": "i4",
+        "text": "Il a plu toute la journée.",
+        "bucket": "aucun",
+        "feedback": "Aucun mot-clé connu : ELIZA relance avec une phrase passe-partout."
+      },
+      {
+        "id": "i5",
+        "text": "Je suis inquiet pour mon projet.",
+        "bucket": "jesuis",
+        "feedback": "« Je suis inquiet » → « Depuis combien de temps êtes-vous inquiet pour votre projet ? »"
+      },
+      {
+        "id": "i6",
+        "text": "Mon père voulait que je sois médecin.",
+        "bucket": "famille",
+        "feedback": "« père » → règle famille."
+      },
+      {
+        "id": "i7",
+        "text": "Les réunions finissent toujours en retard.",
+        "bucket": "toujours",
+        "feedback": "« toujours » → demande d'exemple."
+      },
+      {
+        "id": "i8",
+        "text": "J'ai mangé une pizza hier.",
+        "bucket": "aucun",
+        "feedback": "Pas de mot-clé : relance générique."
+      }
+    ],
+    "successMessage": "Tu viens de faire tourner ELIZA à la main. Pas besoin de comprendre pour paraître attentif !",
+    "pmTakeaway": "Une démo convaincante peut cacher un système très simple. Avant d'acheter ou de valider un chatbot, teste-le sur des cas difficiles et imprévus, pas seulement sur le scénario de la démo."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Les chatbots à arbre de décision",
+      "sector": "Relation client",
+      "emoji": "🌳",
+      "story": "Avant l'IA générative, beaucoup de chatbots de service client fonctionnaient comme ELIZA : repérer des mots-clés (« facture », « résilier ») et dérouler un arbre de réponses prédéfinies. Efficaces pour les questions fréquentes, ils frustraient les clients dès qu'on sortait du scénario.",
+      "pmAngle": "Mesure le taux de questions « hors scénario » et le taux d'abandon. Et prévois toujours une sortie vers un humain : c'est souvent elle qui sauve l'expérience client."
+    },
+    {
+      "id": "e2",
+      "title": "L'effet ELIZA au bureau",
+      "sector": "Organisation",
+      "emoji": "🏢",
+      "story": "Un collaborateur demande à un assistant IA de vérifier un contrat. La réponse est claire, bien rédigée, rassurante… et il ne vérifie pas. Pourtant, l'assistant a manqué une clause importante. La qualité de la forme a masqué un problème de fond.",
+      "pmAngle": "Quand tu déploies un outil IA, forme les utilisateurs à garder un regard critique et définis clairement ce qui doit toujours être validé par un humain."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Qui a créé ELIZA ?",
+        "options": [
+          "Alan Turing",
+          "Joseph Weizenbaum",
+          "John McCarthy",
+          "Marvin Minsky"
+        ],
+        "answer": 1,
+        "explanation": "Joseph Weizenbaum, au MIT, en 1966."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Comment ELIZA produisait-elle ses réponses ?",
+        "options": [
+          "En comprenant le sens des phrases",
+          "En repérant des mots-clés et en appliquant des règles de reformulation",
+          "En cherchant sur Internet",
+          "En apprenant de chaque conversation"
+        ],
+        "answer": 1,
+        "explanation": "Mots-clés et règles : ELIZA ne comprenait rien à ce qu'on lui disait."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "L'effet ELIZA désigne notre tendance à prêter de la compréhension à une machine qui n'en a pas.",
+        "answer": true,
+        "explanation": "Vrai. Et cet effet est encore plus fort avec les chatbots modernes, très fluides."
+      },
+      {
+        "type": "truefalse",
+        "id": "q4",
+        "prompt": "Weizenbaum était enthousiaste à l'idée de confier des décisions humaines aux machines.",
+        "answer": false,
+        "explanation": "Faux. Il est devenu l'un des premiers grands critiques de l'IA."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Un fournisseur te fait une démo parfaite de son chatbot. Quelle est la meilleure suite ?",
+        "options": [
+          "Signer immédiatement",
+          "Le tester sur des questions difficiles et imprévues issues de vrais clients",
+          "Demander une démo plus longue du même scénario",
+          "Choisir celui dont l'interface est la plus jolie"
+        ],
+        "answer": 1,
+        "explanation": "Une démo est préparée. La vraie qualité se révèle sur des cas réels, variés et inattendus."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "ELIZA — Wikipédia",
+      "description": "L'histoire du programme et de l'effet ELIZA.",
+      "url": "https://fr.wikipedia.org/wiki/ELIZA",
+      "lang": "fr"
+    }
+  ]
+}

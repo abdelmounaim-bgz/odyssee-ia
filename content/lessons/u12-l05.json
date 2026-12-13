@@ -1,0 +1,267 @@
+{
+  "id": "u12-l05",
+  "unitId": "u12",
+  "kind": "lesson",
+  "title": "RAG : donner ses documents à l'IA",
+  "subtitle": "Un assistant qui répond à partir de tes sources",
+  "durationMin": 14,
+  "xp": 30,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Le problème",
+      "body": "Un LLM ne connaît pas **tes** documents internes : procédures, contrats, fiches techniques. Et ses connaissances s'arrêtent à une date. Comment lui faire répondre à partir de tes informations, à jour ?",
+      "mascot": {
+        "mood": "thinking"
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🤖",
+          "❓",
+          "📁"
+        ],
+        "caption": "Le modèle ne connaît pas tes dossiers"
+      }
+    },
+    {
+      "id": "t2",
+      "title": "La solution : le RAG",
+      "body": "Le **RAG** (*Retrieval-Augmented Generation*, génération augmentée par la recherche), proposé en 2020, fonctionne en trois temps : on **cherche** les passages pertinents dans tes documents, on les **ajoute** à la question, et le modèle **répond** en s'appuyant dessus, en citant ses sources.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Comme un examen à livre ouvert !"
+      },
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          {
+            "emoji": "❓",
+            "label": "Question"
+          },
+          {
+            "emoji": "🔎",
+            "label": "Recherche dans tes documents"
+          },
+          {
+            "emoji": "📎",
+            "label": "Passages ajoutés au prompt"
+          },
+          {
+            "emoji": "💬",
+            "label": "Réponse avec sources"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Retrouver les bons passages",
+      "body": "Les documents sont découpés en petits morceaux, transformés en **embeddings** (tu te souviens de la carte du sens ?). À chaque question, on cherche les morceaux les plus proches par le sens, même s'ils n'utilisent pas les mêmes mots.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Prompt, RAG ou affinage ?",
+      "body": "Un **prompt** simple suffit pour les tâches générales. Le **RAG** convient pour répondre à partir de documents, à jour et sourcés. L'**affinage** (*fine-tuning*) sert à modifier le comportement du modèle : un style, un format ou un jargon très spécifiques.",
+      "visual": {
+        "kind": "table",
+        "columns": [
+          "Approche",
+          "Idéale pour"
+        ],
+        "rows": [
+          [
+            "Prompt simple",
+            "Rédiger, reformuler, brainstormer"
+          ],
+          [
+            "RAG",
+            "Répondre à partir de tes documents"
+          ],
+          [
+            "Affinage",
+            "Imposer un style ou un format très spécifique"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Les clés du succès",
+      "body": "Un RAG vaut ce que valent tes documents : **à jour**, **sans doublons contradictoires**, bien **organisés**. Il faut aussi respecter les **droits d'accès** : un salarié ne doit pas obtenir via l'assistant un document qu'il n'a pas le droit de lire.",
+      "mascot": {
+        "mood": "thinking",
+        "line": "La qualité des données, encore et toujours !"
+      }
+    }
+  ],
+  "practice": {
+    "type": "drag-to-bucket",
+    "title": "Prompt, RAG ou affinage ?",
+    "intro": "Pour chaque besoin, choisis l'approche la plus adaptée.",
+    "instructions": "Range chaque besoin dans la bonne approche.",
+    "layout": "columns",
+    "buckets": [
+      {
+        "id": "prompt",
+        "label": "Prompt simple",
+        "emoji": "💬"
+      },
+      {
+        "id": "rag",
+        "label": "RAG",
+        "emoji": "📚"
+      },
+      {
+        "id": "finetune",
+        "label": "Affinage",
+        "emoji": "🎛️"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "text": "Rédiger un mail de remerciement à un partenaire",
+        "bucket": "prompt",
+        "feedback": "Une tâche générale : un bon prompt suffit."
+      },
+      {
+        "id": "i2",
+        "text": "Trouver des idées de noms pour un événement interne",
+        "bucket": "prompt",
+        "feedback": "Du brainstorming : prompt simple."
+      },
+      {
+        "id": "i3",
+        "text": "Résumer un article que tu colles dans la conversation",
+        "bucket": "prompt",
+        "feedback": "Le document est déjà dans le prompt : pas besoin de RAG."
+      },
+      {
+        "id": "i4",
+        "text": "Répondre aux questions des salariés sur la politique de congés de l'entreprise",
+        "bucket": "rag",
+        "feedback": "Il faut s'appuyer sur tes documents RH à jour : RAG."
+      },
+      {
+        "id": "i5",
+        "text": "Aider le support à trouver la bonne procédure parmi 2 000 fiches techniques",
+        "bucket": "rag",
+        "feedback": "Chercher dans une grande base documentaire : RAG."
+      },
+      {
+        "id": "i6",
+        "text": "Répondre à partir des contrats clients, en citant la clause exacte",
+        "bucket": "rag",
+        "feedback": "Des réponses sourcées et vérifiables : RAG."
+      },
+      {
+        "id": "i7",
+        "text": "Produire des rapports dans le format très particulier de l'entreprise, à partir de milliers d'exemples",
+        "bucket": "finetune",
+        "feedback": "Un format et un style très spécifiques, appris sur de nombreux exemples : affinage."
+      },
+      {
+        "id": "i8",
+        "text": "Adapter un modèle au jargon très technique d'une industrie, avec de nombreux exemples annotés",
+        "bucket": "finetune",
+        "feedback": "Modifier le comportement du modèle en profondeur : affinage."
+      }
+    ],
+    "successMessage": "Parfait ! Tu sais choisir la bonne approche pour personnaliser une IA générative.",
+    "pmTakeaway": "Commence toujours par l'approche la plus simple : un bon prompt, puis le RAG si tu as besoin de tes documents. L'affinage est plus coûteux et plus rarement nécessaire qu'on ne le croit."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "L'assistant juridique interne",
+      "sector": "Juridique",
+      "emoji": "📑",
+      "story": "Une direction juridique déploie un assistant RAG sur ses modèles de contrats et ses notes internes. Chaque réponse cite les passages utilisés, avec un lien vers le document source. Les juristes vérifient en un clic au lieu de chercher pendant des heures.",
+      "pmAngle": "Les citations transforment une boîte noire en outil vérifiable. Fais-en une exigence de tout projet d'assistant documentaire."
+    },
+    {
+      "id": "e2",
+      "title": "L'assistant qui connaissait les salaires",
+      "sector": "Ressources humaines",
+      "emoji": "🔐",
+      "story": "Scénario fréquent en phase de test : une équipe indexe un grand dossier partagé pour son assistant RAG, sans vérifier son contenu. Un testeur demande « quel est le salaire de mon manager ? »… et obtient la réponse, issue d'un fichier RH oublié dans le dossier.",
+      "pmAngle": "Avant d'indexer des documents, fais l'inventaire de ce qu'ils contiennent et assure-toi que l'assistant respecte les droits d'accès de chaque utilisateur."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "order",
+        "id": "q1",
+        "prompt": "Remets dans l'ordre le fonctionnement d'un RAG.",
+        "items": [
+          "L'utilisateur pose une question",
+          "On cherche les passages pertinents dans les documents",
+          "On ajoute ces passages au prompt",
+          "Le modèle répond en citant ses sources"
+        ],
+        "explanation": "Un examen à livre ouvert pour l'IA."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Quel est l'intérêt principal du RAG ?",
+        "options": [
+          "Rendre le modèle plus rapide",
+          "Faire répondre le modèle à partir de tes documents, à jour et sourcés",
+          "Réduire la taille du modèle",
+          "Remplacer les documents"
+        ],
+        "answer": 1,
+        "explanation": "Il réduit les hallucinations et permet la vérification."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Un RAG fonctionne bien même si les documents sont obsolètes et contradictoires.",
+        "answer": false,
+        "explanation": "Faux. Il répondra à partir de documents obsolètes. La qualité documentaire est la clé."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Pour imposer un format de rapport très spécifique appris sur des milliers d'exemples, quelle approche ?",
+        "options": [
+          "Prompt simple",
+          "RAG",
+          "Affinage",
+          "Aucune"
+        ],
+        "answer": 2,
+        "explanation": "Modifier le comportement du modèle relève de l'affinage."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Quel risque faut-il absolument maîtriser avant d'indexer des documents dans un RAG ?",
+        "options": [
+          "La couleur des documents",
+          "Les droits d'accès : chacun ne doit voir que ce qu'il a le droit de lire",
+          "Le nombre de pages",
+          "La police d'écriture"
+        ],
+        "answer": 1,
+        "explanation": "Sinon l'assistant peut divulguer des informations confidentielles."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "cours",
+      "title": "Generative AI for Everyone — Andrew Ng",
+      "description": "Un cours en ligne pour non-techniciens sur l'IA générative, ses usages et la façon de l'intégrer dans une organisation. En anglais, avec sous-titres.",
+      "url": "https://www.coursera.org/learn/generative-ai-for-everyone",
+      "lang": "en"
+    }
+  ]
+}

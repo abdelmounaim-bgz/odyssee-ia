@@ -1,0 +1,270 @@
+{
+  "id": "u05-l02",
+  "unitId": "u05",
+  "kind": "lesson",
+  "title": "Bases de données et tables",
+  "subtitle": "L'invention qui a mis de l'ordre dans les données",
+  "durationMin": 12,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Avant 1970 : le désordre",
+      "body": "Dans les années 1960, chaque programme stocke ses données dans ses propres fichiers, avec sa propre organisation. Changer quoi que ce soit est un cauchemar, et une même information existe en plusieurs exemplaires contradictoires.",
+      "mascot": {
+        "mood": "surprised"
+      },
+      "visual": {
+        "kind": "emoji-scene",
+        "emojis": [
+          "🗃️",
+          "🌀",
+          "😵"
+        ]
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Edgar Codd et ses tables (1970)",
+      "body": "En 1970, **Edgar F. Codd**, chercheur chez IBM, propose le **modèle relationnel** : ranger les données dans des **tables** reliées entre elles. Une idée simple qui va dominer l'informatique pendant plus de cinquante ans.",
+      "mascot": {
+        "mood": "happy",
+        "line": "Aujourd'hui encore, la plupart des logiciels de gestion reposent sur cette idée."
+      },
+      "visual": {
+        "kind": "keyfact",
+        "value": "1970",
+        "label": "Le modèle relationnel d'Edgar Codd"
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Lignes, colonnes, clés",
+      "body": "Une **ligne** = un enregistrement (un client). Une **colonne** = une caractéristique (sa ville). Une **clé** = un identifiant unique (le n° client) qui permet de relier les tables entre elles : la table des commandes contient le n° client, pas tout son dossier.",
+      "visual": {
+        "kind": "table",
+        "columns": [
+          "N° client",
+          "Nom",
+          "Ville"
+        ],
+        "rows": [
+          [
+            "C001",
+            "Amina",
+            "Casablanca"
+          ],
+          [
+            "C002",
+            "Léo",
+            "Lyon"
+          ],
+          [
+            "C003",
+            "Sara",
+            "Tunis"
+          ]
+        ],
+        "caption": "La table Clients"
+      }
+    },
+    {
+      "id": "t4",
+      "title": "SQL : interroger les données",
+      "body": "Dans les années 1970, IBM crée aussi un langage pour questionner ces tables : **SQL**. Il permet de demander, par exemple, « la liste des clients de Lyon ayant commandé ce mois-ci ».\n\nEn 1979 sort Oracle, l'une des premières bases de données commerciales en SQL.",
+      "visual": {
+        "kind": "keyfact",
+        "value": "SQL",
+        "label": "Le langage pour interroger les bases de données"
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Une seule source de vérité",
+      "body": "Ton CRM, ton ERP, ton outil de gestion de projet : ce sont des bases de données. Leur grande promesse est une **source unique de vérité** : chaque information à un seul endroit, à jour.",
+      "mascot": {
+        "mood": "explaining"
+      }
+    }
+  ],
+  "practice": {
+    "type": "drag-to-bucket",
+    "title": "Range dans la bonne table",
+    "intro": "Une boutique en ligne organise ses données en trois tables. Chaque information ne doit être rangée qu'à un seul endroit.",
+    "instructions": "Place chaque information dans la table où elle doit vivre.",
+    "layout": "columns",
+    "buckets": [
+      {
+        "id": "clients",
+        "label": "Clients",
+        "emoji": "🧑"
+      },
+      {
+        "id": "produits",
+        "label": "Produits",
+        "emoji": "📦"
+      },
+      {
+        "id": "commandes",
+        "label": "Commandes",
+        "emoji": "🧾"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "text": "Nom du client",
+        "bucket": "clients",
+        "feedback": "Une caractéristique du client."
+      },
+      {
+        "id": "i2",
+        "text": "Adresse e-mail du client",
+        "bucket": "clients",
+        "feedback": "Rangée une seule fois, dans la fiche client, et non dans chaque commande."
+      },
+      {
+        "id": "i3",
+        "text": "Ville du client",
+        "bucket": "clients",
+        "feedback": "Elle décrit le client."
+      },
+      {
+        "id": "i4",
+        "text": "Prix unitaire d'un article",
+        "bucket": "produits",
+        "feedback": "Il décrit le produit, quel que soit l'acheteur."
+      },
+      {
+        "id": "i5",
+        "text": "Description d'un article",
+        "bucket": "produits",
+        "feedback": "Une caractéristique du produit."
+      },
+      {
+        "id": "i6",
+        "text": "Catégorie de l'article",
+        "bucket": "produits",
+        "feedback": "Elle décrit le produit."
+      },
+      {
+        "id": "i7",
+        "text": "Date de la commande",
+        "bucket": "commandes",
+        "feedback": "Elle décrit l'achat, pas le client ni le produit."
+      },
+      {
+        "id": "i8",
+        "text": "Quantité commandée",
+        "bucket": "commandes",
+        "feedback": "Propre à chaque commande."
+      },
+      {
+        "id": "i9",
+        "text": "Mode de livraison choisi",
+        "bucket": "commandes",
+        "feedback": "Il peut changer d'une commande à l'autre."
+      }
+    ],
+    "successMessage": "Parfait ! Tu viens de concevoir une base de données relationnelle.",
+    "pmTakeaway": "Une information stockée à plusieurs endroits finit toujours par se contredire. Dans tes projets, exige qu'on identifie la source de référence de chaque donnée importante."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Le fichier « final_v7_VRAIfinal.xlsx »",
+      "sector": "Organisation",
+      "emoji": "📑",
+      "story": "Une équipe suit son budget dans plusieurs versions d'un même fichier Excel, envoyées par mail. Au comité de pilotage, trois personnes présentent trois chiffres différents. Le passage à un outil partagé, avec une source unique, met fin aux débats sur « le bon chiffre ».",
+      "pmAngle": "Avant de parler d'IA, assure-toi que tes données ont une source unique et fiable. Aucun modèle ne compensera un désordre de base."
+    },
+    {
+      "id": "e2",
+      "title": "Le CRM qui ne parle pas à la facturation",
+      "sector": "Commerce",
+      "emoji": "🔗",
+      "story": "Une entreprise veut calculer la valeur de chaque client. Problème : le CRM et le logiciel de facturation n'utilisent pas le même identifiant client. Il faut six mois de travail pour rapprocher les deux bases, à la main pour une partie des clients.",
+      "pmAngle": "Quand tu lances un nouvel outil, impose dès le départ un identifiant commun avec les systèmes existants. C'est peu coûteux au début, très cher après."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Qui a proposé le modèle relationnel en 1970 ?",
+        "options": [
+          "Edgar F. Codd",
+          "Alan Turing",
+          "John McCarthy",
+          "Bill Gates"
+        ],
+        "answer": 0,
+        "explanation": "Edgar F. Codd, chercheur chez IBM."
+      },
+      {
+        "type": "match",
+        "id": "q2",
+        "prompt": "Associe chaque élément d'une table à sa définition.",
+        "pairs": [
+          {
+            "left": "Ligne",
+            "right": "Un enregistrement, par exemple un client"
+          },
+          {
+            "left": "Colonne",
+            "right": "Une caractéristique, par exemple la ville"
+          },
+          {
+            "left": "Clé",
+            "right": "Un identifiant unique qui relie les tables"
+          }
+        ],
+        "explanation": "Ces trois notions suffisent à comprendre la plupart des bases de données."
+      },
+      {
+        "type": "mcq",
+        "id": "q3",
+        "prompt": "À quoi sert SQL ?",
+        "options": [
+          "À dessiner des graphiques",
+          "À interroger et manipuler des bases de données",
+          "À entraîner des réseaux de neurones",
+          "À envoyer des mails"
+        ],
+        "answer": 1,
+        "explanation": "SQL permet de poser des questions aux données rangées en tables."
+      },
+      {
+        "type": "truefalse",
+        "id": "q4",
+        "prompt": "Dans une bonne base de données, l'adresse du client est recopiée dans chacune de ses commandes.",
+        "answer": false,
+        "explanation": "Faux. Elle est rangée une seule fois dans la table Clients ; les commandes y font référence via le n° client."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Deux outils de ton entreprise n'utilisent pas le même identifiant client. Quel est le risque principal ?",
+        "options": [
+          "Aucun risque",
+          "Impossible de croiser les données de façon fiable",
+          "Les outils seront plus rapides",
+          "Les clients seront plus satisfaits"
+        ],
+        "answer": 1,
+        "explanation": "Sans identifiant commun, rapprocher les données devient long, coûteux et source d'erreurs."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Base de données relationnelle — Wikipédia",
+      "description": "Le modèle de Codd en détail.",
+      "url": "https://fr.wikipedia.org/wiki/Base_de_donn%C3%A9es_relationnelle",
+      "lang": "fr"
+    }
+  ]
+}
