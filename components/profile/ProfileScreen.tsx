@@ -156,7 +156,7 @@ function Badges({ course, badges }: { course: Course; badges: string[] }) {
                 )}
               </span>
               <span className={`text-[12.5px] font-bold leading-tight ${earned ? "text-ink" : "text-muted-ink"}`}>{u.badge.name}</span>
-              <span className="text-[11px] leading-tight text-muted-ink">
+              <span className="text-[12px] leading-tight text-muted-ink">
                 {earned ? "Obtenu" : `Unité « ${u.title} »`}
               </span>
             </motion.li>

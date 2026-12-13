@@ -33,8 +33,8 @@ export function StepProgress({ current, fractions, color }: { current: number; f
         {STEP_LABELS.map((label, i) => (
           <span
             key={label}
-            className={`flex-1 text-center text-[11px] font-bold uppercase tracking-wide ${
-              i === current ? "text-ink" : i < current ? "text-ink-soft" : "text-muted"
+            className={`flex-1 text-center text-[12px] font-bold uppercase tracking-wide ${
+              i === current ? "text-ink" : "text-muted-ink"
             }`}
           >
             {label}

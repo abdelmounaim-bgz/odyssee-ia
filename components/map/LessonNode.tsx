@@ -128,7 +128,7 @@ export function LessonNode({ lesson, unit, state, x, y, score, open, onToggle, o
       </button>
 
       {state === "soon" && (
-        <span className="absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-paper-deep px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-muted-ink">
+        <span className="absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-paper-deep px-2 py-0.5 text-[12px] font-bold uppercase tracking-wide text-muted-ink">
           Bientôt
         </span>
       )}

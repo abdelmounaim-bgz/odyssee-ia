@@ -13,10 +13,10 @@ export function UnitBanner({ unit, done, total, badgeEarned }: UnitBannerProps) 
   const { primary, style } = unit.theme;
   const bg =
     style === "vivid"
-      ? `linear-gradient(135deg, ${darken(primary, 0.12)} 0%, ${primary} 55%, color-mix(in srgb, ${primary} 70%, #ffffff) 100%)`
+      ? `linear-gradient(135deg, ${darken(primary, 0.4)} 0%, ${darken(primary, 0.22)} 60%, ${darken(primary, 0.1)} 100%)`
       : style === "modern"
-        ? `linear-gradient(160deg, ${darken(primary, 0.1)}, ${primary})`
-        : darken(primary, 0.12);
+        ? `linear-gradient(160deg, ${darken(primary, 0.32)}, ${darken(primary, 0.18)})`
+        : darken(primary, 0.3);
 
   return (
     <div
@@ -25,8 +25,8 @@ export function UnitBanner({ unit, done, total, badgeEarned }: UnitBannerProps) 
         background: bg,
         boxShadow:
           style === "vivid"
-            ? `0 10px 30px -8px color-mix(in srgb, ${primary} 70%, transparent), 0 5px 0 ${darken(primary, 0.35)}`
-            : `0 5px 0 ${darken(primary, 0.35)}`,
+            ? `0 10px 30px -8px color-mix(in srgb, ${primary} 70%, transparent), 0 5px 0 ${darken(primary, 0.5)}`
+            : `0 5px 0 ${darken(primary, 0.5)}`,
       }}
     >
       {style === "sepia" && (
@@ -48,12 +48,12 @@ export function UnitBanner({ unit, done, total, badgeEarned }: UnitBannerProps) 
       <div className="relative flex items-start gap-4">
         <div className="min-w-0 flex-1">
           <p
-            className={`text-[13px] font-bold uppercase tracking-[0.14em] text-white/90 ${style === "sepia" ? "italic" : ""}`}
+            className={`text-[13px] font-bold uppercase tracking-[0.14em] text-white ${style === "sepia" ? "italic" : ""}`}
           >
             {unit.era}
           </p>
           <h2 className="mt-1 text-[22px] font-extrabold leading-tight">{unit.title}</h2>
-          <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-white/90">{unit.description}</p>
+          <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-white">{unit.description}</p>
         </div>
         <div className="flex shrink-0 flex-col items-center gap-2">
           <span

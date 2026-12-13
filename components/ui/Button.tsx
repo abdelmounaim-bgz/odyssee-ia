@@ -9,8 +9,8 @@ type Size = "sm" | "md" | "lg";
 const variants: Record<ButtonVariant, { face: string; edge: string; text: string; border?: string }> = {
   primary: { face: "var(--color-primary)", edge: "var(--color-primary-dark)", text: "#fff" },
   coral: { face: "var(--color-coral)", edge: "var(--color-coral-dark)", text: "#fff" },
-  success: { face: "var(--color-success)", edge: "var(--color-success-dark)", text: "#fff" },
-  danger: { face: "var(--color-error)", edge: "var(--color-error-dark)", text: "#fff" },
+  success: { face: "var(--color-success-dark)", edge: "#0F5A3A", text: "#fff" },
+  danger: { face: "var(--color-error-dark)", edge: "#8C2328", text: "#fff" },
   secondary: {
     face: "#fff",
     edge: "var(--color-line)",

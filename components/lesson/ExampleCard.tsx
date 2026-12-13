@@ -22,7 +22,7 @@ export function ExampleCard({ example, index, accent }: { example: Example; inde
           </span>
           <div className="min-w-0">
             <span
-              className="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider"
+              className="inline-block rounded-full px-2.5 py-0.5 text-[12px] font-bold uppercase tracking-wider"
               style={{ background: `color-mix(in srgb, ${accent} 12%, white)`, color: `color-mix(in srgb, ${accent} 80%, #1D1B33)` }}
             >
               {example.sector}

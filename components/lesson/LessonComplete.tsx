@@ -147,9 +147,9 @@ function ResourceCard({ resource }: { resource: Resource }) {
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-muted-ink">{resource.type}</span>
+          <span className="text-[12px] font-bold uppercase tracking-wider text-muted-ink">{resource.type}</span>
           {resource.lang === "en" && (
-            <span className="rounded bg-primary-soft px-1.5 text-[10px] font-bold text-primary">EN</span>
+            <span className="rounded bg-primary-soft px-1.5 text-[11px] font-bold text-primary">EN</span>
           )}
         </span>
         <span className="mt-0.5 block font-display font-bold leading-snug">{resource.title}</span>

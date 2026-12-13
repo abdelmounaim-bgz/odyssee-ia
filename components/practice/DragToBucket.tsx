@@ -153,7 +153,7 @@ export function DragToBucket({ practice, seed, accent, onSolved, onProgress }: P
               .filter((it) => placed[it.id])
               .map((it) => (
                 <li key={it.id} className="flex items-start gap-2">
-                  <span className="mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold text-white" style={{ background: accent }}>
+                  <span className="mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-[12px] font-bold text-white" style={{ background: accent }}>
                     {bucketLabel(placed[it.id])}
                   </span>
                   <span className="text-ink-soft">{it.text}</span>
@@ -295,8 +295,8 @@ function NestedRing({
     >
       <span className="flex items-center gap-1 whitespace-nowrap font-display text-[12.5px] font-extrabold leading-none sm:text-[13.5px]">
         {bucket.emoji && <span aria-hidden>{bucket.emoji}</span>}
-        <span className={innermost ? "max-w-[70px] whitespace-normal text-center text-[11px] leading-tight" : ""}>{bucket.label}</span>
-        {count > 0 && <span className="rounded-full bg-white/80 px-1.5 text-[10px]">✓{count}</span>}
+        <span className={innermost ? "max-w-[70px] whitespace-normal text-center text-[12px] leading-tight" : ""}>{bucket.label}</span>
+        {count > 0 && <span className="rounded-full bg-white/80 px-1.5 text-[11px]">✓{count}</span>}
       </span>
     </button>
   );
