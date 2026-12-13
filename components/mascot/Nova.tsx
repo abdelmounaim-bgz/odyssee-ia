@@ -134,8 +134,9 @@ export function Nova({ mood = "happy", size = 96, idle = true, className, label 
       width={size}
       height={size}
       viewBox="0 0 120 120"
-      role="img"
-      aria-label={label ?? `Nova, la mascotte (${moodLabel(mood)})`}
+      role={label === "" ? undefined : "img"}
+      aria-hidden={label === "" ? true : undefined}
+      aria-label={label === "" ? undefined : (label ?? `Nova, la mascotte (${moodLabel(mood)})`)}
       className={className}
       style={{ overflow: "visible" }}
     >
