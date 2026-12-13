@@ -1,0 +1,202 @@
+{
+  "id": "u01-l01",
+  "unitId": "u01",
+  "kind": "lesson",
+  "title": "Le neurone formel (1943)",
+  "subtitle": "Et si le cerveau était une machine logique ?",
+  "durationMin": 14,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Retour en 1943",
+      "body": "En pleine Seconde Guerre mondiale, les ordinateurs en sont à leurs débuts. Deux chercheurs américains, le neurologue **Warren McCulloch** et le jeune logicien **Walter Pitts**, se posent une question folle : peut-on décrire le cerveau comme une machine logique ?",
+      "mascot": { "mood": "happy", "line": "Attache ta ceinture, on remonte le temps !" },
+      "visual": { "kind": "keyfact", "value": "1943", "label": "Naissance du premier neurone artificiel" }
+    },
+    {
+      "id": "t2",
+      "title": "Le neurone biologique",
+      "body": "Ton cerveau contient environ **86 milliards de neurones**. Chacun reçoit des signaux d'autres neurones. Si la somme de ces signaux dépasse un certain seuil, il « s'active » et transmet à son tour un signal.",
+      "visual": { "kind": "diagram", "diagram": "neuron-bio" }
+    },
+    {
+      "id": "t3",
+      "title": "Le neurone formel",
+      "body": "McCulloch et Pitts en proposent une version ultra-simplifiée : des **entrées** qui valent 0 ou 1, un **seuil**, et une **sortie** qui vaut 0 ou 1.\n\nSi assez d'entrées sont actives pour atteindre le seuil, le neurone répond 1. Sinon, il répond 0.",
+      "mascot": { "mood": "explaining" },
+      "visual": { "kind": "diagram", "diagram": "neuron-formal" }
+    },
+    {
+      "id": "t4",
+      "title": "Une machine à logique",
+      "body": "Leur découverte : en combinant ces neurones, on peut réaliser les opérations logiques **ET**, **OU** et **NON**, les briques de base de tout calcul.\n\nSur le papier, un réseau de neurones devient donc capable de calculer.",
+      "visual": {
+        "kind": "comparison",
+        "left": { "title": "ET", "points": ["S'allume seulement si", "les deux entrées sont actives"] },
+        "right": { "title": "OU", "points": ["S'allume si", "au moins une entrée est active"] }
+      }
+    },
+    {
+      "id": "t5",
+      "title": "La pièce manquante",
+      "body": "Ce neurone **ne sait pas apprendre** : un humain doit régler ses paramètres à la main. Il faudra attendre 1949 pour une théorie de l'apprentissage, et 1958 pour le premier neurone qui apprend : le perceptron.\n\nMais l'idée qui mènera, des décennies plus tard, aux réseaux de neurones modernes est née ici.",
+      "mascot": { "mood": "thinking" },
+      "visual": {
+        "kind": "timeline",
+        "events": [
+          { "year": "1943", "label": "Neurone formel", "highlight": true },
+          { "year": "1949", "label": "Théorie de l'apprentissage (Hebb)" },
+          { "year": "1958", "label": "Perceptron" },
+          { "year": "Aujourd'hui", "label": "Réseaux à des milliards de paramètres" }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "type": "neuron-playground",
+    "title": "Règle ton premier neurone",
+    "intro": "À toi de jouer le rôle de McCulloch et Pitts ! Voici une version modernisée de leur neurone : chaque entrée a un **poids** (son importance), et le neurone a un **seuil**.",
+    "instructions": "Le neurone s'allume si (entrée 1 × poids 1) + (entrée 2 × poids 2) atteint le seuil. Règle les curseurs pour que toutes les lignes du tableau deviennent vertes.",
+    "weightRange": [-2, 2],
+    "thresholdRange": [-2, 3],
+    "step": 0.5,
+    "inputLabels": ["Entrée 1", "Entrée 2"],
+    "challenges": [
+      {
+        "id": "and",
+        "name": "Défi 1 : le ET",
+        "story": "Une porte de coffre-fort ne s'ouvre que si les deux gardiens tournent leur clé en même temps.",
+        "inputLabels": ["Clé du gardien A", "Clé du gardien B"],
+        "truthTable": [[0, 0, 0], [0, 1, 0], [1, 0, 0], [1, 1, 1]],
+        "hint": "Avec deux poids à 1, quel seuil faut-il pour qu'une seule clé ne suffise pas ?"
+      },
+      {
+        "id": "or",
+        "name": "Défi 2 : le OU",
+        "story": "L'alarme sonne si la porte OU la fenêtre est ouverte.",
+        "inputLabels": ["Porte ouverte", "Fenêtre ouverte"],
+        "truthTable": [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 1]],
+        "hint": "Cette fois, une seule entrée active doit suffire à atteindre le seuil."
+      },
+      {
+        "id": "bouncer",
+        "name": "Défi 3 : le videur",
+        "story": "Un videur laisse entrer les personnes qui ont une invitation… sauf si elles sont sur la liste noire.",
+        "inputLabels": ["A une invitation", "Est sur liste noire"],
+        "truthTable": [[0, 0, 0], [0, 1, 0], [1, 0, 1], [1, 1, 0]],
+        "hint": "Un poids peut être négatif : il « freine » le neurone quand l'entrée est active."
+      },
+      {
+        "id": "xor",
+        "name": "Défi bonus : l'interrupteur capricieux",
+        "story": "Une lampe d'escalier s'allume si un seul des deux interrupteurs est en position haute, mais pas les deux.",
+        "inputLabels": ["Interrupteur du bas", "Interrupteur du haut"],
+        "truthTable": [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]],
+        "hint": "Tu as essayé beaucoup de réglages ? C'est peut-être normal…",
+        "impossible": true,
+        "impossibleReveal": "Ce défi est impossible avec un seul neurone ! On l'appelle le « OU exclusif » (XOR). Ce petit problème a pesé lourd dans l'histoire de l'IA : tu découvriras pourquoi dans l'unité 3."
+      }
+    ],
+    "successMessage": "Bravo ! Tu viens de faire, à la main, ce que les réseaux de neurones modernes font automatiquement : ajuster des poids.",
+    "pmTakeaway": "Un neurone artificiel, c'est juste une somme pondérée et un seuil. La puissance des IA modernes vient de l'empilement de millions de ces briques simples, et de leur capacité à régler leurs poids toutes seules grâce aux données."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Des neurones de 1943 aux géants d'aujourd'hui",
+      "sector": "Recherche",
+      "emoji": "🔬",
+      "story": "Le neurone de McCulloch et Pitts avait une poignée d'entrées, réglées à la main. Les grands modèles de langage actuels contiennent des milliards de paramètres, des « poids » comme ceux que tu viens de régler, ajustés automatiquement pendant l'entraînement sur d'immenses quantités de textes.",
+      "pmAngle": "Plus de paramètres, c'est plus de capacité, mais aussi plus de données, de calcul et de coût. Une discussion sur la taille d'un modèle est toujours aussi une discussion de budget."
+    },
+    {
+      "id": "e2",
+      "title": "Une décision de crédit en version neurone",
+      "sector": "Banque",
+      "emoji": "💳",
+      "story": "Imagine un neurone qui décide d'accorder un crédit. Ses entrées : revenu stable, dettes existantes, incidents de paiement. Chaque entrée a un poids : « revenu stable » pousse vers oui, « incidents » freine fortement. Si le score atteint le seuil, le crédit est accordé.",
+      "pmAngle": "Les poids traduisent des choix. S'ils sont appris sur un historique biaisé, le modèle reproduira ces biais. Tu verras comment piloter ce risque dans l'unité « IA responsable »."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Qui a proposé le neurone formel en 1943 ?",
+        "options": ["Alan Turing", "Warren McCulloch et Walter Pitts", "John McCarthy", "Yann LeCun"],
+        "answer": 1,
+        "explanation": "Le neurologue Warren McCulloch et le logicien Walter Pitts ont publié ce modèle en 1943."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Quand un neurone formel s'active-t-il ?",
+        "options": [
+          "Au hasard",
+          "Quand la somme de ses entrées atteint un seuil",
+          "Uniquement quand toutes ses entrées valent 0",
+          "Quand un humain appuie sur un bouton"
+        ],
+        "answer": 1,
+        "explanation": "C'est le principe du seuil : en dessous, le neurone reste éteint ; au-dessus, il s'allume."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Le neurone formel de 1943 pouvait apprendre seul à partir d'exemples.",
+        "answer": false,
+        "explanation": "Faux. Ses paramètres étaient fixés à la main. Le premier neurone capable d'apprendre, le perceptron, date de 1958."
+      },
+      {
+        "type": "match",
+        "id": "q4",
+        "prompt": "Associe chaque élément du neurone à son rôle.",
+        "pairs": [
+          { "left": "Entrée", "right": "Signal reçu (0 ou 1)" },
+          { "left": "Poids", "right": "Importance donnée à une entrée" },
+          { "left": "Seuil", "right": "Niveau à atteindre pour s'activer" },
+          { "left": "Sortie", "right": "Décision du neurone (0 ou 1)" }
+        ],
+        "explanation": "Ces quatre éléments sont toujours au cœur des réseaux de neurones d'aujourd'hui."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Qu'ont montré McCulloch et Pitts en combinant leurs neurones ?",
+        "options": [
+          "Qu'on pouvait réaliser des opérations logiques comme ET, OU, NON",
+          "Qu'un ordinateur pouvait avoir des émotions",
+          "Qu'on pouvait traduire des langues",
+          "Que le cerveau ne contient que 100 neurones"
+        ],
+        "answer": 0,
+        "explanation": "En combinant des neurones, on obtient les opérations logiques de base, et donc, en théorie, la capacité de calculer."
+      },
+      {
+        "type": "truefalse",
+        "id": "q6",
+        "prompt": "Un poids négatif rend une entrée « freinante » : quand elle est active, le neurone a moins de chances de s'allumer.",
+        "answer": true,
+        "explanation": "Vrai. C'est ce que tu as utilisé dans le défi du videur avec la liste noire."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Neurone formel — Wikipédia",
+      "description": "Le modèle de McCulloch et Pitts en détail, avec ses variantes.",
+      "url": "https://fr.wikipedia.org/wiki/Neurone_formel",
+      "lang": "fr"
+    },
+    {
+      "type": "livre",
+      "title": "Quand la machine apprend — Yann LeCun",
+      "description": "Les premiers chapitres racontent l'histoire des neurones artificiels, des années 1940 à aujourd'hui.",
+      "lang": "fr"
+    }
+  ]
+}

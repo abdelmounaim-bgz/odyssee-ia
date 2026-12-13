@@ -1,0 +1,197 @@
+{
+  "id": "u01-l02",
+  "unitId": "u01",
+  "kind": "lesson",
+  "title": "Turing et la machine qui pense (1950)",
+  "subtitle": "Comment savoir si une machine est intelligente ?",
+  "durationMin": 14,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Alan Turing, un esprit hors norme",
+      "body": "Mathématicien britannique, **Alan Turing** imagine dès 1936 une machine théorique capable d'exécuter n'importe quel calcul : la « machine de Turing », ancêtre conceptuel de tous nos ordinateurs.\n\nPendant la guerre, il contribue à casser les codes de la machine allemande **Enigma** à Bletchley Park.",
+      "mascot": { "mood": "happy", "line": "Sans lui, pas d'ordinateurs tels qu'on les connaît… et peut-être pas d'IA." },
+      "visual": { "kind": "keyfact", "value": "1936", "label": "La machine de Turing, modèle de tout ordinateur" }
+    },
+    {
+      "id": "t2",
+      "title": "« Les machines peuvent-elles penser ? »",
+      "body": "En 1950, Turing publie un article célèbre, *Computing Machinery and Intelligence*, qui s'ouvre sur cette question.\n\nMais il la juge trop floue : qu'est-ce que « penser » ? Il propose de la remplacer par un test concret.",
+      "visual": { "kind": "quote", "text": "Can machines think?", "author": "Alan Turing, 1950" }
+    },
+    {
+      "id": "t3",
+      "title": "Le jeu de l'imitation",
+      "body": "Un juge discute par écrit avec deux interlocuteurs cachés : un humain et une machine. S'il ne parvient pas à les distinguer de façon fiable, on peut considérer que la machine se comporte de façon intelligente.\n\nC'est le fameux **test de Turing**.",
+      "mascot": { "mood": "explaining" },
+      "visual": { "kind": "diagram", "diagram": "turing-test" }
+    },
+    {
+      "id": "t4",
+      "title": "Une prédiction audacieuse",
+      "body": "Turing estimait qu'autour de l'an 2000, une machine pourrait tromper un juge moyen environ 3 fois sur 10 après cinq minutes de conversation.\n\nIl répondait aussi aux objections, comme « une machine ne fait que ce qu'on lui dit », et imaginait déjà des machines qui **apprennent**, comme un enfant qu'on éduque.",
+      "mascot": { "mood": "surprised" }
+    },
+    {
+      "id": "t5",
+      "title": "Et aujourd'hui ?",
+      "body": "Les grands modèles de langage produisent des conversations très difficiles à distinguer de celles d'un humain. Pourtant, beaucoup de chercheurs estiment que réussir ce test ne prouve pas qu'une machine « comprend ».\n\nLe débat lancé par Turing est toujours ouvert.",
+      "mascot": { "mood": "thinking", "line": "Paraître intelligent et être intelligent, est-ce la même chose ?" }
+    }
+  ],
+  "practice": {
+    "type": "chat-judge",
+    "title": "Humain ou machine ?",
+    "intro": "À ton tour d'être le juge du test de Turing ! Tu vas lire cinq courtes conversations.",
+    "instructions": "Pour chaque conversation, décide si l'inconnu est un humain ou une machine.",
+    "conversations": [
+      {
+        "id": "c1",
+        "lines": [
+          { "speaker": "juge", "text": "Je suis stressé par mon projet." },
+          { "speaker": "inconnu", "text": "Pourquoi dites-vous que vous êtes stressé par votre projet ?" },
+          { "speaker": "juge", "text": "Parce que la deadline approche." },
+          { "speaker": "inconnu", "text": "Parlez-moi davantage de votre deadline." }
+        ],
+        "answer": "machine",
+        "reveal": "Une machine ! Elle se contente de reformuler tes phrases. C'est la technique d'ELIZA, l'un des premiers chatbots (1966), que tu découvriras dans l'unité 2."
+      },
+      {
+        "id": "c2",
+        "lines": [
+          { "speaker": "juge", "text": "Tu peux m'expliquer ce qu'est un tableur ?" },
+          { "speaker": "inconnu", "text": "euh oui genre excel quoi, des cases avec des chiffres et tu fais des calculs dedans. pk tu demandes ? 😅" }
+        ],
+        "answer": "humain",
+        "reveal": "Un humain ! Abréviations, langage familier, question en retour. Attention cependant : une IA moderne peut imiter ce style si on le lui demande."
+      },
+      {
+        "id": "c3",
+        "lines": [
+          { "speaker": "juge", "text": "Combien font 3 847 × 29 ?" },
+          { "speaker": "inconnu", "text": "3 847 × 29 = 111 563." }
+        ],
+        "answer": "machine",
+        "reveal": "Une machine ! Réponse instantanée et exacte à un calcul difficile. Turing avait d'ailleurs noté qu'une machine voulant passer pour humaine devrait parfois marquer une pause… voire se tromper volontairement !"
+      },
+      {
+        "id": "c4",
+        "lines": [
+          { "speaker": "juge", "text": "Raconte-moi une blague." },
+          { "speaker": "inconnu", "text": "Je suis nul pour ça... ah si : pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau. Bon, elle est vieille 😂" }
+        ],
+        "answer": "humain",
+        "reveal": "Un humain ! Hésitation, autodérision, blague bien connue. Mais avoue que tu as hésité : c'est tout le problème du test."
+      },
+      {
+        "id": "c5",
+        "lines": [
+          { "speaker": "juge", "text": "Que penses-tu de la pluie ?" },
+          { "speaker": "inconnu", "text": "La pluie a quelque chose d'apaisant : le bruit sur les vitres, l'odeur de la terre mouillée… Même si, j'avoue, je préfère l'observer depuis un café bien au chaud. Et toi, tu aimes la pluie ?" }
+        ],
+        "answer": "machine",
+        "reveal": "Une IA générative moderne ! Fluide, chaleureuse, avec des « souvenirs » qu'elle n'a jamais vécus. C'est précisément pour ça que le test de Turing ne suffit plus pour mesurer l'intelligence."
+      }
+    ],
+    "successMessage": "Pas facile d'être juge, hein ? Les machines d'aujourd'hui rendent le test de Turing bien plus difficile qu'en 1950.",
+    "pmTakeaway": "Paraître humain n'est pas la même chose qu'être fiable. Dans tes projets, juge une IA sur des critères mesurables (exactitude, taux d'erreur, coût, satisfaction), pas sur l'impression qu'elle donne en démo."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Les chatbots du service client",
+      "sector": "Relation client",
+      "emoji": "💬",
+      "story": "De nombreuses entreprises déploient des assistants conversationnels. Certaines indiquent clairement qu'il s'agit d'un robot, d'autres leur donnent un prénom et un ton très humains. En Europe, l'AI Act prévoit d'ailleurs que les utilisateurs soient informés lorsqu'ils échangent avec une IA.",
+      "pmAngle": "La transparence crée la confiance. Décide dès le cadrage comment ton assistant se présente, et prévois toujours un moyen simple de parler à un humain."
+    },
+    {
+      "id": "e2",
+      "title": "Le CAPTCHA : un test de Turing à l'envers",
+      "sector": "Sécurité web",
+      "emoji": "🧩",
+      "story": "Les cases « Je ne suis pas un robot » sont des tests où c'est la machine qui vérifie que tu es humain. Le nom CAPTCHA vient d'ailleurs d'un acronyme anglais contenant… « Turing test ». Avec les progrès de l'IA, les machines résolvent de mieux en mieux ces tests, et les sites se tournent vers l'analyse du comportement.",
+      "pmAngle": "Ce qui est difficile pour une machine aujourd'hui peut devenir facile demain. Évite de construire un produit qui repose sur une limite technologique temporaire."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "En quoi consiste le test de Turing ?",
+        "options": [
+          "Mesurer la vitesse de calcul d'un ordinateur",
+          "Un juge doit distinguer, par écrit, une machine d'un humain",
+          "Faire passer un examen de mathématiques à une machine",
+          "Vérifier qu'un programme ne contient pas d'erreurs"
+        ],
+        "answer": 1,
+        "explanation": "Si le juge n'arrive pas à faire la différence de façon fiable, la machine « réussit » le test."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "En quelle année Turing a-t-il publié son article sur les machines qui pensent ?",
+        "options": ["1936", "1943", "1950", "1956"],
+        "answer": 2,
+        "explanation": "1950. En 1936, il avait publié ses travaux sur la « machine de Turing », un autre jalon majeur."
+      },
+      {
+        "type": "mcq",
+        "id": "q3",
+        "prompt": "Pourquoi Turing remplace-t-il la question « les machines peuvent-elles penser ? » par un test ?",
+        "options": [
+          "Parce que le mot « penser » est trop flou pour être mesuré",
+          "Parce qu'il pensait que les machines ne penseraient jamais",
+          "Parce que son éditeur l'a exigé",
+          "Pour vendre plus d'ordinateurs"
+        ],
+        "answer": 0,
+        "explanation": "Il préfère un critère observable (le comportement) à une définition philosophique impossible à trancher."
+      },
+      {
+        "type": "truefalse",
+        "id": "q4",
+        "prompt": "Turing imaginait déjà, en 1950, des machines capables d'apprendre comme un enfant qu'on éduque.",
+        "answer": true,
+        "explanation": "Vrai. Il proposait de simuler l'esprit d'un enfant puis de l'éduquer, une intuition proche du machine learning."
+      },
+      {
+        "type": "truefalse",
+        "id": "q5",
+        "prompt": "Réussir le test de Turing prouve qu'une machine comprend vraiment ce qu'elle dit.",
+        "answer": false,
+        "explanation": "Faux. Le test mesure une apparence de comportement humain. Comprendre est une autre question, toujours débattue."
+      },
+      {
+        "type": "match",
+        "id": "q6",
+        "prompt": "Associe chaque moment à la contribution de Turing.",
+        "pairs": [
+          { "left": "1936", "right": "La machine de Turing" },
+          { "left": "Seconde Guerre mondiale", "right": "Décryptage d'Enigma" },
+          { "left": "1950", "right": "Le jeu de l'imitation" }
+        ],
+        "explanation": "Trois contributions majeures, de la théorie du calcul à la question de l'intelligence des machines."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "film",
+      "title": "Imitation Game (2014)",
+      "description": "Le film retrace le travail de Turing à Bletchley Park et la fin tragique de sa vie. Quelques libertés historiques, mais une bonne porte d'entrée.",
+      "lang": "fr"
+    },
+    {
+      "type": "article",
+      "title": "Test de Turing — Wikipédia",
+      "description": "Le test, ses variantes et les critiques qu'il a suscitées.",
+      "url": "https://fr.wikipedia.org/wiki/Test_de_Turing",
+      "lang": "fr"
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "id": "u01-l04",
+  "unitId": "u01",
+  "kind": "checkpoint",
+  "title": "Checkpoint : les pionniers",
+  "subtitle": "Fais le point sur la première époque de l'IA",
+  "durationMin": 10,
+  "xp": 40,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "On fait le point !",
+      "body": "Bravo, tu as traversé la première époque de l'IA. Avant de passer à la suite, récapitulons ce qu'il faut retenir.",
+      "mascot": { "mood": "celebrating", "line": "Tu es officiellement un·e pionnier·ère !" },
+      "visual": { "kind": "emoji-scene", "emojis": ["🎩", "🏆", "🕰️"] }
+    },
+    {
+      "id": "t2",
+      "title": "Trois idées clés",
+      "body": "1️⃣ Le cerveau peut être modélisé par des **neurones logiques** (1943).\n\n2️⃣ On peut juger l'intelligence d'une machine **par son comportement** (1950).\n\n3️⃣ L'IA devient une **discipline** avec un nom et une ambition (1956).",
+      "visual": {
+        "kind": "timeline",
+        "events": [
+          { "year": "1943", "label": "Neurone formel" },
+          { "year": "1950", "label": "Test de Turing" },
+          { "year": "1956", "label": "Dartmouth", "highlight": true }
+        ]
+      }
+    },
+    {
+      "id": "t3",
+      "title": "Deux chemins s'ouvrent",
+      "body": "Les pionniers ont deux pistes devant eux : écrire des **règles logiques**, ou s'inspirer du **cerveau** avec des neurones.\n\nDans la prochaine unité, c'est la logique qui prend le dessus… pour un temps.",
+      "mascot": { "mood": "thinking" },
+      "visual": {
+        "kind": "comparison",
+        "left": { "title": "La voie des règles", "points": ["Logique et symboles", "Le Logic Theorist", "Domine jusqu'aux années 1980"] },
+        "right": { "title": "La voie du cerveau", "points": ["Neurones artificiels", "Le perceptron arrive en 1958", "Triomphe à partir de 2012"] }
+      }
+    }
+  ],
+  "practice": {
+    "type": "timeline-order",
+    "title": "Remets l'histoire dans l'ordre",
+    "intro": "Sept moments fondateurs se sont mélangés. Retrouve la chronologie !",
+    "instructions": "Glisse les cartes (ou utilise les flèches) pour les classer de la plus ancienne à la plus récente, puis vérifie.",
+    "events": [
+      { "id": "ev1", "year": 1936, "title": "La machine de Turing", "description": "Turing imagine une machine théorique capable d'exécuter n'importe quel calcul." },
+      { "id": "ev2", "year": 1943, "title": "Le neurone formel", "description": "McCulloch et Pitts modélisent le neurone comme une unité logique." },
+      { "id": "ev3", "year": 1949, "title": "La règle de Hebb", "description": "Le psychologue Donald Hebb propose que les connexions entre neurones se renforcent quand ils s'activent ensemble." },
+      { "id": "ev4", "year": 1950, "title": "Le test de Turing", "description": "Turing propose le jeu de l'imitation pour juger l'intelligence d'une machine." },
+      { "id": "ev5", "year": 1951, "title": "La machine SNARC", "description": "Marvin Minsky construit l'une des premières machines à réseau de neurones, avec 40 neurones artificiels." },
+      { "id": "ev6", "year": 1955, "title": "Le mot « IA » apparaît", "description": "McCarthy et ses collègues rédigent la proposition du séminaire de Dartmouth." },
+      { "id": "ev7", "year": 1956, "title": "Le séminaire de Dartmouth", "description": "Naissance officielle de l'IA ; présentation du Logic Theorist." }
+    ],
+    "successMessage": "Chronologie parfaite ! En vingt ans, les bases de toute l'IA ont été posées.",
+    "pmTakeaway": "En vingt ans à peine, les grandes idées sont posées : neurones, apprentissage, test, discipline. La suite de l'histoire, c'est surtout le temps de transformer ces idées en résultats concrets, grâce aux données et à la puissance de calcul."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Ce que les pionniers apprennent aux chefs de projet",
+      "sector": "Gestion de projet",
+      "emoji": "🧭",
+      "story": "Les idées de 1943 à 1956 étaient justes, mais il manquait deux ingrédients pour les concrétiser : des **données** en grande quantité et de la **puissance de calcul**. Ces deux ressources n'arriveront vraiment qu'au début des années 2010, et c'est alors que les réseaux de neurones exploseront.",
+      "pmAngle": "Avant de lancer un projet IA, vérifie les prérequis : as-tu les données, la puissance de calcul et les compétences ? Une excellente idée sans ces ressources reste une idée."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "order",
+        "id": "q1",
+        "prompt": "Remets ces événements dans l'ordre chronologique.",
+        "items": ["Neurone formel", "Test de Turing", "Séminaire de Dartmouth"],
+        "explanation": "1943, 1950, 1956 : les trois piliers de l'unité."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Quel est le point commun entre le neurone formel et les IA actuelles ?",
+        "options": [
+          "Ils ont la même taille",
+          "Ils reposent sur des entrées pondérées et un seuil d'activation",
+          "Ils ont été créés par la même personne",
+          "Ils n'ont aucun point commun"
+        ],
+        "answer": 1,
+        "explanation": "Le principe de base est le même ; ce qui a changé, c'est l'échelle et la capacité à apprendre automatiquement les poids."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Le terme « intelligence artificielle » a été inventé par Alan Turing.",
+        "answer": false,
+        "explanation": "Faux. C'est John McCarthy, dans la proposition de Dartmouth de 1955."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Que mesure le test de Turing ?",
+        "options": [
+          "La capacité d'une machine à se faire passer pour un humain à l'écrit",
+          "La vitesse de calcul",
+          "La quantité de mémoire",
+          "La conscience d'une machine"
+        ],
+        "answer": 0,
+        "explanation": "Il mesure un comportement observable, pas la conscience ni la compréhension."
+      },
+      {
+        "type": "match",
+        "id": "q5",
+        "prompt": "Associe chaque personne à son apport.",
+        "pairs": [
+          { "left": "McCulloch et Pitts", "right": "Le neurone formel" },
+          { "left": "Alan Turing", "right": "Le jeu de l'imitation" },
+          { "left": "John McCarthy", "right": "Le terme « intelligence artificielle »" },
+          { "left": "Donald Hebb", "right": "Une théorie de l'apprentissage des neurones" }
+        ],
+        "explanation": "Quatre contributions qui fondent l'IA en à peine plus d'une décennie."
+      },
+      {
+        "type": "mcq",
+        "id": "q6",
+        "prompt": "Quels ingrédients manquaient aux pionniers pour réaliser leurs idées ?",
+        "options": [
+          "Des idées et de l'ambition",
+          "Des données en quantité et de la puissance de calcul",
+          "Des financements universitaires",
+          "Des mathématiciens"
+        ],
+        "answer": 1,
+        "explanation": "Ces deux ressources n'arriveront massivement qu'au début des années 2010."
+      },
+      {
+        "type": "truefalse",
+        "id": "q7",
+        "prompt": "Le Logic Theorist est souvent considéré comme le premier programme d'IA.",
+        "answer": true,
+        "explanation": "Vrai. Créé par Newell, Simon et Shaw, il démontrait des théorèmes de logique."
+      },
+      {
+        "type": "mcq",
+        "id": "q8",
+        "prompt": "Quelle voie domine l'IA dans les décennies qui suivent Dartmouth ?",
+        "options": [
+          "Les réseaux de neurones profonds",
+          "L'IA générative",
+          "Les règles logiques et les symboles",
+          "L'apprentissage par renforcement"
+        ],
+        "answer": 2,
+        "explanation": "L'IA symbolique, fondée sur les règles et la logique, domine jusqu'aux années 1980. C'est le sujet de l'unité suivante !"
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Histoire de l'intelligence artificielle — Wikipédia",
+      "description": "Une vue d'ensemble de toute l'histoire de l'IA, pour voir où tu en es dans le parcours.",
+      "url": "https://fr.wikipedia.org/wiki/Histoire_de_l%27intelligence_artificielle",
+      "lang": "fr"
+    }
+  ]
+}

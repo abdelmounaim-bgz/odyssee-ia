@@ -1,0 +1,168 @@
+{
+  "id": "u00-l02",
+  "unitId": "u00",
+  "kind": "lesson",
+  "title": "Les poupées russes : IA, ML, DL et data",
+  "subtitle": "Remettre de l'ordre dans le jargon",
+  "durationMin": 12,
+  "xp": 20,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Des mots qu'on mélange",
+      "body": "IA, machine learning, deep learning, data science… On les entend partout, souvent comme des synonymes.\n\nEn réalité, ils s'emboîtent comme des **poupées russes** 🪆.",
+      "mascot": { "mood": "happy", "line": "Après cette leçon, tu ne te feras plus avoir en réunion !" },
+      "visual": { "kind": "diagram", "diagram": "nested-circles" }
+    },
+    {
+      "id": "t2",
+      "title": "L'IA : la plus grande poupée",
+      "body": "C'est le domaine global : tout ce qui rend une machine capable de tâches « intelligentes ».\n\nElle inclut des approches qui **n'apprennent pas du tout**, comme les systèmes à base de règles écrites par des humains.",
+      "visual": { "kind": "diagram", "diagram": "nested-circles", "highlight": "ia" }
+    },
+    {
+      "id": "t3",
+      "title": "Le machine learning : apprendre par l'exemple",
+      "body": "Au lieu d'écrire les règles, on montre à la machine des milliers d'exemples, et elle trouve **elle-même** les régularités.\n\nExemple : on lui montre des appartements avec leur prix de vente, elle apprend à estimer le prix d'un nouvel appartement.",
+      "visual": { "kind": "diagram", "diagram": "nested-circles", "highlight": "ml" }
+    },
+    {
+      "id": "t4",
+      "title": "Le deep learning : apprendre en profondeur",
+      "body": "C'est une famille de techniques de machine learning qui utilise des **réseaux de neurones** à nombreuses couches.\n\nTrès puissant pour les images, le son et le langage, mais gourmand en données et en puissance de calcul.",
+      "visual": { "kind": "diagram", "diagram": "nested-circles", "highlight": "dl" }
+    },
+    {
+      "id": "t5",
+      "title": "L'IA générative : la petite dernière",
+      "body": "Au cœur des poupées : des modèles de deep learning capables de **créer** du contenu nouveau, du texte, des images, du son, du code. ChatGPT, Claude ou les générateurs d'images en font partie.",
+      "mascot": { "mood": "surprised" },
+      "visual": { "kind": "diagram", "diagram": "nested-circles", "highlight": "genai" }
+    },
+    {
+      "id": "t6",
+      "title": "Et la data dans tout ça ?",
+      "body": "La **donnée** est le carburant de l'apprentissage. La **data science** est le métier qui explore, nettoie et fait parler les données, avec ou sans IA.\n\nUn tableau de bord bien conçu, c'est déjà de la data !",
+      "mascot": { "mood": "explaining", "line": "Pas de bonne IA sans bonnes données. Retiens bien ça." },
+      "visual": { "kind": "diagram", "diagram": "nested-circles", "highlight": "data" }
+    }
+  ],
+  "practice": {
+    "type": "drag-to-bucket",
+    "title": "Range les poupées",
+    "intro": "Chaque exemple appartient à une poupée précise. Place-le dans la plus petite poupée qui lui correspond.",
+    "instructions": "Glisse chaque exemple dans le bon cercle (ou touche l'exemple, puis le cercle). L'analyse de données sans IA est à part.",
+    "layout": "nested",
+    "buckets": [
+      { "id": "ia", "label": "IA (règles)", "emoji": "🧩" },
+      { "id": "ml", "label": "Machine learning", "emoji": "📈" },
+      { "id": "dl", "label": "Deep learning", "emoji": "🧠" },
+      { "id": "genai", "label": "IA générative", "emoji": "✨" },
+      { "id": "data", "label": "Analyse de données", "emoji": "📊", "outside": true }
+    ],
+    "items": [
+      { "id": "i1", "text": "Un système qui applique « si température > 38 °C, alors fièvre »", "bucket": "ia", "feedback": "Une règle écrite par un humain, sans apprentissage : c'est de l'IA symbolique." },
+      { "id": "i2", "text": "Un programme de jeu qui explore les coups possibles selon des règles", "bucket": "ia", "feedback": "Il calcule et explore, mais n'apprend rien : IA classique à base de règles." },
+      { "id": "i3", "text": "Un modèle qui estime le prix d'un appartement à partir des ventes passées", "bucket": "ml", "feedback": "Il apprend à partir d'exemples chiffrés : machine learning classique." },
+      { "id": "i4", "text": "Une détection de fraude apprise à partir de transactions passées", "bucket": "ml", "feedback": "Apprentissage à partir de l'historique : machine learning." },
+      { "id": "i5", "text": "Une appli qui reconnaît des visages sur des photos", "bucket": "dl", "feedback": "Les images sont le terrain de jeu favori du deep learning." },
+      { "id": "i6", "text": "La transcription automatique de la voix en texte", "bucket": "dl", "feedback": "Le son est traité par des réseaux de neurones profonds : deep learning." },
+      { "id": "i7", "text": "Un assistant qui rédige un mail à ta place", "bucket": "genai", "feedback": "Il crée du texte nouveau : IA générative." },
+      { "id": "i8", "text": "Créer une image à partir d'une description écrite", "bucket": "genai", "feedback": "Il génère un contenu nouveau : IA générative." },
+      { "id": "i9", "text": "Un tableau de bord des ventes mensuelles par région", "bucket": "data", "feedback": "De l'analyse de données pure, sans IA. Et c'est souvent très utile !" },
+      { "id": "i10", "text": "Le calcul de la satisfaction moyenne d'une enquête", "bucket": "data", "feedback": "Une simple statistique : analyse de données, pas d'IA." }
+    ],
+    "successMessage": "Parfait ! Les poupées russes n'ont plus de secret pour toi.",
+    "pmTakeaway": "Plus on va vers le centre des poupées, plus la solution est puissante… et chère (données, calcul, expertise). Ton réflexe : choisir la poupée la plus simple qui résout le problème."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Une banque contre la fraude",
+      "sector": "Banque",
+      "emoji": "🏦",
+      "story": "Une banque commence par des règles simples : « paiement de plus de 2 000 € à l'étranger la nuit → alerte ». Puis elle entraîne un modèle de machine learning sur l'historique des fraudes, qui repère des schémas plus subtils. Les deux coexistent : les règles pour les cas évidents, le modèle pour le reste.",
+      "pmAngle": "Les approches se combinent. Commencer par des règles permet de livrer vite, de mesurer le problème et de collecter les données qui serviront plus tard au machine learning."
+    },
+    {
+      "id": "e2",
+      "title": "Un site e-commerce, quatre poupées",
+      "sector": "Commerce",
+      "emoji": "🛒",
+      "story": "Le même site utilise un tableau de bord pour suivre ses ventes (data), un modèle de recommandation de produits (machine learning), la recherche par photo (deep learning) et la génération automatique de fiches produits (IA générative).",
+      "pmAngle": "Une organisation utilise souvent plusieurs poupées à la fois. Dans ta feuille de route, associe chaque besoin à la technique la plus simple et la plus rentable."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "order",
+        "id": "q1",
+        "prompt": "Range ces domaines du plus large au plus spécifique.",
+        "items": ["Intelligence artificielle", "Machine learning", "Deep learning", "IA générative"],
+        "explanation": "Chaque domaine est inclus dans le précédent, comme des poupées russes."
+      },
+      {
+        "type": "truefalse",
+        "id": "q2",
+        "prompt": "Tous les systèmes d'IA apprennent à partir de données.",
+        "answer": false,
+        "explanation": "Faux. Les systèmes à base de règles font partie de l'IA, mais n'apprennent rien : un humain écrit leurs règles."
+      },
+      {
+        "type": "mcq",
+        "id": "q3",
+        "prompt": "Qu'est-ce qui distingue le deep learning ?",
+        "options": [
+          "Il fonctionne sans données",
+          "Il utilise des réseaux de neurones à nombreuses couches",
+          "Il est toujours plus simple que le machine learning classique",
+          "Il n'est utilisé que pour les jeux"
+        ],
+        "answer": 1,
+        "explanation": "Le deep learning repose sur des réseaux de neurones profonds, d'où son nom. Il demande beaucoup de données et de calcul."
+      },
+      {
+        "type": "match",
+        "id": "q4",
+        "prompt": "Associe chaque cas à la bonne poupée.",
+        "pairs": [
+          { "left": "Tableau de bord des ventes", "right": "Analyse de données" },
+          { "left": "Prédire le prix d'un bien", "right": "Machine learning" },
+          { "left": "Reconnaître des objets sur des images", "right": "Deep learning" },
+          { "left": "Rédiger un résumé de réunion", "right": "IA générative" }
+        ],
+        "explanation": "Chaque besoin a sa technique adaptée, et la plus avancée n'est pas toujours la meilleure."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Ton équipe veut utiliser du deep learning pour classer 200 demandes clients par mois dans 3 catégories. Ta meilleure réaction ?",
+        "options": [
+          "Valider tout de suite : le deep learning est le plus performant",
+          "Vérifier d'abord si des règles simples ou un modèle classique suffiraient",
+          "Abandonner le projet",
+          "Demander deux fois plus de budget"
+        ],
+        "answer": 1,
+        "explanation": "Avec si peu de volume, des règles simples ou un modèle léger sont souvent suffisants, moins chers et plus faciles à maintenir."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "livre",
+      "title": "Quand la machine apprend — Yann LeCun",
+      "description": "L'un des pères du deep learning raconte, en français, comment fonctionnent les réseaux de neurones et d'où ils viennent.",
+      "lang": "fr"
+    },
+    {
+      "type": "article",
+      "title": "Apprentissage automatique — Wikipédia",
+      "description": "Une bonne vue d'ensemble pour approfondir le machine learning.",
+      "url": "https://fr.wikipedia.org/wiki/Apprentissage_automatique",
+      "lang": "fr"
+    }
+  ]
+}

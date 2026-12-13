@@ -1,0 +1,161 @@
+{
+  "id": "u01-l03",
+  "unitId": "u01",
+  "kind": "lesson",
+  "title": "Dartmouth 1956 : l'IA reçoit son nom",
+  "subtitle": "Un été, dix chercheurs et une ambition démesurée",
+  "durationMin": 12,
+  "xp": 25,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Un nom pour une ambition",
+      "body": "En 1955, un jeune mathématicien, **John McCarthy**, rédige une proposition de projet avec **Marvin Minsky**, **Nathaniel Rochester** (IBM) et **Claude Shannon**, le père de la théorie de l'information.\n\nDans ce document apparaît une expression nouvelle : **intelligence artificielle**.",
+      "mascot": { "mood": "happy", "line": "C'est le baptême officiel de notre discipline !" },
+      "visual": { "kind": "keyfact", "value": "1955", "label": "Première apparition du terme « intelligence artificielle »" }
+    },
+    {
+      "id": "t2",
+      "title": "L'été de Dartmouth",
+      "body": "À l'été 1956, une poignée de chercheurs se réunit pendant plusieurs semaines au Dartmouth College, aux États-Unis, avec un financement de la Fondation Rockefeller.\n\nCe séminaire est considéré comme l'acte de naissance de l'IA en tant que discipline scientifique.",
+      "visual": { "kind": "emoji-scene", "emojis": ["🏫", "☀️", "🧠"], "caption": "Dartmouth College, été 1956" }
+    },
+    {
+      "id": "t3",
+      "title": "Un programme… très optimiste",
+      "body": "Leur hypothèse : chaque aspect de l'apprentissage et de l'intelligence peut, en principe, être décrit assez précisément pour qu'une machine le simule.\n\nEt ils pensaient faire des progrès significatifs… en un seul été, avec une dizaine de personnes.",
+      "mascot": { "mood": "surprised", "line": "Spoiler : ça a pris un peu plus longtemps." }
+    },
+    {
+      "id": "t4",
+      "title": "Le Logic Theorist",
+      "body": "Au même moment, **Allen Newell**, **Herbert Simon** et **Cliff Shaw** présentent le *Logic Theorist*, souvent considéré comme le premier programme d'IA.\n\nIl démontre automatiquement des théorèmes de logique, et prouve 38 des 52 premiers théorèmes d'un ouvrage de référence, les *Principia Mathematica*.",
+      "visual": { "kind": "keyfact", "value": "38 / 52", "label": "Théorèmes démontrés par le Logic Theorist" }
+    },
+    {
+      "id": "t5",
+      "title": "Un héritage toujours vivant",
+      "body": "Les sujets listés en 1955 (faire utiliser le langage aux machines, les réseaux de neurones, l'abstraction, la créativité, l'auto-amélioration) sont exactement ceux sur lesquels on travaille encore aujourd'hui.\n\nLes promesses, elles, ont mis près de 70 ans de plus que prévu à se concrétiser.",
+      "mascot": { "mood": "explaining" }
+    }
+  ],
+  "practice": {
+    "type": "swipe-sort",
+    "title": "Au programme en 1955 ?",
+    "intro": "La proposition de Dartmouth listait les grands sujets à explorer. Certains vont te surprendre par leur modernité !",
+    "instructions": "Glisse à droite si le sujet figurait dans le programme de 1955, à gauche sinon.",
+    "leftLabel": "Pas au programme",
+    "rightLabel": "Au programme",
+    "cards": [
+      { "id": "c1", "emoji": "🗣️", "text": "Faire utiliser le langage aux machines", "answer": "right", "feedback": "Au programme ! Aujourd'hui, c'est le cœur des assistants comme ChatGPT ou Claude." },
+      { "id": "c2", "emoji": "🧠", "text": "Les réseaux de neurones artificiels", "answer": "right", "feedback": "Au programme ! Dans la lignée du neurone formel de 1943." },
+      { "id": "c3", "emoji": "📲", "text": "Créer des réseaux sociaux", "answer": "left", "feedback": "Pas au programme : Internet n'existait même pas encore." },
+      { "id": "c4", "emoji": "🎨", "text": "La créativité et le rôle du hasard dans la réflexion", "answer": "right", "feedback": "Au programme ! Une question qui fait écho à l'IA générative d'aujourd'hui." },
+      { "id": "c5", "emoji": "🔁", "text": "Des machines capables de s'améliorer elles-mêmes", "answer": "right", "feedback": "Au programme ! L'auto-amélioration est encore un sujet de recherche actuel." },
+      { "id": "c6", "emoji": "📱", "text": "Construire des smartphones", "answer": "left", "feedback": "Pas au programme : les ordinateurs de l'époque occupaient des pièces entières." },
+      { "id": "c7", "emoji": "💡", "text": "La formation de concepts et d'abstractions", "answer": "right", "feedback": "Au programme ! Comment une machine peut-elle passer d'exemples concrets à une idée générale ?" },
+      { "id": "c8", "emoji": "🛍️", "text": "Le commerce en ligne", "answer": "left", "feedback": "Pas au programme : il faudra attendre les années 1990." },
+      { "id": "c9", "emoji": "⏱️", "text": "Mesurer l'efficacité d'un calcul", "answer": "right", "feedback": "Au programme ! La « taille » d'un calcul, c'est-à-dire combien d'étapes il demande." }
+    ],
+    "successMessage": "Impressionnant, non ? En 1955, ils avaient déjà identifié presque tous les grands chantiers de l'IA.",
+    "pmTakeaway": "Les fondateurs ont vu juste sur le QUOI, mais ont largement sous-estimé le COMBIEN DE TEMPS. Un classique en gestion de projet : une vision juste et une estimation trop optimiste."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Dartmouth vu par un chef de projet",
+      "sector": "Gestion de projet",
+      "emoji": "📋",
+      "story": "Objectif ambitieux mais flou, pas de livrable défini, une durée de quelques semaines, des participants qui vont et viennent selon leurs disponibilités. Résultat : pas de percée majeure pendant l'été. Mais le projet a créé un nom, une communauté et une feuille de route pour des décennies.",
+      "pmAngle": "Un projet exploratoire peut réussir sans atteindre ses objectifs initiaux. Distingue bien les projets de recherche (incertains, on mesure l'apprentissage) des projets de delivery (on mesure le respect du périmètre, des délais et du budget)."
+    },
+    {
+      "id": "e2",
+      "title": "Les premiers laboratoires d'IA",
+      "sector": "Organisation",
+      "emoji": "🏛️",
+      "story": "Dans les années qui suivent, les participants fondent les grands centres de l'IA : Minsky et McCarthy lancent le laboratoire d'IA du MIT, puis McCarthy celui de Stanford, tandis que Newell et Simon développent l'IA à Carnegie Mellon. Herbert Simon recevra même le prix Nobel d'économie en 1978.",
+      "pmAngle": "Une discipline se construit autour de personnes et de lieux. Dans ton organisation aussi, l'adoption de l'IA passe par quelques « champions » identifiés, avec du temps et un espace pour expérimenter."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Qui a inventé l'expression « intelligence artificielle » ?",
+        "options": ["Alan Turing", "John McCarthy", "Warren McCulloch", "Herbert Simon"],
+        "answer": 1,
+        "explanation": "John McCarthy l'a utilisée dans la proposition du séminaire de Dartmouth, rédigée en 1955."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Que s'est-il passé à Dartmouth en 1956 ?",
+        "options": [
+          "La construction du premier ordinateur",
+          "Un séminaire considéré comme la naissance officielle de l'IA",
+          "Le premier test de Turing réussi",
+          "L'invention d'Internet"
+        ],
+        "answer": 1,
+        "explanation": "Ce séminaire d'été a réuni les fondateurs de l'IA et donné son nom à la discipline."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "Les organisateurs pensaient obtenir des avancées significatives en un seul été.",
+        "answer": true,
+        "explanation": "Vrai. Leur proposition misait sur une dizaine de chercheurs pendant un été. L'optimisme était… très grand."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Que faisait le Logic Theorist ?",
+        "options": [
+          "Il traduisait du russe vers l'anglais",
+          "Il jouait aux échecs",
+          "Il démontrait automatiquement des théorèmes de logique",
+          "Il reconnaissait des images"
+        ],
+        "answer": 2,
+        "explanation": "Il a démontré 38 des 52 premiers théorèmes des Principia Mathematica."
+      },
+      {
+        "type": "match",
+        "id": "q5",
+        "prompt": "Associe chaque pionnier à sa contribution.",
+        "pairs": [
+          { "left": "John McCarthy", "right": "A inventé le terme « intelligence artificielle »" },
+          { "left": "Claude Shannon", "right": "Père de la théorie de l'information" },
+          { "left": "Newell et Simon", "right": "Créateurs du Logic Theorist, avec Cliff Shaw" },
+          { "left": "Marvin Minsky", "right": "Co-fondateur du laboratoire d'IA du MIT" }
+        ],
+        "explanation": "Ces chercheurs ont façonné l'IA pendant des décennies."
+      },
+      {
+        "type": "mcq",
+        "id": "q6",
+        "prompt": "Quelle leçon de gestion de projet peut-on tirer de Dartmouth ?",
+        "options": [
+          "Une bonne vision garantit des délais tenus",
+          "Une vision juste ne garantit pas une bonne estimation des délais",
+          "Il ne faut jamais lancer de projet exploratoire",
+          "Les petites équipes échouent toujours"
+        ],
+        "answer": 1,
+        "explanation": "Ils avaient identifié les bons sujets, mais il a fallu des décennies, pas un été, pour avancer réellement."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "article",
+      "title": "Conférence de Dartmouth — Wikipédia",
+      "description": "Les participants, le programme et l'héritage du séminaire de 1956.",
+      "url": "https://fr.wikipedia.org/wiki/Conf%C3%A9rence_de_Dartmouth",
+      "lang": "fr"
+    }
+  ]
+}

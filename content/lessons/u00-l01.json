@@ -1,0 +1,167 @@
+{
+  "id": "u00-l01",
+  "unitId": "u00",
+  "kind": "lesson",
+  "title": "C'est quoi, l'IA ?",
+  "subtitle": "Démystifier le mot le plus utilisé de la décennie",
+  "durationMin": 10,
+  "xp": 20,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Bienvenue à bord !",
+      "body": "Ici, pas de code ni de maths compliquées. Juste des idées claires, des histoires vraies et un peu de pratique.\n\nOn va remonter le temps, de **1943 à aujourd'hui**, pour comprendre d'où vient l'IA et comment elle fonctionne.",
+      "mascot": { "mood": "happy", "line": "Salut, moi c'est Nova ! Je t'accompagne tout au long du voyage." },
+      "visual": { "kind": "emoji-scene", "emojis": ["🤖", "🗺️", "✨"], "caption": "Ton odyssée commence" }
+    },
+    {
+      "id": "t2",
+      "title": "Une définition simple",
+      "body": "L'**intelligence artificielle**, c'est l'ensemble des techniques qui permettent à une machine de réaliser des tâches qui, chez un humain, demanderaient de l'intelligence : reconnaître un visage, comprendre une phrase, recommander un produit, prendre une décision.",
+      "visual": { "kind": "keyfact", "value": "IA", "label": "Des machines capables de tâches « intelligentes »" }
+    },
+    {
+      "id": "t3",
+      "title": "Ce que l'IA n'est pas (encore)",
+      "body": "Oublie les robots des films. L'IA d'aujourd'hui n'a **ni conscience ni intentions**. Elle est très forte sur des tâches précises… et peut se tromper avec beaucoup d'assurance.",
+      "mascot": { "mood": "thinking" },
+      "visual": {
+        "kind": "comparison",
+        "left": { "title": "Au cinéma", "points": ["Pense comme un humain", "A des émotions", "Veut dominer le monde"] },
+        "right": { "title": "En vrai", "points": ["Calcule à partir de données", "Excelle sur une tâche précise", "Peut se tromper sans le savoir"] }
+      }
+    },
+    {
+      "id": "t4",
+      "title": "Deux grandes familles",
+      "body": "Pour rendre une machine « intelligente », il existe deux grandes approches : lui **donner des règles** écrites par des humains, ou la **laisser apprendre** à partir d'exemples.\n\nToute l'histoire que tu vas parcourir est un aller-retour entre ces deux idées.",
+      "visual": {
+        "kind": "comparison",
+        "left": { "title": "Les règles", "points": ["Un humain écrit « si… alors… »", "Prévisible et explicable", "Rigide face à l'imprévu"] },
+        "right": { "title": "L'apprentissage", "points": ["La machine déduit à partir d'exemples", "S'adapte aux cas nouveaux", "A besoin de beaucoup de données"] }
+      }
+    },
+    {
+      "id": "t5",
+      "title": "Pourquoi c'est ton sujet",
+      "body": "En tant que chef·fe de projet, tu n'as pas besoin de coder un modèle. Mais tu dois savoir poser les bonnes questions : **quelles données ? quel niveau d'erreur acceptable ? quel coût ?**\n\nC'est exactement ce que ce parcours va t'apprendre.",
+      "mascot": { "mood": "explaining", "line": "À chaque leçon, je te donnerai un réflexe concret pour tes projets." }
+    }
+  ],
+  "practice": {
+    "type": "swipe-sort",
+    "title": "IA ou pas IA ?",
+    "intro": "Toutes les technologies ne sont pas de l'IA. Beaucoup appliquent simplement une règle fixe, et c'est très bien comme ça !",
+    "instructions": "Glisse chaque carte à droite si c'est de l'IA, à gauche si ce n'en est pas.",
+    "leftLabel": "Pas d'IA",
+    "rightLabel": "IA",
+    "cards": [
+      { "id": "c1", "emoji": "📧", "text": "Le filtre qui range les mails suspects dans « Spam »", "answer": "right", "feedback": "C'est de l'IA : le filtre a appris à reconnaître les spams à partir de millions d'exemples signalés." },
+      { "id": "c2", "emoji": "🧮", "text": "Une calculatrice qui fait 1 245 × 37", "answer": "left", "feedback": "Pas d'IA : la calculatrice applique des règles de calcul fixes, toujours les mêmes." },
+      { "id": "c3", "emoji": "📱", "text": "Le déverrouillage du téléphone par reconnaissance faciale", "answer": "right", "feedback": "C'est de l'IA : reconnaître ton visage sous différents angles et éclairages demande un modèle entraîné." },
+      { "id": "c4", "emoji": "⏲️", "text": "Un minuteur de cuisine", "answer": "left", "feedback": "Pas d'IA : il compte simplement les secondes." },
+      { "id": "c5", "emoji": "🎬", "text": "Les suggestions « Vous aimerez aussi » d'une plateforme de streaming", "answer": "right", "feedback": "C'est de l'IA : le système apprend tes goûts à partir de ce que tu regardes et de ce que regardent des profils proches." },
+      { "id": "c6", "emoji": "🌡️", "text": "Un chauffage programmé pour s'allumer à 7 h chaque matin", "answer": "left", "feedback": "Pas d'IA : c'est une règle fixe. En revanche, un thermostat qui apprend tes habitudes, lui, utiliserait de l'IA !" },
+      { "id": "c7", "emoji": "🌍", "text": "Un traducteur automatique de texte", "answer": "right", "feedback": "C'est de l'IA : les traducteurs modernes ont appris sur d'immenses quantités de textes traduits." },
+      { "id": "c8", "emoji": "📊", "text": "Un tableur qui fait la somme d'une colonne", "answer": "left", "feedback": "Pas d'IA : c'est un calcul défini à l'avance." },
+      { "id": "c9", "emoji": "🚗", "text": "Le GPS qui estime ton heure d'arrivée selon le trafic", "answer": "right", "feedback": "C'est de l'IA : l'estimation est une prédiction basée sur l'historique et le trafic en temps réel." }
+    ],
+    "successMessage": "Bien joué ! Tu sais maintenant faire la différence entre IA et automatisation classique.",
+    "pmTakeaway": "Si le système s'améliore ou s'adapte grâce aux données, il y a probablement de l'IA. S'il applique toujours la même règle, c'est de l'automatisation classique. Et souvent, l'automatisation simple suffit : ne paie pas pour de l'IA quand une règle fait le travail."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Le filtre anti-spam de ta messagerie",
+      "sector": "Tech",
+      "emoji": "📧",
+      "story": "Les premiers filtres anti-spam utilisaient des listes de mots interdits. Les spammeurs les ont vite contournés en écrivant « V1agra » ou « gr@tuit ». Les filtres modernes apprennent à partir des millions de mails que les utilisateurs signalent, et s'adaptent dès que les spammeurs changent de technique.",
+      "pmAngle": "Le bouton « Signaler comme spam » est une source de données d'entraînement. Les produits IA qui marchent prévoient souvent ce type de boucle de feedback dès la conception : pense-y dans tes cahiers des charges."
+    },
+    {
+      "id": "e2",
+      "title": "L'heure d'arrivée du GPS",
+      "sector": "Mobilité",
+      "emoji": "🚗",
+      "story": "Les applis de navigation combinent l'historique du trafic selon l'heure et le jour, les positions anonymisées des utilisateurs en temps réel et les événements signalés (travaux, accidents) pour prédire ton temps de trajet. La prédiction est recalculée en continu pendant ton trajet.",
+      "pmAngle": "Une prédiction n'est jamais parfaite. Le produit doit prévoir ce qui se passe quand l'IA se trompe : recalcul d'itinéraire, affichage d'une fourchette, message clair. L'expérience en cas d'erreur fait partie du produit."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "mcq",
+        "id": "q1",
+        "prompt": "Quelle définition décrit le mieux l'intelligence artificielle ?",
+        "options": [
+          "Un robot qui pense exactement comme un humain",
+          "Des techniques permettant à une machine de réaliser des tâches qui demanderaient de l'intelligence à un humain",
+          "Un programme qui exécute toujours la même règle",
+          "Un ordinateur très puissant"
+        ],
+        "answer": 1,
+        "explanation": "L'IA désigne un ensemble de techniques, pas une machine qui pense comme nous. Un ordinateur puissant n'est pas forcément « intelligent »."
+      },
+      {
+        "type": "truefalse",
+        "id": "q2",
+        "prompt": "Les IA actuelles ont une conscience et des intentions propres.",
+        "answer": false,
+        "explanation": "Faux. Elles calculent des réponses à partir de données, sans conscience ni intentions, même quand leurs réponses semblent très humaines."
+      },
+      {
+        "type": "mcq",
+        "id": "q3",
+        "prompt": "Laquelle de ces fonctionnalités utilise de l'IA ?",
+        "options": [
+          "Un réveil programmé à 7 h",
+          "Un tableur qui additionne une colonne",
+          "Une appli qui reconnaît une plante à partir d'une photo",
+          "Un minuteur de cuisine"
+        ],
+        "answer": 2,
+        "explanation": "Reconnaître une plante sur une photo demande un modèle qui a appris à partir de milliers d'images. Les autres appliquent des règles fixes."
+      },
+      {
+        "type": "match",
+        "id": "q4",
+        "prompt": "Associe chaque notion à sa description.",
+        "pairs": [
+          { "left": "Approche par règles", "right": "Un humain écrit des « si… alors… »" },
+          { "left": "Approche par apprentissage", "right": "La machine déduit des régularités à partir d'exemples" },
+          { "left": "Boucle de feedback", "right": "Les utilisateurs corrigent le système, qui s'améliore" }
+        ],
+        "explanation": "Ces trois notions reviendront tout au long du parcours. La boucle de feedback est l'un des secrets des produits IA qui réussissent."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Tu lances un projet IA. Quelle question est la plus importante au départ ?",
+        "options": [
+          "Quel langage de programmation utiliser ?",
+          "Quelles données avons-nous, et quel niveau d'erreur est acceptable ?",
+          "Quel nom donner au produit ?",
+          "Combien de serveurs acheter ?"
+        ],
+        "answer": 1,
+        "explanation": "Sans données adaptées, pas d'IA. Et comme une IA se trompe toujours un peu, il faut définir dès le départ quel taux d'erreur le métier peut accepter."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "livre",
+      "title": "L'intelligence artificielle n'existe pas — Luc Julia",
+      "description": "Le co-créateur de Siri démonte les fantasmes autour de l'IA, avec humour et clarté. Idéal pour commencer.",
+      "lang": "fr"
+    },
+    {
+      "type": "cours",
+      "title": "Elements of AI",
+      "description": "Un cours en ligne gratuit pour non-spécialistes, créé par l'Université d'Helsinki, disponible en français.",
+      "url": "https://www.elementsofai.com/",
+      "lang": "fr"
+    }
+  ]
+}

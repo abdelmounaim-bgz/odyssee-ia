@@ -1,0 +1,155 @@
+{
+  "id": "u00-l03",
+  "unitId": "u00",
+  "kind": "lesson",
+  "title": "L'IA dans ta journée",
+  "subtitle": "Tu l'utilises des dizaines de fois par jour sans y penser",
+  "durationMin": 10,
+  "xp": 20,
+  "theory": [
+    {
+      "id": "t1",
+      "title": "Une journée ordinaire… pleine d'IA",
+      "body": "L'IA est partout, souvent invisible. Suivons une journée type pour la repérer.",
+      "mascot": { "mood": "happy", "line": "Ouvre l'œil, on part en chasse !" },
+      "visual": { "kind": "emoji-scene", "emojis": ["☀️", "💼", "🌙"], "caption": "Matin · Bureau · Soir" }
+    },
+    {
+      "id": "t2",
+      "title": "Le matin",
+      "body": "Ton téléphone se déverrouille en reconnaissant ton visage. Ton appli météo prédit la pluie pour 17 h. Ton fil d'actualité est trié selon ce qui devrait t'intéresser.",
+      "visual": { "kind": "emoji-scene", "emojis": ["📱", "🌧️", "📰"] }
+    },
+    {
+      "id": "t3",
+      "title": "Au bureau",
+      "body": "Ta messagerie écarte les spams et te suggère des réponses. En visio, ton arrière-plan est flouté et des sous-titres apparaissent. Un assistant résume la réunion à ta place.",
+      "visual": { "kind": "emoji-scene", "emojis": ["📧", "🎥", "📝"] }
+    },
+    {
+      "id": "t4",
+      "title": "Le soir",
+      "body": "Ta plateforme de streaming te propose une série. Ta banque bloque un paiement suspect. Tu demandes une recette à un assistant vocal.",
+      "visual": { "kind": "emoji-scene", "emojis": ["🎬", "💳", "🗣️"] }
+    },
+    {
+      "id": "t5",
+      "title": "Quatre grandes capacités",
+      "body": "Presque tout ce que tu viens de voir entre dans 4 familles : **voir** (vision), **comprendre et produire du langage**, **recommander** et **prédire**.\n\nRetiens-les : elles reviendront tout au long du parcours.",
+      "mascot": { "mood": "explaining" },
+      "visual": { "kind": "emoji-scene", "emojis": ["👁️", "💬", "🎯", "📈"], "caption": "Voir · Langage · Recommander · Prédire" }
+    }
+  ],
+  "practice": {
+    "type": "drag-to-bucket",
+    "title": "Les 4 super-pouvoirs",
+    "intro": "Chaque fonctionnalité de ta journée utilise surtout l'un des 4 super-pouvoirs de l'IA.",
+    "instructions": "Range chaque fonctionnalité dans la bonne famille.",
+    "layout": "columns",
+    "buckets": [
+      { "id": "vision", "label": "Voir", "emoji": "👁️" },
+      { "id": "langage", "label": "Langage", "emoji": "💬" },
+      { "id": "reco", "label": "Recommander", "emoji": "🎯" },
+      { "id": "predict", "label": "Prédire", "emoji": "📈" }
+    ],
+    "items": [
+      { "id": "i1", "text": "Déverrouiller son téléphone avec son visage", "bucket": "vision", "feedback": "Reconnaître un visage, c'est de la vision par ordinateur." },
+      { "id": "i2", "text": "Les sous-titres automatiques en visio", "bucket": "langage", "feedback": "Transformer la parole en texte relève du langage." },
+      { "id": "i3", "text": "Les suggestions de séries", "bucket": "reco", "feedback": "Classique de la recommandation." },
+      { "id": "i4", "text": "La prévision de pluie pour demain", "bucket": "predict", "feedback": "Anticiper un événement futur à partir de données : prédiction." },
+      { "id": "i5", "text": "Le floutage de l'arrière-plan en visio", "bucket": "vision", "feedback": "L'IA doit « voir » où tu es dans l'image pour flouter le reste." },
+      { "id": "i6", "text": "Le résumé automatique d'une réunion", "bucket": "langage", "feedback": "Comprendre et produire du texte : langage." },
+      { "id": "i7", "text": "« Les clients ayant acheté ceci ont aussi acheté… »", "bucket": "reco", "feedback": "Recommandation basée sur le comportement des autres clients." },
+      { "id": "i8", "text": "L'estimation des ventes du prochain trimestre", "bucket": "predict", "feedback": "Prévision chiffrée : prédiction." },
+      { "id": "i9", "text": "La lecture des plaques d'immatriculation à l'entrée d'un parking", "bucket": "vision", "feedback": "Lire du texte dans une image : vision." },
+      { "id": "i10", "text": "La traduction d'un mail en anglais", "bucket": "langage", "feedback": "Traduire, c'est comprendre et produire du langage." }
+    ],
+    "successMessage": "Excellent ! Tu repères maintenant l'IA partout autour de toi.",
+    "pmTakeaway": "Face à un besoin métier, demande-toi d'abord : s'agit-il de voir, de langage, de recommander ou de prédire ? Ça t'aide à trouver des solutions existantes et à parler le même langage que les équipes techniques."
+  },
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Le streaming et la recommandation",
+      "sector": "Médias",
+      "emoji": "🎬",
+      "story": "Avec des milliers de films et séries au catalogue, un utilisateur qui ne trouve rien en quelques minutes abandonne. Les plateformes analysent ce que tu regardes, où tu t'arrêtes, ce que regardent des profils similaires, et testent même quelle image de couverture te donne le plus envie de cliquer.",
+      "pmAngle": "La recommandation est un produit à part entière : on la mesure (taux de clic, temps de visionnage, abandons) et on l'améliore en continu avec des tests A/B, en comparant deux versions sur deux groupes d'utilisateurs."
+    },
+    {
+      "id": "e2",
+      "title": "La visio au bureau",
+      "sector": "Outils de travail",
+      "emoji": "🎥",
+      "story": "Floutage d'arrière-plan, réduction du bruit, sous-titres, transcription, résumé : les outils de visio ont intégré l'IA progressivement. La plupart des utilisateurs ne se disent jamais « j'utilise de l'IA », ils voient juste une réunion plus confortable.",
+      "pmAngle": "Une bonne fonctionnalité IA se fait souvent oublier. Mets en avant le bénéfice pour l'utilisateur (« gagne 20 minutes par réunion »), pas la technologie."
+    }
+  ],
+  "quiz": {
+    "passingScore": 0.7,
+    "questions": [
+      {
+        "type": "match",
+        "id": "q1",
+        "prompt": "Associe chaque fonctionnalité à sa famille.",
+        "pairs": [
+          { "left": "Reconnaissance faciale", "right": "Voir" },
+          { "left": "Traduction automatique", "right": "Langage" },
+          { "left": "Suggestions de produits", "right": "Recommander" },
+          { "left": "Prévision des ventes", "right": "Prédire" }
+        ],
+        "explanation": "Ces 4 familles couvrent la grande majorité des usages de l'IA au quotidien."
+      },
+      {
+        "type": "mcq",
+        "id": "q2",
+        "prompt": "Ta banque bloque un paiement inhabituel à l'étranger. Quelle famille est surtout en jeu ?",
+        "options": ["Voir", "Langage", "Recommander", "Prédire"],
+        "answer": 3,
+        "explanation": "La banque estime la probabilité qu'un paiement soit frauduleux : c'est une prédiction, à partir de tes habitudes."
+      },
+      {
+        "type": "truefalse",
+        "id": "q3",
+        "prompt": "La plupart des fonctionnalités IA du quotidien sont clairement signalées comme telles.",
+        "answer": false,
+        "explanation": "Faux. Beaucoup sont invisibles : l'utilisateur voit le bénéfice, pas la technologie."
+      },
+      {
+        "type": "mcq",
+        "id": "q4",
+        "prompt": "Quel indicateur est le plus adapté pour mesurer une fonction de recommandation ?",
+        "options": [
+          "Le nombre de lignes de code",
+          "Le taux de clic sur les suggestions",
+          "Le nombre de serveurs utilisés",
+          "La taille de l'équipe"
+        ],
+        "answer": 1,
+        "explanation": "Une recommandation se juge à son effet sur les utilisateurs : clics, achats, temps passé."
+      },
+      {
+        "type": "mcq",
+        "id": "q5",
+        "prompt": "Laquelle de ces fonctionnalités relève de la famille « Langage » ?",
+        "options": [
+          "Détecter un objet sur une photo",
+          "Résumer automatiquement un compte rendu",
+          "Estimer un délai de livraison",
+          "Suggérer une playlist"
+        ],
+        "answer": 1,
+        "explanation": "Résumer un texte demande de le comprendre et d'en produire un nouveau : c'est du langage."
+      }
+    ]
+  },
+  "goFurther": [
+    {
+      "type": "outil",
+      "title": "Quick, Draw!",
+      "description": "Dessine un objet en 20 secondes, et une IA de Google essaie de deviner ce que c'est. Une démo ludique de la vision par ordinateur.",
+      "url": "https://quickdraw.withgoogle.com/",
+      "lang": "fr"
+    }
+  ]
+}

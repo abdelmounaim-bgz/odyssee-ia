@@ -1,0 +1,680 @@
+{
+  "title": "L'Odyssée de l'IA",
+  "tagline": "Comprendre l'IA et la data en remontant le temps, de 1943 à aujourd'hui.",
+  "mascot": {
+    "name": "Nova",
+    "description": "Un petit robot rond et bienveillant qui guide les apprenants."
+  },
+  "units": [
+    {
+      "id": "u00",
+      "order": 0,
+      "title": "Bienvenue",
+      "era": "Aujourd'hui",
+      "emoji": "🧭",
+      "description": "Le vocabulaire de base pour ne plus jamais confondre IA, machine learning et data.",
+      "theme": {
+        "primary": "#3B4BDB",
+        "soft": "#E8EBFF",
+        "style": "modern"
+      },
+      "badge": {
+        "name": "Embarqué·e",
+        "emoji": "🎒"
+      },
+      "lessons": [
+        {
+          "id": "u00-l01",
+          "title": "C'est quoi, l'IA ?",
+          "kind": "lesson",
+          "status": "ready"
+        },
+        {
+          "id": "u00-l02",
+          "title": "Les poupées russes : IA, ML, DL et data",
+          "kind": "lesson",
+          "status": "ready"
+        },
+        {
+          "id": "u00-l03",
+          "title": "L'IA dans ta journée",
+          "kind": "lesson",
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "id": "u01",
+      "order": 1,
+      "title": "Les pionniers",
+      "era": "1943 – 1956",
+      "emoji": "🕰️",
+      "description": "Des premiers neurones artificiels à la naissance officielle de l'IA.",
+      "theme": {
+        "primary": "#8B6B4A",
+        "soft": "#F3EADF",
+        "style": "sepia"
+      },
+      "badge": {
+        "name": "Pionnier·ère",
+        "emoji": "🎩"
+      },
+      "lessons": [
+        {
+          "id": "u01-l01",
+          "title": "Le neurone formel (1943)",
+          "kind": "lesson",
+          "status": "ready"
+        },
+        {
+          "id": "u01-l02",
+          "title": "Turing et la machine qui pense (1950)",
+          "kind": "lesson",
+          "status": "ready"
+        },
+        {
+          "id": "u01-l03",
+          "title": "Dartmouth 1956 : l'IA reçoit son nom",
+          "kind": "lesson",
+          "status": "ready"
+        },
+        {
+          "id": "u01-l04",
+          "title": "Checkpoint : les pionniers",
+          "kind": "checkpoint",
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "id": "u02",
+      "order": 2,
+      "title": "L'IA symbolique",
+      "era": "1956 – 1970",
+      "emoji": "🧩",
+      "description": "Quand on pensait que l'intelligence, c'était manipuler des règles et des symboles.",
+      "theme": {
+        "primary": "#9A6A3A",
+        "soft": "#F4E6D6",
+        "style": "sepia"
+      },
+      "badge": {
+        "name": "Logicien·ne",
+        "emoji": "📜"
+      },
+      "lessons": [
+        {
+          "id": "u02-l01",
+          "title": "Penser avec des règles",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u02-l02",
+          "title": "ELIZA, le premier chatbot (1966)",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u02-l03",
+          "title": "Chercher la solution : jeux et arbres de recherche",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u02-l04",
+          "title": "Checkpoint : l'IA symbolique",
+          "kind": "checkpoint",
+          "status": "soon"
+        }
+      ]
+    },
+    {
+      "id": "u03",
+      "order": 3,
+      "title": "Le perceptron et le premier hiver",
+      "era": "1958 – 1980",
+      "emoji": "❄️",
+      "description": "Le premier neurone qui apprend… et la première grande désillusion.",
+      "theme": {
+        "primary": "#5E7A8C",
+        "soft": "#E3ECF1",
+        "style": "retro"
+      },
+      "badge": {
+        "name": "Survivant·e de l'hiver",
+        "emoji": "🧣"
+      },
+      "lessons": [
+        {
+          "id": "u03-l01",
+          "title": "Le perceptron de Rosenblatt (1958)",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u03-l02",
+          "title": "Comment un neurone apprend",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u03-l03",
+          "title": "Le problème du XOR (1969)",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u03-l04",
+          "title": "Le premier hiver : gérer la hype",
+          "kind": "lesson",
+          "status": "soon"
+        }
+      ]
+    },
+    {
+      "id": "u04",
+      "order": 4,
+      "title": "Les systèmes experts",
+      "era": "1980 – 1993",
+      "emoji": "🩺",
+      "description": "Mettre le savoir des experts en boîte : le premier boom commercial de l'IA.",
+      "theme": {
+        "primary": "#A0522D",
+        "soft": "#F6E4D9",
+        "style": "retro"
+      },
+      "badge": {
+        "name": "Expert·e",
+        "emoji": "🧠"
+      },
+      "lessons": [
+        {
+          "id": "u04-l01",
+          "title": "MYCIN et les experts en boîte",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u04-l02",
+          "title": "L'ingénierie de la connaissance",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u04-l03",
+          "title": "Pourquoi ça a cassé : le second hiver",
+          "kind": "lesson",
+          "status": "soon"
+        }
+      ]
+    },
+    {
+      "id": "u05",
+      "order": 5,
+      "title": "L'ère de la donnée",
+      "era": "1970 – 1995",
+      "emoji": "🗄️",
+      "description": "Bases de données, tables et qualité : le carburant de toute l'IA moderne.",
+      "theme": {
+        "primary": "#2E7D6B",
+        "soft": "#DFF1EC",
+        "style": "retro"
+      },
+      "badge": {
+        "name": "Gardien·ne des données",
+        "emoji": "🗝️"
+      },
+      "lessons": [
+        {
+          "id": "u05-l01",
+          "title": "Qu'est-ce qu'une donnée ?",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u05-l02",
+          "title": "Bases de données et tables",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u05-l03",
+          "title": "La qualité des données",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u05-l04",
+          "title": "Checkpoint : la donnée",
+          "kind": "checkpoint",
+          "status": "soon"
+        }
+      ]
+    },
+    {
+      "id": "u06",
+      "order": 6,
+      "title": "Le data mining",
+      "era": "1990 – 2000",
+      "emoji": "⛏️",
+      "description": "Creuser dans les données pour y trouver des pépites… avec méthode.",
+      "theme": {
+        "primary": "#B7791F",
+        "soft": "#FBF0DA",
+        "style": "retro"
+      },
+      "badge": {
+        "name": "Chercheur·se d'or",
+        "emoji": "⛏️"
+      },
+      "lessons": [
+        {
+          "id": "u06-l01",
+          "title": "Trouver des pépites : le KDD",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u06-l02",
+          "title": "Le panier de la ménagère",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u06-l03",
+          "title": "Le clustering : regrouper sans étiquettes",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u06-l04",
+          "title": "CRISP-DM : la méthode projet de la data",
+          "kind": "lesson",
+          "status": "soon"
+        }
+      ]
+    },
+    {
+      "id": "u07",
+      "order": 7,
+      "title": "Le machine learning",
+      "era": "1990 – 2010",
+      "emoji": "📈",
+      "description": "Apprendre à partir d'exemples : le cœur de l'IA moderne.",
+      "theme": {
+        "primary": "#2B6CB0",
+        "soft": "#E1EDFA",
+        "style": "modern"
+      },
+      "badge": {
+        "name": "Apprenti·e machine",
+        "emoji": "⚙️"
+      },
+      "lessons": [
+        {
+          "id": "u07-l01",
+          "title": "Supervisé ou non supervisé ?",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u07-l02",
+          "title": "La régression : prédire un nombre",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u07-l03",
+          "title": "Arbres de décision et forêts",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u07-l04",
+          "title": "Le surapprentissage",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u07-l05",
+          "title": "Évaluer un modèle",
+          "kind": "lesson",
+          "status": "soon"
+        }
+      ]
+    },
+    {
+      "id": "u08",
+      "order": 8,
+      "title": "Big data et cloud",
+      "era": "2000 – 2012",
+      "emoji": "☁️",
+      "description": "Quand les données deviennent massives et que le calcul part dans le nuage.",
+      "theme": {
+        "primary": "#4A5BD4",
+        "soft": "#E4E7FB",
+        "style": "modern"
+      },
+      "badge": {
+        "name": "Architecte du nuage",
+        "emoji": "☁️"
+      },
+      "lessons": [
+        {
+          "id": "u08-l01",
+          "title": "Les 3 V du big data",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u08-l02",
+          "title": "Pipelines et cloud",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u08-l03",
+          "title": "BI et métiers de la data",
+          "kind": "lesson",
+          "status": "soon"
+        }
+      ]
+    },
+    {
+      "id": "u09",
+      "order": 9,
+      "title": "Le deep learning",
+      "era": "2012 – 2016",
+      "emoji": "🧠",
+      "description": "Des réseaux de neurones profonds qui voient, entendent et reconnaissent.",
+      "theme": {
+        "primary": "#6B46C1",
+        "soft": "#EDE6FA",
+        "style": "vivid"
+      },
+      "badge": {
+        "name": "Plongeur·se profond·e",
+        "emoji": "🤿"
+      },
+      "lessons": [
+        {
+          "id": "u09-l01",
+          "title": "Les réseaux de neurones profonds",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u09-l02",
+          "title": "ImageNet 2012 : le déclic",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u09-l03",
+          "title": "Voir comme une machine",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u09-l04",
+          "title": "Quand le deep learning vaut le coup",
+          "kind": "lesson",
+          "status": "soon"
+        }
+      ]
+    },
+    {
+      "id": "u10",
+      "order": 10,
+      "title": "L'apprentissage par renforcement",
+      "era": "2013 – 2017",
+      "emoji": "🎮",
+      "description": "Apprendre par essais, erreurs et récompenses.",
+      "theme": {
+        "primary": "#C53030",
+        "soft": "#FBE3E3",
+        "style": "vivid"
+      },
+      "badge": {
+        "name": "Stratège",
+        "emoji": "♟️"
+      },
+      "lessons": [
+        {
+          "id": "u10-l01",
+          "title": "Apprendre par la récompense",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u10-l02",
+          "title": "AlphaGo (2016)",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u10-l03",
+          "title": "Usages et limites",
+          "kind": "lesson",
+          "status": "soon"
+        }
+      ]
+    },
+    {
+      "id": "u11",
+      "order": 11,
+      "title": "Transformers et langage",
+      "era": "2013 – 2018",
+      "emoji": "🔤",
+      "description": "Comment les machines ont appris à « lire » : des mots aux nombres, puis au sens.",
+      "theme": {
+        "primary": "#0F9D8A",
+        "soft": "#DCF5F1",
+        "style": "vivid"
+      },
+      "badge": {
+        "name": "Linguiste numérique",
+        "emoji": "🔤"
+      },
+      "lessons": [
+        {
+          "id": "u11-l01",
+          "title": "Transformer les mots en nombres",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u11-l02",
+          "title": "L'attention (2017)",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u11-l03",
+          "title": "Du mot au sens",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u11-l04",
+          "title": "Checkpoint : le langage",
+          "kind": "checkpoint",
+          "status": "soon"
+        }
+      ]
+    },
+    {
+      "id": "u12",
+      "order": 12,
+      "title": "L'IA générative",
+      "era": "2018 – 2023",
+      "emoji": "✨",
+      "description": "Des modèles qui créent : GPT, ChatGPT, images, et tout ce qui a suivi.",
+      "theme": {
+        "primary": "#D53F8C",
+        "soft": "#FCE4F1",
+        "style": "vivid"
+      },
+      "badge": {
+        "name": "Créateur·rice",
+        "emoji": "✨"
+      },
+      "lessons": [
+        {
+          "id": "u12-l01",
+          "title": "De GPT à ChatGPT",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u12-l02",
+          "title": "Comment un LLM génère du texte",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u12-l03",
+          "title": "Bien prompter",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u12-l04",
+          "title": "Les hallucinations",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u12-l05",
+          "title": "RAG : donner ses documents à l'IA",
+          "kind": "lesson",
+          "status": "soon"
+        }
+      ]
+    },
+    {
+      "id": "u13",
+      "order": 13,
+      "title": "Agents et IA d'aujourd'hui",
+      "era": "2023 – aujourd'hui",
+      "emoji": "🤖",
+      "description": "Des assistants qui utilisent des outils et agissent : l'IA au présent.",
+      "theme": {
+        "primary": "#FF7A59",
+        "soft": "#FFE9E2",
+        "style": "vivid"
+      },
+      "badge": {
+        "name": "Pilote d'agents",
+        "emoji": "🛸"
+      },
+      "lessons": [
+        {
+          "id": "u13-l01",
+          "title": "Des outils aux agents",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u13-l02",
+          "title": "L'IA multimodale",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u13-l03",
+          "title": "L'IA dans tes projets demain",
+          "kind": "lesson",
+          "status": "soon"
+        }
+      ]
+    },
+    {
+      "id": "u14",
+      "order": 14,
+      "title": "L'IA responsable",
+      "era": "Transversal",
+      "emoji": "⚖️",
+      "description": "Biais, vie privée, réglementation : piloter une IA digne de confiance.",
+      "theme": {
+        "primary": "#22A06B",
+        "soft": "#DDF3E8",
+        "style": "modern"
+      },
+      "badge": {
+        "name": "Gardien·ne de l'éthique",
+        "emoji": "⚖️"
+      },
+      "lessons": [
+        {
+          "id": "u14-l01",
+          "title": "Les biais",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u14-l02",
+          "title": "Vie privée et RGPD",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u14-l03",
+          "title": "L'AI Act européen",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u14-l04",
+          "title": "L'éthique dans un projet",
+          "kind": "lesson",
+          "status": "soon"
+        }
+      ]
+    },
+    {
+      "id": "u15",
+      "order": 15,
+      "title": "Projet final : piloter un projet IA",
+      "era": "Ta mission",
+      "emoji": "🏁",
+      "description": "Tout assembler pour cadrer et piloter un vrai projet IA.",
+      "theme": {
+        "primary": "#1D1B33",
+        "soft": "#E6E5EE",
+        "style": "modern"
+      },
+      "badge": {
+        "name": "Chef·fe de projet IA",
+        "emoji": "🏆"
+      },
+      "lessons": [
+        {
+          "id": "u15-l01",
+          "title": "Cadrer un projet IA",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u15-l02",
+          "title": "Construire, acheter ou prompter ?",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u15-l03",
+          "title": "ROI et risques",
+          "kind": "lesson",
+          "status": "soon"
+        },
+        {
+          "id": "u15-l04",
+          "title": "Ta mission finale",
+          "kind": "capstone",
+          "status": "soon"
+        }
+      ]
+    }
+  ]
+}
