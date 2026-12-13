@@ -186,7 +186,7 @@ function StatTile({ icon, label, delay, children }: { icon: React.ReactNode; lab
 }
 
 /** Full-screen badge reveal: rays, spinning badge, sparkles. */
-function BadgeReveal({ unit, colors, onClose }: { unit: Unit; colors: string[]; onClose: () => void }) {
+export function BadgeReveal({ unit, colors, onClose }: { unit: Unit; colors: string[]; onClose: () => void }) {
   useEffect(() => {
     playSound("badge");
     const t = window.setTimeout(() => void celebrate(colors, true), 700);

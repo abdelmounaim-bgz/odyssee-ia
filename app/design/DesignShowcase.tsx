@@ -10,6 +10,19 @@ import { ProgressBar } from "@/components/ui/ProgressBar";
 import { useToast } from "@/components/ui/Toast";
 import { playSound, type SoundName } from "@/lib/sound";
 import { speak } from "@/lib/voice";
+import { ComponentsGallery } from "./ComponentsGallery";
+import type { DesignSamples } from "./page";
+
+const NAV = [
+  ["fondations", "Fondations"],
+  ["carte", "Carte"],
+  ["lecon", "Leçon"],
+  ["visuels", "Visuels"],
+  ["pratique", "Pratique"],
+  ["quiz", "Quiz"],
+  ["fin", "Fin de leçon"],
+  ["ui", "Petits composants"],
+];
 
 const MOODS: (MascotMood | "sad")[] = ["happy", "thinking", "explaining", "surprised", "celebrating", "sad"];
 const SOUNDS: { name: SoundName; label: string }[] = [
@@ -40,18 +53,38 @@ const SWATCHES = [
   ["muted", "#8A8799"],
 ];
 
-export function DesignShowcase() {
+export function DesignShowcase({ samples }: { samples: DesignSamples }) {
   const [progress, setProgress] = useState(0.35);
   const [open, setOpen] = useState(false);
   const { toast, show } = useToast();
 
   return (
-    <main className="mx-auto w-full max-w-3xl space-y-10 px-4 py-10">
+    <main className="mx-auto w-full max-w-3xl space-y-10 px-4 pb-24 pt-10">
       <header>
         <p className="text-sm font-semibold uppercase tracking-widest text-coral">Design system</p>
         <h1 className="text-4xl font-extrabold">L&apos;Odyssée de l&apos;IA</h1>
-        <p className="mt-2 text-ink-soft">Page temporaire (visible uniquement en développement).</p>
+        <p className="mt-2 text-ink-soft">
+          Tous les composants de l&apos;app, avec de vrais contenus de leçons (visible uniquement en développement). « ↻ Rejouer »
+          relance un composant depuis le début.
+        </p>
       </header>
+
+      <nav
+        aria-label="Sections"
+        className="sticky top-0 z-30 -mx-4 flex gap-2 overflow-x-auto border-b border-line/70 bg-paper/90 px-4 py-3 backdrop-blur-md"
+      >
+        {NAV.map(([id, label]) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            className="shrink-0 rounded-full border-2 border-line bg-card px-3 py-1 text-sm font-bold text-ink-soft hover:border-primary hover:text-primary"
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+
+      <div id="fondations" className="scroll-mt-20 space-y-10">
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">Nova</h2>
@@ -131,6 +164,10 @@ export function DesignShowcase() {
           </p>
         </Card>
       </section>
+
+      </div>
+
+      <ComponentsGallery samples={samples} />
 
       <Modal open={open} onClose={() => setOpen(false)} title="Quitter la leçon ?">
         <p className="mb-5 text-ink-soft">Ta progression dans cette leçon sera perdue.</p>

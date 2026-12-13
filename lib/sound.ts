@@ -34,6 +34,8 @@ const lastPlayed = new Map<SoundName, number>();
 
 function setup(): AudioContext | null {
   if (typeof window === "undefined") return null;
+  // Browsers refuse audio before the first user gesture: stay silent until then.
+  if (!ctx && navigator.userActivation && !navigator.userActivation.hasBeenActive) return null;
   if (!ctx) {
     const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AC) return null;
