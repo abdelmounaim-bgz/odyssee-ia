@@ -1,9 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import type { Course, Unit } from "@/content/schema";
 import { computeNodeStates, flattenCourse, type NodeState, type PathEntry } from "@/lib/path";
 import { useHydrated, useProgress } from "@/lib/progress";
+import { useUi } from "@/lib/settings";
+import { playSound } from "@/lib/sound";
 import { LessonNode } from "./LessonNode";
 import { MascotOnMap } from "./MascotOnMap";
 import { PathSvg } from "./PathSvg";
@@ -22,7 +24,7 @@ export function CourseMap({ course }: { course: Course }) {
   const completed = useProgress((s) => s.completedLessons);
   const badges = useProgress((s) => s.badges);
   const [openId, setOpenId] = useState<string | null>(null);
-  const scrolled = useRef(false);
+  const justCompleted = useUi((s) => s.justCompleted);
 
   const entries = useMemo(() => flattenCourse(course), [course]);
   const states = useMemo(
@@ -40,16 +42,36 @@ export function CourseMap({ course }: { course: Course }) {
     return [...byUnit.values()];
   }, [entries]);
 
-  // Auto-scroll to the current lesson once progress is loaded.
+  // Close the popover when the map gets hidden (Next keeps the page alive between navigations).
+  useLayoutEffect(() => () => setOpenId(null), []);
+
+  // Auto-scroll to the current lesson each time the map is shown.
   useEffect(() => {
-    if (!hydrated || scrolled.current) return;
-    scrolled.current = true;
+    if (!hydrated) return;
     const el = document.querySelector('[data-current="true"]');
     if (el) {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       el.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
     }
   }, [hydrated]);
+
+  // The lesson unlocked by the lesson just completed (celebrated once on return to the map).
+  const unlockedId = useMemo(() => {
+    if (!states || !justCompleted) return null;
+    const i = entries.findIndex((e) => e.lesson.id === justCompleted);
+    const next = entries[i + 1];
+    return next && states[next.lesson.id] === "current" ? next.lesson.id : null;
+  }, [states, justCompleted, entries]);
+
+  useEffect(() => {
+    if (!hydrated || !justCompleted) return;
+    const sound = unlockedId ? window.setTimeout(() => playSound("unlock"), 1000) : undefined;
+    const clear = window.setTimeout(() => useUi.getState().setJustCompleted(null), 3500);
+    return () => {
+      window.clearTimeout(sound);
+      window.clearTimeout(clear);
+    };
+  }, [hydrated, justCompleted, unlockedId]);
 
   const close = useCallback(() => setOpenId(null), []);
 
@@ -105,14 +127,19 @@ export function CourseMap({ course }: { course: Course }) {
                     open={openId === e.lesson.id}
                     onToggle={() => setOpenId((cur) => (cur === e.lesson.id ? null : e.lesson.id))}
                     onClose={close}
+                    celebrate={
+                      e.lesson.id === unlockedId ? "unlocked" : e.lesson.id === justCompleted && states ? "completed" : undefined
+                    }
                   />
                 );
               })}
               {currentLocal >= 0 && (
                 <MascotOnMap
+                  key={unlockedId === list[currentLocal].lesson.id ? "hop" : "stay"}
                   x={points[currentLocal].x}
                   y={points[currentLocal].y}
                   offset={nodeOffset(list[currentLocal].index)}
+                  from={unlockedId === list[currentLocal].lesson.id && currentLocal > 0 ? points[currentLocal - 1] : undefined}
                 />
               )}
             </div>

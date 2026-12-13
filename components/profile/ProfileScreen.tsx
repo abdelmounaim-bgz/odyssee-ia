@@ -9,7 +9,11 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ArrowLeftIcon, BoltIcon, CheckIcon, FlameIcon, LockIcon } from "@/components/ui/Icons";
 import { Modal } from "@/components/ui/Modal";
+import { Switch } from "@/components/ui/Switch";
 import { useToast } from "@/components/ui/Toast";
+import { useSettings } from "@/lib/settings";
+import { playSound } from "@/lib/sound";
+import { speak, stopSpeaking, useVoiceAvailable } from "@/lib/voice";
 import {
   displayedStreak,
   exportProgress,
@@ -61,6 +65,8 @@ export function ProfileScreen({ course }: { course: Course }) {
 
             <Badges course={course} badges={progress.badges} />
 
+            <SoundSettings name={progress.learnerName} />
+
             <Portability progress={progress} onDone={show} />
           </>
         )}
@@ -102,6 +108,55 @@ function NameCard({ name, onSave }: { name?: string; onSave: (name: string) => v
         </div>
       </form>
     </Card>
+  );
+}
+
+function SoundSettings({ name }: { name?: string }) {
+  const sound = useSettings((s) => s.sound);
+  const voice = useSettings((s) => s.voice);
+  const canSpeak = useVoiceAvailable();
+  return (
+    <section aria-labelledby="sound-title">
+      <h2 id="sound-title" className="mb-3 text-xl font-extrabold">
+        Son et voix
+      </h2>
+      <Card className="divide-y divide-line">
+        <Switch
+          checked={sound}
+          onChange={(v) => {
+            useSettings.getState().setSound(v);
+            if (v) playSound("correct");
+          }}
+          label="Effets sonores"
+          description="Sons des bonnes réponses, des exercices et des célébrations."
+        />
+        <div className="pt-2">
+          <Switch
+            checked={voice && canSpeak}
+            disabled={!canSpeak}
+            onChange={(v) => {
+              useSettings.getState().setVoice(v);
+              if (!v) stopSpeaking();
+            }}
+            label="Voix de Nova"
+            description={
+              canSpeak
+                ? "Nova lit ses répliques à voix haute. La voix dépend de ton appareil."
+                : "Aucune voix française n'est disponible sur cet appareil."
+            }
+          />
+          {canSpeak && (
+            <button
+              type="button"
+              onClick={() => speak("voice-test", `Salut${name ? ` ${name}` : ""} ! Moi c'est Nova. Voilà ma voix sur cet appareil.`)}
+              className="mb-1 mt-1 text-sm font-bold text-primary underline underline-offset-4"
+            >
+              Tester la voix
+            </button>
+          )}
+        </div>
+      </Card>
+    </section>
   );
 }
 

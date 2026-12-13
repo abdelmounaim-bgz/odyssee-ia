@@ -3,8 +3,10 @@
 import { AnimatePresence, motion, type PanInfo } from "motion/react";
 import { useMemo, useRef, useState } from "react";
 import type { DragToBucket as DragToBucketData } from "@/content/schema";
+import { Burst } from "@/components/ui/Burst";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { seededShuffle } from "@/lib/shuffle";
+import { feedback as sfx, playSound } from "@/lib/sound";
 import type { PracticeProps } from "./types";
 
 type Item = DragToBucketData["items"][number];
@@ -41,11 +43,14 @@ export function DragToBucket({ practice, seed, accent, onSolved, onProgress }: P
     const correct = item.bucket === bucketId;
     setFeedback({ item, correct, bucket: bucketId });
     if (correct) {
+      playSound("pop");
+      sfx.correct();
       const next = { ...placed, [itemId]: bucketId };
       setPlaced(next);
       onProgress?.(Object.keys(next).length / total);
       if (Object.keys(next).length === total) onSolved();
     } else {
+      sfx.wrong();
       setShake((s) => ({ id: itemId, n: (s?.n ?? 0) + 1 }));
     }
   };
@@ -80,7 +85,10 @@ export function DragToBucket({ practice, seed, accent, onSolved, onProgress }: P
           {remaining.length > 1 && (
             <button
               type="button"
-              onClick={() => setSkip((k) => k + 1)}
+              onClick={() => {
+                playSound("whoosh");
+                setSkip((k) => k + 1);
+              }}
               className="rounded-lg px-2 py-1 text-xs font-bold text-muted-ink underline underline-offset-2 hover:text-ink"
             >
               Passer à un autre
@@ -239,7 +247,7 @@ function BucketBox({ bucket, accent, active, armed, count, onClick, items, round
       data-bucket={bucket.id}
       onClick={onClick}
       aria-label={`${bucket.label} (${count} rangé${count > 1 ? "s" : ""})${armed ? " : déposer ici" : ""}`}
-      className={`flex w-full flex-col items-center gap-1 border-2 p-3 text-center transition ${round ? "aspect-square justify-center rounded-full" : "min-h-[120px] rounded-2xl"}`}
+      className={`relative flex w-full flex-col items-center gap-1 border-2 p-3 text-center transition ${round ? "aspect-square justify-center rounded-full" : "min-h-[120px] rounded-2xl"}`}
       style={{
         borderStyle: armed || active ? "dashed" : "solid",
         borderColor: active || armed ? accent : "var(--color-line)",
@@ -258,7 +266,12 @@ function BucketBox({ bucket, accent, active, armed, count, onClick, items, round
           ))}
         </span>
       )}
-      {!items && count > 0 && <span className="text-xs font-bold text-muted-ink">✓ {count}</span>}
+      {!items && count > 0 && (
+        <motion.span key={count} initial={{ scale: 1.8 }} animate={{ scale: 1 }} className="text-xs font-bold text-muted-ink">
+          ✓ {count}
+        </motion.span>
+      )}
+      {count > 0 && <Burst key={`b-${count}`} count={8} radius={40} />}
     </button>
   );
 }
@@ -296,7 +309,11 @@ function NestedRing({
       <span className="flex items-center gap-1 whitespace-nowrap font-display text-[12.5px] font-extrabold leading-none sm:text-[13.5px]">
         {bucket.emoji && <span aria-hidden>{bucket.emoji}</span>}
         <span className={innermost ? "max-w-[70px] whitespace-normal text-center text-[12px] leading-tight" : ""}>{bucket.label}</span>
-        {count > 0 && <span className="rounded-full bg-white/80 px-1.5 text-[11px]">✓{count}</span>}
+        {count > 0 && (
+          <motion.span key={count} initial={{ scale: 2 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 500, damping: 15 }} className="rounded-full bg-white/80 px-1.5 text-[11px]">
+            ✓{count}
+          </motion.span>
+        )}
       </span>
     </button>
   );

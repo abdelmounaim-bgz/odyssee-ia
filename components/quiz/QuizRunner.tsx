@@ -3,7 +3,11 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { Question, Quiz } from "@/content/schema";
+import { Nova } from "@/components/mascot/Nova";
+import { Burst } from "@/components/ui/Burst";
 import { Button } from "@/components/ui/Button";
+import { fill, novaLines, pick } from "@/lib/nova-lines";
+import { feedback as sfx, playSound } from "@/lib/sound";
 import { Feedback } from "@/components/ui/Feedback";
 import { Match } from "./Match";
 import { Mcq } from "./Mcq";
@@ -42,6 +46,17 @@ export function QuizRunner({ quiz, seed, accent, onPass, onReviewTheory, onProgr
   const question = quiz.questions[index];
   const total = quiz.questions.length;
   const correct = revealed && answer === true;
+  // Consecutive correct answers ending at the last checked question.
+  let streak = 0;
+  for (let i = results.length - 1; i >= 0 && results[i]; i--) streak++;
+  const combo = correct && streak >= 3 ? streak : 0;
+  const reaction = !revealed
+    ? pick(novaLines.quizThinking, index)
+    : correct
+      ? combo
+        ? fill(novaLines.combo, { n: combo })
+        : pick(novaLines.quizCorrect, index + attempt)
+      : pick(novaLines.quizWrong, index + attempt);
 
   useEffect(() => {
     if (!revealed) return;
@@ -55,6 +70,12 @@ export function QuizRunner({ quiz, seed, accent, onPass, onReviewTheory, onProgr
     if (answer === null) return;
     setRevealed(true);
     setResults((r) => [...r, answer]);
+    if (answer) {
+      sfx.correct();
+      let run = 1;
+      for (let i = results.length - 1; i >= 0 && results[i]; i--) run++;
+      if (run >= 3) window.setTimeout(() => playSound("combo"), 320);
+    } else sfx.wrong();
     onProgress?.((index + 1) / total);
   };
 
@@ -107,6 +128,40 @@ export function QuizRunner({ quiz, seed, accent, onPass, onReviewTheory, onProgr
         <span>{TYPE_LABEL[question.type]}</span>
       </div>
 
+      {/* Nova reacts to each answer */}
+      <div className="flex items-center gap-3" aria-live="polite">
+        <motion.div
+          key={`${attempt}-${index}-${revealed}`}
+          className="relative shrink-0"
+          initial={false}
+          animate={revealed ? (correct ? { y: [0, -16, 0], rotate: [0, -6, 6, 0] } : { x: [0, -4, 4, -2, 0] }) : { y: 0 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+        >
+          <Nova mood={!revealed ? "thinking" : correct ? "celebrating" : "sad"} size={60} label="" />
+          {combo > 0 && <Burst count={12} radius={44} />}
+        </motion.div>
+        <AnimatePresence mode="wait">
+          <motion.p
+            key={reaction}
+            initial={{ opacity: 0, x: -8, scale: 0.95 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={{ opacity: 0 }}
+            className={`rounded-2xl rounded-bl-md border-2 px-3.5 py-2 text-[15px] font-semibold ${
+              combo
+                ? "border-gold bg-[#FFF4DA] font-display text-lg font-extrabold text-[#8A5B00]"
+                : revealed
+                  ? correct
+                    ? "border-success/30 bg-success-soft text-success-dark"
+                    : "border-error/30 bg-error-soft text-error-dark"
+                  : "border-line bg-card text-ink-soft"
+            }`}
+          >
+            {combo ? "🔥 " : ""}
+            {reaction}
+          </motion.p>
+        </AnimatePresence>
+      </div>
+
       <AnimatePresence mode="wait">
         <motion.div
           key={`${attempt}-${question.id}`}
@@ -153,6 +208,7 @@ export function QuizRunner({ quiz, seed, accent, onPass, onReviewTheory, onProgr
           ) : (
             <motion.div key="check" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
               <Button
+                silent
                 block
                 size="lg"
                 onClick={check}

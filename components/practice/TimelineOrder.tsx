@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Feedback } from "@/components/ui/Feedback";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon, CloseIcon, GripIcon } from "@/components/ui/Icons";
 import { seededDerange } from "@/lib/shuffle";
+import { feedback as sfx, haptic, playSound } from "@/lib/sound";
 import type { PracticeProps } from "./types";
 
 type Event = TimelineOrderData["events"][number];
@@ -29,6 +30,7 @@ export function TimelineOrder({ practice, seed, accent, onSolved, onProgress }: 
     if (target < 0 || target >= order.length) return;
     const next = [...order];
     [next[index], next[target]] = [next[target], next[index]];
+    playSound("tap");
     reorder(next);
   };
 
@@ -38,8 +40,10 @@ export function TimelineOrder({ practice, seed, accent, onSolved, onProgress }: 
     const correctCount = Object.values(result).filter(Boolean).length;
     setChecked(result);
     setAttempts((a) => a + 1);
+    if (correctCount < order.length) sfx.wrong();
     onProgress?.(correctCount / order.length);
     if (correctCount === order.length) {
+      haptic("success");
       setSolved(true);
       onSolved();
     }
@@ -80,7 +84,7 @@ export function TimelineOrder({ practice, seed, accent, onSolved, onProgress }: 
       </AnimatePresence>
 
       {!solved && (
-        <Button block size="lg" onClick={verify} colors={{ face: accent, edge: `color-mix(in srgb, ${accent} 65%, #1D1B33)` }}>
+        <Button silent block size="lg" onClick={verify} colors={{ face: accent, edge: `color-mix(in srgb, ${accent} 65%, #1D1B33)` }}>
           Vérifier
         </Button>
       )}
@@ -118,11 +122,17 @@ function TimelineItem({
         borderColor: status === "correct" || locked ? "var(--color-success)" : status === "wrong" ? "var(--color-error)" : "var(--color-line)",
       }}
       whileDrag={{ scale: 1.03, boxShadow: "0 16px 40px rgb(29 27 51 / 0.18)", zIndex: 20 }}
+      animate={locked ? { scale: [1, 1.04, 1] } : status === "correct" ? { scale: [1, 1.02, 1] } : undefined}
+      transition={{ scale: { duration: 0.4, delay: locked ? index * 0.08 : 0 } }}
     >
       <button
         type="button"
         aria-label={`Déplacer « ${event.title} » en glissant`}
-        onPointerDown={(e) => !locked && controls.start(e)}
+        onPointerDown={(e) => {
+          if (locked) return;
+          playSound("tap");
+          controls.start(e);
+        }}
         disabled={locked}
         className="flex w-9 shrink-0 cursor-grab touch-none items-center justify-center rounded-l-2xl text-muted active:cursor-grabbing disabled:cursor-default"
         tabIndex={-1}

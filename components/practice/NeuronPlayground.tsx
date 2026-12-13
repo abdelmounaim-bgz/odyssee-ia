@@ -6,6 +6,7 @@ import type { NeuronPlayground as NeuronPlaygroundData } from "@/content/schema"
 import { Button } from "@/components/ui/Button";
 import { Feedback } from "@/components/ui/Feedback";
 import { CheckIcon, CloseIcon } from "@/components/ui/Icons";
+import { feedback as sfx, haptic, playSound } from "@/lib/sound";
 import type { PracticeProps } from "./types";
 
 type Challenge = NeuronPlaygroundData["challenges"][number];
@@ -55,7 +56,15 @@ export function NeuronPlayground({ practice, accent, onSolved, onProgress }: Pra
     const next = { ...params, ...patch };
     setParams(next);
     setLastCheck(null);
+    const before = fire(params, inputs[0], inputs[1]).out;
+    const after = fire(next, inputs[0], inputs[1]).out;
+    if (!before && after) playSound("zap");
+    else playSound("tick");
     if (!challenge.impossible && matches(next, challenge) === rows) {
+      window.setTimeout(() => {
+        playSound("solved");
+        haptic("success");
+      }, 200);
       setStatus("solved");
       onProgress?.((index + 1) / total);
     }
@@ -65,10 +74,12 @@ export function NeuronPlayground({ practice, accent, onSolved, onProgress }: Pra
     const n = attempts + 1;
     setAttempts(n);
     setLastCheck(matched);
+    sfx.wrong();
     if (challenge.impossible && n >= 3) reveal();
   };
 
   const reveal = () => {
+    playSound("unlock");
     setStatus("revealed");
     onProgress?.((index + 1) / total);
   };
@@ -118,6 +129,7 @@ export function NeuronPlayground({ practice, accent, onSolved, onProgress }: Pra
       <NeuronDiagram params={params} inputs={inputs} sum={sum} out={out} labels={labels} accent={accent} onToggle={(i) => {
         const next: [Bit, Bit] = [...inputs];
         next[i] = next[i] ? 0 : 1;
+        playSound(!out && fire(params, next[0], next[1]).out ? "zap" : "tap");
         setInputs(next);
       }} />
 
@@ -159,7 +171,10 @@ export function NeuronPlayground({ practice, accent, onSolved, onProgress }: Pra
                   key={ri}
                   className="cursor-pointer border-t border-line transition-colors"
                   style={{ background: isCurrent ? `color-mix(in srgb, ${accent} 8%, white)` : undefined }}
-                  onClick={() => setInputs([a, b])}
+                  onClick={() => {
+                    playSound(!out && fire(params, a, b).out ? "zap" : "tap");
+                    setInputs([a, b]);
+                  }}
                 >
                   <td className="py-2 font-semibold">{a}</td>
                   <td className="py-2 font-semibold">{b}</td>
@@ -205,7 +220,7 @@ export function NeuronPlayground({ practice, accent, onSolved, onProgress }: Pra
 
       {status === "playing" && (
         <div className="flex flex-col gap-2">
-          <Button block size="lg" onClick={verify} colors={{ face: accent, edge: `color-mix(in srgb, ${accent} 65%, #1D1B33)` }}>
+          <Button silent block size="lg" onClick={verify} colors={{ face: accent, edge: `color-mix(in srgb, ${accent} 65%, #1D1B33)` }}>
             Vérifier
           </Button>
           {challenge.impossible && (
@@ -333,7 +348,17 @@ function NeuronDiagram({
           style={{ transformBox: "fill-box", originX: 0.5, originY: 0.5 }}
           transition={{ type: "spring", stiffness: 300, damping: 14 }}
         />
-        {out ? <circle cx={296} cy={85} r={38} fill="#F5B83D" opacity={0.18} /> : null}
+        {out ? (
+          <motion.circle
+            key={`flash-${params.w1}-${params.w2}-${params.t}-${inputs.join("")}`}
+            cx={296}
+            cy={85}
+            fill="#F5B83D"
+            initial={{ r: 26, opacity: 0.6 }}
+            animate={{ r: [26, 52, 38], opacity: [0.6, 0, 0.18] }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+          />
+        ) : null}
         <text x={296} y={91} textAnchor="middle" fontSize={18} fontWeight={800} fill={out ? "#fff" : "#8A8799"}>
           {out}
         </text>

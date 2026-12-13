@@ -8,6 +8,7 @@ import { Feedback } from "@/components/ui/Feedback";
 import { ArrowLeftIcon, ArrowRightIcon } from "@/components/ui/Icons";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { seededShuffle } from "@/lib/shuffle";
+import { feedback as sfx, playSound } from "@/lib/sound";
 import type { PracticeProps } from "./types";
 
 type Card = SwipeSortData["cards"][number];
@@ -42,6 +43,8 @@ export function SwipeSort({ practice, seed, accent, onSolved, onProgress }: Prac
     const card = cards.get(top.id)!;
     const correct = card.answer === side;
     setExitDir(side === "left" ? -1 : 1);
+    playSound("whoosh");
+    window.setTimeout(() => (correct ? sfx.correct() : sfx.wrong()), 140);
     setQueue(correct ? rest : [...rest, { id: top.id, attempt: top.attempt + 1 }]);
     if (correct) {
       setSorted((s) => s + 1);
@@ -112,10 +115,10 @@ export function SwipeSort({ practice, seed, accent, onSolved, onProgress }: Prac
           </Feedback>
         ) : (
           <motion.div key="buttons" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="grid grid-cols-2 gap-3">
-            <Button variant="secondary" size="lg" onClick={() => choose("left")} disabled={queue.length === 0}>
+            <Button silent variant="secondary" size="lg" onClick={() => choose("left")} disabled={queue.length === 0}>
               <ArrowLeftIcon size={20} /> {practice.leftLabel}
             </Button>
-            <Button size="lg" onClick={() => choose("right")} disabled={queue.length === 0} colors={{ face: accent, edge: `color-mix(in srgb, ${accent} 65%, #1D1B33)` }}>
+            <Button silent size="lg" onClick={() => choose("right")} disabled={queue.length === 0} colors={{ face: accent, edge: `color-mix(in srgb, ${accent} 65%, #1D1B33)` }}>
               {practice.rightLabel} <ArrowRightIcon size={20} />
             </Button>
           </motion.div>

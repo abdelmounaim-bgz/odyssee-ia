@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { haptic, playSound } from "@/lib/sound";
 import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from "react";
 
 export type ButtonVariant = "primary" | "coral" | "success" | "danger" | "secondary" | "ghost";
@@ -56,6 +57,8 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   block?: boolean;
   /** Override colors, e.g. with a unit theme. */
   colors?: { face: string; edge: string };
+  /** No tap sound (when the click triggers its own sound, e.g. "Vérifier"). */
+  silent?: boolean;
   children: ReactNode;
 }
 
@@ -66,11 +69,25 @@ export function Button({
   colors,
   className,
   type = "button",
+  silent,
+  onClick,
   children,
   ...rest
 }: ButtonProps) {
   return (
-    <button type={type} className={classes(size, block, className)} style={style(variant, colors)} {...rest}>
+    <button
+      type={type}
+      className={classes(size, block, className)}
+      style={style(variant, colors)}
+      onClick={(e) => {
+        if (!silent) {
+          playSound("tap");
+          haptic("light");
+        }
+        onClick?.(e);
+      }}
+      {...rest}
+    >
       {children}
     </button>
   );
@@ -87,7 +104,7 @@ interface LinkButtonProps {
 
 export function LinkButton({ href, variant = "primary", size = "md", block, className, children }: LinkButtonProps) {
   return (
-    <Link href={href} className={classes(size, block, className)} style={style(variant)}>
+    <Link href={href} className={classes(size, block, className)} style={style(variant)} onClick={() => playSound("tap")}>
       {children}
     </Link>
   );

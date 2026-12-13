@@ -67,7 +67,7 @@ A Duolingo-style web app that teaches AI and data to **non-technical project man
 - **Théorie**: one card at a time, swipe or "Continuer". Cards animate in (slide + fade); visuals animate after text. Nova appears with her `line` in a speech bubble.
 - **Pratique**: render by `practice.type`. Show `intro` + `instructions`, then the interaction, then `successMessage` and the `pmTakeaway` box ("À retenir pour ton projet").
 - **Exemples**: cards with emoji, sector tag, story, and an "L'œil du chef de projet" box (`pmAngle`).
-- **Quiz**: one question at a time, check button, immediate feedback with `explanation`, sound-free shake on error, green glow on success. Score at the end. Pass if `score >= passingScore`; otherwise "Réessayer le quiz" (theory remains accessible).
+- **Quiz**: one question at a time, check button, immediate feedback with `explanation`, shake + soft sound on error, green glow + chime on success. Nova reacts next to the question (lines in `content/nova.json`), combo from 3 correct answers in a row. Score at the end. Pass if `score >= passingScore`; otherwise "Réessayer le quiz" (theory remains accessible).
 - **Lesson complete**: confetti, XP earned, streak update, badge if unit finished, `goFurther` list ("Pour aller plus loin"), button "Leçon suivante".
 
 ## Practice components (behaviour)
@@ -77,6 +77,13 @@ A Duolingo-style web app that teaches AI and data to **non-technical project man
 - `timeline-order`: shuffled event cards to reorder (drag or up/down buttons); "Vérifier" reveals years and marks correct positions; retry until correct.
 - `neuron-playground`: animated neuron diagram, two input toggles, sliders for weight 1, weight 2, threshold. Live calculation shown in plain French ("1 × 1 + 1 × 1 = 2 ≥ 2 → le neurone s'allume"). Truth table with live ✓/✗ per row. Challenge solved when all rows match. For `impossible: true`, after 3 "Vérifier" attempts or tapping "Je donne ma langue au chat", show `impossibleReveal` and count it as completed.
 - `chat-judge`: chat bubbles appear one by one (typing animation), then two buttons "Humain" / "Machine", then `reveal`.
+
+## Sound & voice
+
+- Sound effects are synthesized with the Web Audio API in `lib/sound.ts` (no audio files). Use `playSound(name)` / `feedback.correct()` / `feedback.wrong()`; buttons play a tap unless `silent`.
+- Nova's voice uses the browser's speech synthesis (`lib/voice.ts`): `NovaSays` with a `voiceId` reads its line aloud; theory cards have an "Écouter" button (never automatic).
+- On by default; toggles in the top bar, the lesson header and the profile. Settings live in `lib/settings.ts` (key `odyssee-ia-settings-v1`), separate from progress.
+- Preview every sound on the dev-only `/design` page.
 
 ## Progress (localStorage, zustand persist, key `odyssee-ia-progress-v1`)
 

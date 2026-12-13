@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { Practice } from "@/content/schema";
 import { NovaSays } from "@/components/mascot/Nova";
+import { playSound } from "@/lib/sound";
 import { Button } from "@/components/ui/Button";
 import { Markdown } from "@/components/ui/Markdown";
 import { ChatJudge } from "./ChatJudge";
@@ -26,6 +27,7 @@ export function PracticeRenderer({ practice, seed, accent, onComplete, onProgres
   const successRef = useRef<HTMLDivElement>(null);
 
   const handleSolved = () => {
+    window.setTimeout(() => playSound("solved"), 250);
     setSolved(true);
     onProgress?.(1);
   };
@@ -71,7 +73,7 @@ export function PracticeRenderer({ practice, seed, accent, onComplete, onProgres
             transition={{ delay: 0.15, type: "spring", stiffness: 260, damping: 26 }}
             className="scroll-mt-28 space-y-4 outline-none"
           >
-            <NovaSays mood="celebrating" line={practice.successMessage} size={64} />
+            <NovaSays mood="celebrating" line={practice.successMessage} size={64} voiceId={`practice-${seed}`} />
             <div className="rounded-[var(--radius-xl2)] border-2 border-coral/30 bg-coral-soft p-5">
               <p className="flex items-center gap-2 font-display text-sm font-extrabold uppercase tracking-wider text-coral-dark">
                 <span aria-hidden>📌</span> À retenir pour ton projet

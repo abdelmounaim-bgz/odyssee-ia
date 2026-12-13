@@ -11,6 +11,11 @@ import { QuizRunner } from "@/components/quiz/QuizRunner";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { CloseIcon } from "@/components/ui/Icons";
 import { Modal } from "@/components/ui/Modal";
+import { SoundToggle } from "@/components/ui/SoundToggle";
+import { novaLines } from "@/lib/nova-lines";
+import { useUi } from "@/lib/settings";
+import { playSound } from "@/lib/sound";
+import { stopSpeaking } from "@/lib/voice";
 import { computeNodeStates, flattenCourse, isPlayable } from "@/lib/path";
 import { useHydrated, useProgress, type CompletionResult } from "@/lib/progress";
 import { ExampleCard } from "./ExampleCard";
@@ -27,7 +32,13 @@ interface LessonPlayerProps {
 
 type Step = 0 | 1 | 2 | 3;
 
-export function LessonPlayer({ lesson, unit, course, nextLesson }: LessonPlayerProps) {
+/** A fresh visit (link / push) restarts the lesson; browser back/forward restores it. */
+export function LessonPlayer(props: LessonPlayerProps) {
+  const { bfcacheId } = useRouter();
+  return <LessonPlayerInner key={bfcacheId} {...props} />;
+}
+
+function LessonPlayerInner({ lesson, unit, course, nextLesson }: LessonPlayerProps) {
   const router = useRouter();
   const hydrated = useHydrated();
   const completed = useProgress((s) => s.completedLessons);
@@ -42,6 +53,7 @@ export function LessonPlayer({ lesson, unit, course, nextLesson }: LessonPlayerP
   const [quizProgress, setQuizProgress] = useState(0);
   const [completion, setCompletion] = useState<{ result: CompletionResult; score: number } | null>(null);
   const [confirmClose, setConfirmClose] = useState(false);
+  const [intro, setIntro] = useState(true);
 
   const accent = unit.theme.primary;
   const edge = `color-mix(in srgb, ${accent} 65%, #1D1B33)`;
@@ -53,6 +65,16 @@ export function LessonPlayer({ lesson, unit, course, nextLesson }: LessonPlayerP
   }, [hydrated, course, completed, lesson.id]);
 
   const scrollTop = () => window.scrollTo({ top: 0, behavior: "auto" });
+
+  // Short title card when the lesson opens.
+  useEffect(() => {
+    playSound("start");
+    const t = window.setTimeout(() => setIntro(false), 1500);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  // Silence Nova when leaving the lesson.
+  useEffect(() => () => stopSpeaking(), []);
 
   const goTo = useCallback((s: Step) => {
     setStep(s);
@@ -98,6 +120,8 @@ export function LessonPlayer({ lesson, unit, course, nextLesson }: LessonPlayerP
       unitId: unit.id,
       unitLessonIds: unit.lessons.map((l) => l.id),
     });
+    if (result.firstTime) useUi.getState().setJustCompleted(lesson.id);
+    stopSpeaking();
     setCompletion({ result, score });
     scrollTop();
   };
@@ -157,6 +181,7 @@ export function LessonPlayer({ lesson, unit, course, nextLesson }: LessonPlayerP
           <div className="min-w-0 flex-1">
             <StepProgress current={step} fractions={fractions} color={accent} />
           </div>
+          <SoundToggle className="shrink-0" />
         </div>
       </header>
 
@@ -181,6 +206,8 @@ export function LessonPlayer({ lesson, unit, course, nextLesson }: LessonPlayerP
                 <TheoryCard
                   key={theory[cardIndex].id}
                   card={theory[cardIndex]}
+                  lessonId={lesson.id}
+                  quiet={intro}
                   index={cardIndex}
                   total={theory.length}
                   accent={accent}
@@ -264,6 +291,52 @@ export function LessonPlayer({ lesson, unit, course, nextLesson }: LessonPlayerP
           </div>
         </div>
       )}
+
+      <AnimatePresence>
+        {intro && (
+          <motion.div
+            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-4 px-6 text-center text-white"
+            style={{ background: `radial-gradient(circle at 50% 45%, ${accent}, color-mix(in srgb, ${accent} 55%, #1D1B33))` }}
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0, scale: 1.04, transition: { duration: 0.35 } }}
+            onClick={() => setIntro(false)}
+          >
+            <motion.span
+              className="text-7xl"
+              aria-hidden
+              initial={{ scale: 0, rotate: -30 }}
+              animate={{ scale: 1, rotate: 0 }}
+              transition={{ type: "spring", stiffness: 260, damping: 12 }}
+            >
+              {unit.emoji}
+            </motion.span>
+            <motion.p
+              className="text-sm font-extrabold uppercase tracking-[0.2em] text-white"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.15 }}
+            >
+              {unit.era}
+            </motion.p>
+            <motion.p
+              className="font-display text-3xl font-extrabold leading-tight"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25 }}
+            >
+              {lesson.title}
+            </motion.p>
+            <motion.p
+              className="rounded-full bg-white/20 px-4 py-1.5 font-display font-bold"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.5, type: "spring", stiffness: 300, damping: 16 }}
+            >
+              {novaLines.lessonStart}
+            </motion.p>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <Modal open={confirmClose} onClose={() => setConfirmClose(false)} title="Quitter la leçon ?">
         <div className="mb-5 flex items-center gap-3">

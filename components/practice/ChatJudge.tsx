@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ChatJudge as ChatJudgeData } from "@/content/schema";
 import { Button } from "@/components/ui/Button";
 import { Feedback } from "@/components/ui/Feedback";
+import { feedback as sfx, playSound } from "@/lib/sound";
 import type { PracticeProps } from "./types";
 
 type Answer = "humain" | "machine";
@@ -28,7 +29,10 @@ export function ChatJudge({ practice, accent, onSolved, onProgress }: PracticePr
     const line = conv.lines[shown];
     const base = line.speaker === "juge" ? 500 : 900;
     const delay = reduce ? 250 : Math.min(base + line.text.length * 14, 2200);
-    const t = window.setTimeout(() => setShown((s) => s + 1), shown === 0 ? 400 : delay);
+    const t = window.setTimeout(() => {
+      playSound(line.speaker === "juge" ? "blip" : "message");
+      setShown((s) => s + 1);
+    }, shown === 0 ? 400 : delay);
     return () => window.clearTimeout(t);
   }, [shown, conv, reduce]);
 
@@ -39,7 +43,10 @@ export function ChatJudge({ practice, accent, onSolved, onProgress }: PracticePr
   const answer = (a: Answer) => {
     if (choice) return;
     setChoice(a);
-    if (a === conv.answer) setScore((s) => s + 1);
+    if (a === conv.answer) {
+      sfx.correct();
+      setScore((s) => s + 1);
+    } else sfx.wrong();
     onProgress?.((index + 1) / total);
   };
 
@@ -129,10 +136,10 @@ export function ChatJudge({ practice, accent, onSolved, onProgress }: PracticePr
           <motion.div key="choice" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-2">
             <p className="text-center font-display font-bold">Ton verdict ?</p>
             <div className="grid grid-cols-2 gap-3">
-              <Button size="lg" variant="secondary" onClick={() => answer("humain")}>
+              <Button silent size="lg" variant="secondary" onClick={() => answer("humain")}>
                 <span aria-hidden>🧑</span> Humain
               </Button>
-              <Button size="lg" variant="secondary" onClick={() => answer("machine")}>
+              <Button silent size="lg" variant="secondary" onClick={() => answer("machine")}>
                 <span aria-hidden>🤖</span> Machine
               </Button>
             </div>

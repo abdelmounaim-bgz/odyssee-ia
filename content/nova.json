@@ -1,0 +1,11 @@
+{
+  "quizCorrect": ["Bien joué !", "Exactement !", "Tu gères !", "Parfait !", "C'est ça !", "Impeccable !"],
+  "quizWrong": ["Pas grave, on apprend !", "Presque ! Lis bien l'explication.", "Raté, mais tu retiendras !", "Ça arrive aux meilleurs."],
+  "quizThinking": ["Prends ton temps.", "À toi de jouer !", "Réfléchis bien…"],
+  "combo": "Combo ×{n} !",
+  "quizPassed": "Bravo{name} ! Quiz réussi.",
+  "quizFailed": "Pas cette fois{name}. On réessaie ensemble ?",
+  "lessonComplete": "Leçon terminée ! Je suis fière de toi{name}.",
+  "badge": "Nouveau badge : {badge} !",
+  "lessonStart": "C'est parti !"
+}

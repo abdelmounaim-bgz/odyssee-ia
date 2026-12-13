@@ -1,8 +1,12 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Nova } from "@/components/mascot/Nova";
+import { useEffect } from "react";
+import { NovaSays } from "@/components/mascot/Nova";
 import { Button } from "@/components/ui/Button";
+import { fill, novaLines } from "@/lib/nova-lines";
+import { useProgress } from "@/lib/progress";
+import { playSound } from "@/lib/sound";
 
 interface QuizResultProps {
   score: number;
@@ -28,6 +32,11 @@ export function QuizResult({
   onReviewTheory,
 }: QuizResultProps) {
   const pct = Math.round(score * 100);
+  const name = useProgress((s) => s.learnerName);
+
+  useEffect(() => {
+    playSound(passed ? "solved" : "wrong");
+  }, [passed]);
   const R = 54;
   const C = 2 * Math.PI * R;
 
@@ -37,7 +46,12 @@ export function QuizResult({
       animate={{ opacity: 1, y: 0 }}
       className="flex flex-col items-center gap-5 pt-2 text-center"
     >
-      <Nova mood={passed ? "celebrating" : "thinking"} size={104} />
+      <NovaSays
+        mood={passed ? "celebrating" : "thinking"}
+        size={96}
+        line={fill(passed ? novaLines.quizPassed : novaLines.quizFailed, { name })}
+        voiceId={`quiz-result-${passed}-${correctCount}`}
+      />
       <div>
         <h2 className="text-3xl font-extrabold">{passed ? "Quiz réussi !" : "Presque !"}</h2>
         <p className="mt-1 text-ink-soft">

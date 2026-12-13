@@ -4,7 +4,9 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { LessonRef, Unit } from "@/content/schema";
+import { Burst } from "@/components/ui/Burst";
 import { CheckIcon, FlagIcon, LockIcon, StarIcon, TrophyIcon } from "@/components/ui/Icons";
+import { playSound } from "@/lib/sound";
 import type { NodeState } from "@/lib/path";
 import { darken, MAP_WIDTH, NODE } from "./geometry";
 
@@ -18,6 +20,8 @@ interface LessonNodeProps {
   open: boolean;
   onToggle: () => void;
   onClose: () => void;
+  /** Play a one-off celebration: the lesson just completed, or the one just unlocked. */
+  celebrate?: "completed" | "unlocked";
 }
 
 const KIND_LABEL: Record<LessonRef["kind"], string> = {
@@ -41,7 +45,7 @@ function KindIcon({ kind, size }: { kind: LessonRef["kind"]; size: number }) {
   return <StarIcon size={size} />;
 }
 
-export function LessonNode({ lesson, unit, state, x, y, score, open, onToggle, onClose }: LessonNodeProps) {
+export function LessonNode({ lesson, unit, state, x, y, score, open, onToggle, onClose, celebrate }: LessonNodeProps) {
   const primary = unit.theme.primary;
   const ref = useRef<HTMLDivElement>(null);
 
@@ -98,9 +102,16 @@ export function LessonNode({ lesson, unit, state, x, y, score, open, onToggle, o
         </>
       )}
 
-      <button
+      <motion.button
         type="button"
-        onClick={onToggle}
+        onClick={() => {
+          playSound("tap");
+          onToggle();
+        }}
+        initial={{ scale: 0.7 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true, margin: "-40px" }}
+        transition={{ type: "spring", stiffness: 380, damping: 14 }}
         aria-expanded={open}
         aria-label={`${KIND_LABEL[lesson.kind]} : ${lesson.title}, ${STATE_LABEL[state]}`}
         className="relative flex h-full w-full items-center justify-center rounded-full transition-[transform,box-shadow] duration-100 active:translate-y-[5px]"
@@ -125,7 +136,32 @@ export function LessonNode({ lesson, unit, state, x, y, score, open, onToggle, o
             <KindIcon kind={lesson.kind} size={14} />
           </span>
         )}
-      </button>
+        {celebrate === "completed" && (
+          <motion.span
+            aria-hidden
+            className="absolute inset-0 rounded-full border-4 border-white"
+            initial={{ scale: 1, opacity: 0.9 }}
+            animate={{ scale: 1.8, opacity: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+          />
+        )}
+        {celebrate === "unlocked" && (
+          <>
+            {/* grey locked shell breaking open */}
+            <motion.span
+              aria-hidden
+              className="absolute inset-0 flex items-center justify-center rounded-full text-[#A29EAD]"
+              style={{ background: "#E6E2DA", boxShadow: "0 6px 0 #CFCAC0" }}
+              initial={{ scale: 1, opacity: 1, rotate: 0 }}
+              animate={{ scale: [1, 1.15, 0.2], opacity: [1, 1, 0], rotate: [0, -12, 20] }}
+              transition={{ duration: 0.55, delay: 0.95, times: [0, 0.4, 1] }}
+            >
+              <LockIcon size={26} />
+            </motion.span>
+            <Burst count={14} radius={62} size={9} delay={1.25} />
+          </>
+        )}
+      </motion.button>
 
       {state === "soon" && (
         <span className="absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-paper-deep px-2 py-0.5 text-[12px] font-bold uppercase tracking-wide text-muted-ink">

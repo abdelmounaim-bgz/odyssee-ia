@@ -8,8 +8,28 @@ import { Card } from "@/components/ui/Card";
 import { Modal } from "@/components/ui/Modal";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { useToast } from "@/components/ui/Toast";
+import { playSound, type SoundName } from "@/lib/sound";
+import { speak } from "@/lib/voice";
 
-const MOODS: MascotMood[] = ["happy", "thinking", "explaining", "surprised", "celebrating"];
+const MOODS: (MascotMood | "sad")[] = ["happy", "thinking", "explaining", "surprised", "celebrating", "sad"];
+const SOUNDS: { name: SoundName; label: string }[] = [
+  { name: "tap", label: "Clic" },
+  { name: "correct", label: "Bonne réponse" },
+  { name: "wrong", label: "Mauvaise réponse" },
+  { name: "combo", label: "Combo" },
+  { name: "whoosh", label: "Glissement" },
+  { name: "pop", label: "Dépôt" },
+  { name: "zap", label: "Neurone" },
+  { name: "blip", label: "Bip" },
+  { name: "message", label: "Message" },
+  { name: "solved", label: "Défi réussi" },
+  { name: "fanfare", label: "Leçon terminée" },
+  { name: "tick", label: "Tic XP" },
+  { name: "badge", label: "Badge" },
+  { name: "unlock", label: "Déblocage" },
+  { name: "start", label: "Début de leçon" },
+  { name: "streak", label: "Série" },
+];
 const SWATCHES = [
   ["paper", "#FAF7F2"],
   ["ink", "#1D1B33"],
@@ -43,7 +63,21 @@ export function DesignShowcase() {
             </Card>
           ))}
         </div>
-        <NovaSays mood="explaining" line="Salut, moi c'est Nova ! Je t'accompagne tout au long du voyage." />
+        <NovaSays mood="explaining" line="Salut, moi c'est Nova ! Je t'accompagne tout au long du voyage." voiceId="design-demo" autoSpeak={false} />
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-2xl font-bold">Sons</h2>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {SOUNDS.map((snd) => (
+            <Button key={snd.name} silent variant="secondary" size="sm" onClick={() => playSound(snd.name)}>
+              {snd.label}
+            </Button>
+          ))}
+        </div>
+        <Button variant="secondary" onClick={() => speak("design-voice", "Bonjour ! Je suis Nova, ta guide dans l'histoire de l'intelligence artificielle.")}>
+          Tester la voix de Nova
+        </Button>
       </section>
 
       <section className="space-y-4">
